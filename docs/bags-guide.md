@@ -268,9 +268,8 @@ Batch number (private):
 
 - [ ] Goods must be safe, durable, match their description and be of acceptable quality
 - [ ] Do not use a "no refunds" sign or policy, including for custom orders
-- [ ] Mark bags "Made in India" with a true English description
-- [ ] Ask the Australian Border Force or a customs broker how the Commerce (Trade Descriptions) rules apply to fabric, jute and leather-look bags. A secondary source says the 2026 Regulations apply to goods imported from 31 March 2027, which could affect a March to April order
-- [ ] Care labels: a search summary of Product Safety Australia's guidance says bags, including handbags, are exempt from the mandatory care label standard. Confirm this on the official page. Giving care instructions is still good practice
+- [ ] Origin label: required for goods imported from 31 March 2027 for handbags, shopping bags, pouches, purses and wallets that are more than half covered in fibre, leather, plastic or similar material. Show "Made in India" and a true description, in clear English, attached as permanently as practicable. Until then the 2016 rules apply; use the new wording from the first order
+- [ ] Care label: not required. The mandatory standard exempts all bags and all jute products. Giving care instructions is still good practice
 - [ ] Jute: check BICON before ordering. Use the "Permitted plant fibres" and "Plant based fabric, textiles or yarn" cases, and confirm which one covers finished jute bags
 - [ ] Check BICON for any wood, shell, seed, feather or leather parts
 - [ ] Check bans, standards and recalls at productsafety.gov.au before each new product type
@@ -371,19 +370,18 @@ For duty, GST and export papers, see [Customs and licences](jewellery-guide.md#2
 
 Seen only as search summaries, not opened in full. Confirm on the official page before relying on them.
 
-- Care label standard: https://www.productsafety.gov.au/business/search-mandatory-standards/care-labelling-for-clothing-and-textiles-mandatory-standard
 - Plant fibres list: https://www.agriculture.gov.au/biosecurity-trade/policy/legislation/list-plant-fibres
 - BICON: https://bicon.agriculture.gov.au
-- Import labelling, Australian Border Force: https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/how-to-import/requirements/labelling
-- Trade Descriptions 2026 start date (secondary source): https://www.ecommercecircle.com.au/clothing-label-requirements-australia/
 - Karur tote listings: https://m.indiamart.com/lstextiles/photos.html, https://www.exportersindia.com/karur/canvas-bags.htm
 - Jute minimum order: https://m.indiamart.com/paramjuteproducts
 
 Opened and read:
 
+- Care labels, Consumer Goods (Care Labelling) Information Standard 2023, section 7: https://www.legislation.gov.au/F2023L01187/asmade/text
+- Origin labels, Commerce (Trade Descriptions) Regulations 2026, sections 2, 10, 11, 15 to 18 and 23: https://www.legislation.gov.au/F2026L01682/asmade/text
 - Wholesale listings: https://dir.indiamart.com/impcat/cotton-tote-bags.html, https://dir.indiamart.com/impcat/potli-bags.html, https://dir.indiamart.com/impcat/jute-bags.html, https://dir.indiamart.com/impcat/sling-bag.html
 - Exchange rate: https://open.er-api.com/v6/latest/AUD
 
 Card fee, freight rate and general consumer law points are carried over from the jewellery guide and business intent, and were not rechecked.
 
-*Drafted 27 December 2026. Official rules not yet checked at source. General information only, not legal advice.*
+*Label rules, exchange rate and wholesale category prices checked 27 December 2026. Biosecurity rules not yet checked at source. General information only, not legal advice.*
