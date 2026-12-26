@@ -7,7 +7,8 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - `bags-guide.md`, `womens-clothing-guide.md`, `festival-wear-guide.md`, `tshirts-guide.md`: the same format for the other products. Part B is private in each.
 - `images/jewellery/`: openly licensed example photos, not our stock. Keep the guide's photo credits in step with them.
 - `web/`: run `npm run lint`, `npm run typecheck` and `npm run build` after changes. Customer-facing copy rules below apply here too.
-- Other `images/` folders: example photos with no recorded source or licence yet. Do not publish them until credited.
+- `docs/images/<product>/<type>/`: Pexels example photos, listed in `docs/images/sources.csv`. Not our stock. Read `docs/images/README.md` before using one.
+- Photos directly inside `docs/images/` product folders, other than jewellery, have no recorded source or licence. Do not publish them until credited.
 
 ## Editing rules
 
