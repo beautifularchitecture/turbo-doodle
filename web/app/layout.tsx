@@ -5,6 +5,7 @@ import "@fontsource-variable/figtree";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { Tilt } from "@/components/Tilt";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="content">{children}</main>
         <Footer />
+        <Tilt />
       </body>
     </html>
   );

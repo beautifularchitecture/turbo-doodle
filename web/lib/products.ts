@@ -1,18 +1,33 @@
 import type { StaticImageData } from "next/image";
-import collarNecklace from "@/images/collar-necklace.jpg";
-import dress from "@/images/dress.jpg";
-import jhumkaPair from "@/images/jhumka-pair.jpg";
-import jhumkaTrueSize from "@/images/jhumka-true-size.jpg";
-import jhumka from "@/images/jhumka.jpg";
-import juteTote from "@/images/jute-tote.jpg";
+import basketBagsLarge from "@/images/basket-bags-8356229-large.webp";
+import basketBags from "@/images/basket-bags-8356229.webp";
+import beadedPotliLarge from "@/images/beaded-potli-9547835-large.webp";
+import beadedPotli from "@/images/beaded-potli-9547835.webp";
+import brocadeSareeLarge from "@/images/brocade-saree-5439054-large.webp";
+import brocadeSaree from "@/images/brocade-saree-5439054.webp";
+import goldJhumkasLarge from "@/images/gold-tone-jhumkas-29415954-large.webp";
+import goldJhumkas from "@/images/gold-tone-jhumkas-29415954.webp";
+import kurtaSetLarge from "@/images/kurta-set-20788490-large.webp";
+import kurtaSet from "@/images/kurta-set-20788490.webp";
+import openWeaveToteLarge from "@/images/open-weave-tote-29037186-large.webp";
+import openWeaveTote from "@/images/open-weave-tote-29037186.webp";
+import pearlDropsLarge from "@/images/pearl-drops-13595682-large.webp";
+import pearlDrops from "@/images/pearl-drops-13595682.webp";
+import poloShirtsLarge from "@/images/polo-shirts-38928670-large.webp";
+import poloShirts from "@/images/polo-shirts-38928670.webp";
+import printedKurtiLarge from "@/images/printed-kurti-35504991-large.webp";
+import printedKurti from "@/images/printed-kurti-35504991.webp";
+import roundPendantsLarge from "@/images/round-pendants-29502932-large.webp";
+import roundPendants from "@/images/round-pendants-29502932.webp";
+import silverDropsLarge from "@/images/silver-tone-drops-20850030-large.webp";
+import silverDrops from "@/images/silver-tone-drops-20850030.webp";
+import whiteTShirtLarge from "@/images/white-t-shirt-18257675-large.webp";
+import whiteTShirt from "@/images/white-t-shirt-18257675.webp";
+import wovenHandbagLarge from "@/images/woven-handbag-31039969-large.webp";
+import wovenHandbag from "@/images/woven-handbag-31039969.webp";
 import kasavuBorder from "@/images/kasavu-border.jpg";
-import kurtaSet from "@/images/kurta-set.jpg";
-import pearls from "@/images/pearls.jpg";
-import pendant from "@/images/pendant.jpg";
-import potli from "@/images/potli.jpg";
 import setMundu from "@/images/set-mundu.jpg";
-import sling from "@/images/sling.jpg";
-import tshirt from "@/images/tshirt.jpg";
+import earringCutout from "@/images/earring-cutout-13595682.webp";
 
 export const categories = [
   { slug: "jewellery", name: "Jewellery" },
@@ -24,6 +39,8 @@ export const categories = [
 export type CategorySlug = (typeof categories)[number]["slug"];
 export type Stock = "ready" | "pre-order" | "sold-out";
 export type Photo = { src: StaticImageData; alt: string };
+/** `large` is the same picture with more detail, for the product page. */
+export type ProductPhoto = Photo & { large: StaticImageData };
 
 export type Product = {
   slug: string;
@@ -35,9 +52,7 @@ export type Product = {
   priceCents: number | null;
   stock: Stock;
   description: string;
-  photo: Photo;
-  /** Larger first photo for the product page. */
-  mainPhoto?: Photo;
+  photo: ProductPhoto;
   /** Photo cropped to the item, shown beside the measuring line. */
   trueSizePhoto?: Photo;
   option?: { name: string; values: string[] };
@@ -80,31 +95,31 @@ const sizes = { name: "Size", values: ["[Size 1]", "[Size 2]", "[Size 3]"] };
 /** Example products only. Replace with real stock, photos and details. */
 export const products: Product[] = [
   {
-    slug: "blue-enamel-jhumkas",
-    name: "Blue enamel jhumkas",
+    slug: "pearl-drop-earrings",
+    name: "Pearl-drop earrings",
     category: "jewellery",
     detail: "[finish], [weight] g each",
     priceCents: null,
     stock: "ready",
-    description:
-      "Domed earrings with a stone-set flower, deep blue enamel and rows of small pearl-look beads. Made for celebrations.",
-    photo: { src: jhumka, alt: "Jhumka earring with a clear stone flower and blue enamel dome" },
-    mainPhoto: {
-      src: jhumkaPair,
-      alt: "Pair of jhumka earrings with clear stone flowers, blue enamel domes and pearl-look drops",
-    },
-    trueSizePhoto: { src: jhumkaTrueSize, alt: "One earring beside a line showing its length" },
-    option: { name: "Colour", values: ["Blue", "[Colour 2]"] },
-    specs: [
-      ["Length", "[00] mm"],
-      ["Weight", "[0] g each"],
-      ["Base metal", "[metal]"],
-      ["Finish", "[finish]"],
-      ["Post", "[metal]"],
-      ["Nickel", "[nickel status]"],
-      ["Stones", "[glass or synthetic]"],
-    ],
-    care: "Put them on last, after perfume and hairspray. Wipe with a soft, dry cloth and store in a pouch. Keep them dry, as water can loosen the stones.",
+    description: "Stone-set flowers above a crescent, with rows of pearl-look drops and dark red beads. Made for celebrations.",
+    photo: { src: pearlDrops, large: pearlDropsLarge, alt: "Gold-tone earring with a clear stone flower, dark red beads and pearl-look drops" },
+    trueSizePhoto: { src: earringCutout, alt: "One earring beside a line showing its length" },
+    option: { name: "Colour", values: ["Dark red", "[Colour 2]"] },
+    specs: jewellerySpecs,
+    care: jewelleryCare,
+  },
+  {
+    slug: "embroidered-kurta-set",
+    name: "Embroidered kurta set",
+    category: "clothing",
+    detail: "[fabric], [sizes]",
+    priceCents: null,
+    stock: "ready",
+    description: "A cream kurta and trousers with a fine band of floral embroidery.",
+    photo: { src: kurtaSet, large: kurtaSetLarge, alt: "Cream kurta with a floral embroidered trim" },
+    option: sizes,
+    specs: clothingSpecs,
+    care: fabricCare,
   },
   {
     slug: "painted-kasavu-saree",
@@ -114,59 +129,83 @@ export const products: Product[] = [
     priceCents: null,
     stock: "pre-order",
     description: "Cream cloth with a wide gold-coloured border and flowing painted flowers.",
-    photo: { src: kasavuBorder, alt: "Cream cloth with a gold border and painted flowers" },
+    photo: { src: kasavuBorder, large: kasavuBorder, alt: "Cream cloth with a gold border and painted flowers" },
     specs: festivalSpecs,
     care: fabricCare,
   },
   {
-    slug: "woven-sling-bag",
-    name: "Woven sling bag",
+    slug: "woven-basket-bag",
+    name: "Woven basket bag",
     category: "bags",
     detail: "[material], [size] cm",
     priceCents: null,
     stock: "ready",
-    description: "A soft brown woven bag with a pointed flap and a long strap.",
-    photo: { src: sling, alt: "Brown woven sling bag" },
+    description: "A tall natural basket with one slim handle, light enough for every day.",
+    photo: { src: basketBags, large: basketBagsLarge, alt: "Two natural woven basket bags" },
     specs: bagSpecs,
     care: "[Care instructions]",
   },
   {
-    slug: "kurta-set-with-scarf",
-    name: "Kurta set with scarf",
-    category: "clothing",
-    detail: "[fabric], [sizes]",
-    priceCents: null,
-    stock: "ready",
-    description: "A green kurta with embroidered sleeves and a bright matching scarf.",
-    photo: { src: kurtaSet, alt: "Green kurta worn with a bright scarf" },
-    option: sizes,
-    specs: clothingSpecs,
-    care: fabricCare,
-  },
-  {
-    slug: "pearl-look-strand",
-    name: "Pearl-look strand",
+    slug: "gold-tone-jhumkas",
+    name: "Gold-tone jhumkas",
     category: "jewellery",
-    detail: "[material], [length] cm",
+    detail: "[finish], [weight] g each",
     priceCents: null,
     stock: "ready",
-    description: "A simple strand of round pearl-look beads, for every day or a celebration.",
-    photo: { src: pearls, alt: "String of round pearl-look beads" },
+    description: "Small domed earrings with a red stone and patterned drops.",
+    photo: { src: goldJhumkas, large: goldJhumkasLarge, alt: "Gold-tone jhumka earrings with red stones, lying on white silk" },
     specs: jewellerySpecs,
     care: jewelleryCare,
   },
   {
-    slug: "printed-t-shirt",
-    name: "Printed T-shirt",
+    slug: "patterned-border-saree",
+    name: "Patterned border saree",
+    category: "festival-wear",
+    detail: "[fabric], [length] m",
+    priceCents: null,
+    stock: "ready",
+    description: "Dark cloth with red flowers and a bright red and green border.",
+    photo: { src: brocadeSaree, large: brocadeSareeLarge, alt: "Dark floral cloth with a red and green border, beside red patterned cloth" },
+    specs: festivalSpecs,
+    care: fabricCare,
+  },
+  {
+    slug: "open-weave-tote",
+    name: "Open-weave tote",
+    category: "bags",
+    detail: "[material], [size] cm",
+    priceCents: null,
+    stock: "ready",
+    description: "A deep, stretchy tote for markets, beach days and flowers.",
+    photo: { src: openWeaveTote, large: openWeaveToteLarge, alt: "Brown open-weave tote filled with white daisies" },
+    specs: bagSpecs,
+    care: "[Care instructions]",
+  },
+  {
+    slug: "printed-kurti",
+    name: "Printed kurti",
     category: "clothing",
     detail: "[fabric], [sizes]",
     priceCents: null,
-    stock: "ready",
-    description: "A green crew-neck T-shirt with a white print.",
-    photo: { src: tshirt, alt: "Green T-shirt with a white print" },
+    stock: "sold-out",
+    description: "A knee-length red kurti covered in flowers. Wear it with jeans or leggings.",
+    photo: { src: printedKurti, large: printedKurtiLarge, alt: "Red floral kurti worn with jeans" },
     option: sizes,
     specs: clothingSpecs,
     care: fabricCare,
+  },
+  {
+    slug: "round-pendants",
+    name: "Round pendants",
+    category: "jewellery",
+    detail: "[material], [weight] g",
+    priceCents: null,
+    stock: "ready",
+    description: "A textured disc or a pleated fan, each on a fine gold-tone chain.",
+    photo: { src: roundPendants, large: roundPendantsLarge, alt: "Two gold-tone pendant necklaces and a ring on a white surface" },
+    option: { name: "Style", values: ["Disc", "Fan"] },
+    specs: jewellerySpecs,
+    care: jewelleryCare,
   },
   {
     slug: "beaded-potli",
@@ -175,10 +214,35 @@ export const products: Product[] = [
     detail: "[material], [size] cm",
     priceCents: null,
     stock: "ready",
-    description: "A small drawstring pouch covered in beadwork, for festive evenings.",
-    photo: { src: potli, alt: "Beaded drawstring pouch" },
+    description: "A silver-grey drawstring pouch covered in beads, for festive evenings.",
+    photo: { src: beadedPotli, large: beadedPotliLarge, alt: "Silver-grey drawstring pouch covered in beads" },
     specs: bagSpecs,
     care: "[Care instructions]",
+  },
+  {
+    slug: "white-t-shirt",
+    name: "White T-shirt",
+    category: "clothing",
+    detail: "[fabric], [sizes]",
+    priceCents: null,
+    stock: "ready",
+    description: "A simple crew-neck T-shirt with a relaxed fit.",
+    photo: { src: whiteTShirt, large: whiteTShirtLarge, alt: "White T-shirt on a hanger" },
+    option: sizes,
+    specs: clothingSpecs,
+    care: fabricCare,
+  },
+  {
+    slug: "silver-tone-drops",
+    name: "Silver-tone drops",
+    category: "jewellery",
+    detail: "[finish], [weight] g each",
+    priceCents: null,
+    stock: "ready",
+    description: "Long earrings with patterned panels and clusters of pearl-look beads.",
+    photo: { src: silverDrops, large: silverDropsLarge, alt: "Silver-tone drop earrings with pearl-look beads" },
+    specs: jewellerySpecs,
+    care: jewelleryCare,
   },
   {
     slug: "printed-set-mundu",
@@ -188,58 +252,34 @@ export const products: Product[] = [
     priceCents: null,
     stock: "ready",
     description: "Cream cloth with a deep red and yellow leaf border.",
-    photo: { src: setMundu, alt: "Cream cloth with a printed border" },
+    photo: { src: setMundu, large: setMundu, alt: "Cream cloth with a printed border" },
     specs: festivalSpecs,
     care: fabricCare,
   },
   {
-    slug: "enamel-collar-necklace",
-    name: "Enamel collar necklace",
-    category: "jewellery",
-    detail: "[material], [weight] g",
-    priceCents: null,
-    stock: "ready",
-    description: "A curved gold-tone collar with coloured enamel and small drops.",
-    photo: { src: collarNecklace, alt: "Gold-tone necklace with coloured enamel and small drops" },
-    specs: jewellerySpecs,
-    care: jewelleryCare,
-  },
-  {
-    slug: "woven-jute-tote",
-    name: "Woven jute tote",
+    slug: "patterned-handbag",
+    name: "Patterned handbag",
     category: "bags",
     detail: "[material], [size] cm",
     priceCents: null,
     stock: "ready",
-    description: "A roomy natural tote with rope handles and brown flowers.",
-    photo: { src: juteTote, alt: "Woven jute bag with brown flowers" },
+    description: "A sturdy woven bag with striped bands and dark handles.",
+    photo: { src: wovenHandbag, large: wovenHandbagLarge, alt: "Woven handbag with striped bands, held in front of a pink dress" },
     specs: bagSpecs,
     care: "[Care instructions]",
   },
   {
-    slug: "embroidered-long-dress",
-    name: "Embroidered long dress",
+    slug: "polo-shirt",
+    name: "Polo shirt",
     category: "clothing",
     detail: "[fabric], [sizes]",
     priceCents: null,
-    stock: "sold-out",
-    description: "A long red dress with embroidered cuffs and hem.",
-    photo: { src: dress, alt: "Long red dress with embroidered cuffs" },
+    stock: "ready",
+    description: "A plain polo in many colours, handy for teams and events.",
+    photo: { src: poloShirts, large: poloShirtsLarge, alt: "Polo shirts in many colours on wooden hangers" },
     option: sizes,
     specs: clothingSpecs,
     care: fabricCare,
-  },
-  {
-    slug: "oval-pendant",
-    name: "Oval pendant",
-    category: "jewellery",
-    detail: "[material], [weight] g",
-    priceCents: null,
-    stock: "ready",
-    description: "A dark silver-tone pendant with an amber-coloured stone.",
-    photo: { src: pendant, alt: "Oval pendants with amber-coloured stones" },
-    specs: jewellerySpecs,
-    care: jewelleryCare,
   },
 ];
 

@@ -174,16 +174,24 @@ Backup fonts: Georgia for headings and Arial for body text.
 - Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64, 96, 150 px
 - Space between sections: about 90 px on phones, 150 px on desktop
 - Text is left-aligned; centre only very short messages
-- Photos have square corners, no shadow and no border, except the white edge where two photos overlap
+- Photos have 22 px rounded corners and a faint shadow
 - Separate content with space first, then a soft tint, then a hairline if still needed
 
 ### What makes it feel special
 
-Use each of these once on the homepage, and nowhere else:
+1. **White silk:** slow-moving pale folds behind the homepage only. The pointer presses into the cloth.
+2. **Hanging earrings:** a cut-out pair swings on fine threads, one of them behind a pane of frosted glass.
+3. **Staggered collections:** the second and fourth photos sit about 50 px lower than the others. Each photo tilts in 3D and its glass label floats above it.
+4. **Curved row:** new arrivals turn towards the shopper as they scroll sideways.
+5. **Magnifying lens:** on a product page, a round glass lens shows fine detail.
 
-1. **Layered main photo:** a small detail photo overlaps the lower left of the tall main photo, separated by a 12 px white edge, with a Sage Mist panel behind.
-2. **Staggered collections:** the second and fourth photos sit about 50 px lower than the others.
-3. **Overlapping festival panel:** the white text area cuts into the corner of the festival photo.
+### Frosted glass rules
+
+- Use glass only over a photo or silk, where there is something to blur: menu bar, collection labels, festival panel, stock labels.
+- Text on glass is Soft Charcoal. Check it is easy to read over the darkest part of the photo.
+- Keep long text, prices and forms on plain white.
+
+The wireframes below show the order of content. The finished look is in `web/`.
 
 If a page feels busy, remove something before making anything smaller.
 
@@ -429,8 +437,8 @@ Check the AI tool's terms allow business use. Do not make an image of a real per
 **Movement**
 - The bag slides open in 250 ms.
 - Buttons change colour in 200 ms.
-- The second product photo fades in over 250 ms.
-- Nothing else moves by itself.
+- Tilt, swing and lens follow the shopper's pointer or finger. The silk and earrings also drift gently.
+- Nothing flashes, bounces or gets in the way of buying.
 - Turn movement off for people who choose reduced motion on their device.
 
 ---

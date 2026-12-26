@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/BuyBox";
+import { PhotoLens } from "@/components/PhotoLens";
 import { ProductCard } from "@/components/ProductCard";
 import { formatPrice, getCategory, getProduct, products } from "@/lib/products";
 
@@ -20,7 +21,6 @@ export default async function Page({ params }: Props) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
   const category = getCategory(product.category)!;
-  const main = product.mainPhoto ?? product.photo;
   // One piece from each other collection, then one more from the same one.
   const others = products.filter((p) => p !== product && p.stock !== "sold-out");
   const related = [
@@ -37,7 +37,7 @@ export default async function Page({ params }: Props) {
       </nav>
       <div className="product gutter">
         <div className="gallery">
-          <Image src={main.src} alt={main.alt} className="photo" preload />
+          <PhotoLens src={product.photo.large} alt={product.photo.alt} />
           <div className="gallery-row">
             {product.trueSizePhoto && (
               <figure className="gallery-size">

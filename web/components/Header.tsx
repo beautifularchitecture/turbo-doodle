@@ -16,7 +16,7 @@ export function Header() {
   const path = usePathname();
   const count = useBag().reduce((total, item) => total + item.quantity, 0);
   return (
-    <header className="header gutter">
+    <header className="header glass">
       <Link href="/" className="logo">{site.name}</Link>
       <nav aria-label="Main">
         {links.map(({ href, label }) => (

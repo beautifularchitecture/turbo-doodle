@@ -20,14 +20,15 @@ Then open http://localhost:3000.
 - `lib/products.ts`: products, prices (in cents) and stock status
 - `lib/site.ts`: business name, ABN and contact details
 - `app/globals.css`: colours and layout, from `../docs/website-design-guide.md`
-- `images/`: cropped copies of the example photos in `../docs/images/`
+- `images/`: example photos. The number in a file name is its Pexels photo number; see `../docs/images/README.md` for the licence
+- `components/SilkBackground.tsx`, `HangingEarrings.tsx`, `Tilt.tsx`, `PhotoLens.tsx`: the moving silk, swinging earrings, 3D tilt and magnifying lens. They stop for visitors who ask for reduced motion, except the lens
 
 The bag is saved in the visitor's browser. Checkout is switched off.
 
 ## Before launch
 
 - Fill in every [bracket].
-- Replace every photo with our own stock. The current ones are examples, and some have no recorded licence.
+- Replace every photo with our own stock. The current ones are examples, and `kasavu-border.jpg` and `set-mundu.jpg` have no recorded licence.
 - Remove `robots` from `app/layout.tsx` so search engines can list the site.
 
 ## Later
