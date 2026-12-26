@@ -1,6 +1,8 @@
 # Website Design Guide
 
-For an online Indian jewellery store in Sydney. Give this file to a web designer, or use it as a brief for building the site.
+For an online store in Sydney selling India-made jewellery, clothing, festival wear and bags. Give this file to a web designer, or use it as a brief for building the site.
+
+**Preview:** [Calm white store design](https://claude.ai/artifact/YELENyFNpNWbSCUiV1K6rP) (private; the owner must share it before others can open it). If the preview and this guide differ, follow this guide.
 
 > Text in [brackets] still needs your decision. Example products and prices are placeholders.
 
@@ -8,67 +10,79 @@ For an online Indian jewellery store in Sydney. Give this file to a web designer
 
 ## 1. The idea
 
-**White space, true size.**
+**White, quiet and true to size.**
 
-The page is pure white and quiet. The jewellery supplies the colour and detail.
+The page is white, soft and unhurried. Large photos do the work. Everything else stays out of the way.
 
-One feature makes the site memorable: a **fine measuring line beside each piece**, showing its real length in millimetres and its weight in grams. It looks precise and elegant, and it answers a real question: *how big and heavy is this on my ear?*
+The feeling should be **clean, elegant, peaceful and calm**. That comes from four things: generous white space, muted sage instead of strong colour, light serif headings, and photos taken in soft daylight.
+
+One feature makes the site memorable: a **fine measuring line beside the product**, showing its real size. It answers a real question: *how big is this on me?*
 
 ```text
-         |-----
-    o    |
-   / \   |
-  /___\  |  48 mm
-   ooo   |  9 g each
-         |-----
++-----------+ --+
+|           |   |
+|  [photo]  |   |  [00] mm
+|           |   |  [0] g each
++-----------+ --+
 ```
 
-Use this line on main product images and the homepage. Do not use it as decoration elsewhere.
+Use the line on the homepage close-up and on product pages. Do not use it as decoration elsewhere.
+
+| Product | What the line or label shows |
+|---|---|
+| Jewellery | Length in mm and weight in g |
+| Clothing | Garment length in cm |
+| Festival wear | Length and width in m |
+| Bags | Height, width and handle drop in cm |
 
 ### Design rules
 
 1. White is the main colour, not an empty space to fill.
-2. One main action per screen.
-3. Photos are larger than text.
-4. Green means "you can act on this".
+2. Photos are larger than text. Use real photos, never drawings or clip art.
+3. One main action per screen.
+4. Sage means "you can act on this".
 5. If an element does not help someone choose or buy, remove it.
 
 ---
 
 ## 2. Colours
 
-The green comes from the palakka stone in Kerala jewellery. It is distinctive, festive and easy to read on white.
+Soft sage and warm charcoal on white. Nothing is pure black, and nothing is bright.
 
 | Name | Hex | Use | Contrast on white |
 |---|---|---|---|
 | Pure White | `#FFFFFF` | Page background, cards, checkout | n/a |
-| Mist | `#F5F7F6` | Image background, footer, quiet sections | n/a |
-| Ink | `#17201D` | Headings, body text, prices | 16.7:1 |
-| Stone Grey | `#59635F` | Secondary text | 6.2:1 |
-| Palakka Green | `#0B5743` | Main buttons, links, selected items | 8.5:1 |
-| Deep Green | `#073E30` | Button hover and press | 12.1:1 |
-| Antique Brass | `#866526` | Measuring line only | 5.4:1 |
-| Ruby | `#A11D3A` | Errors and sale prices only | 7.6:1 |
+| Whisper | `#F7F9F7` | Quiet sections, such as group orders | n/a |
+| Sage Mist | `#EEF2EF` | Footer, photo spaces, selected background | n/a |
+| Soft Charcoal | `#2B3330` | Headings, body text, prices | 12.9:1 |
+| Stone | `#5E6863` | Secondary text | 5.7:1 |
+| Sage | `#4F6B5E` | Main buttons, links, selected items | 5.8:1 |
+| Deep Sage | `#3C5449` | Button hover and press, outlined button text | 8.2:1 |
+| Soft Brass | `#A58A57` | Measuring line only, never text | 3.3:1 |
+| Clay | `#9A4A3C` | Errors and sale prices only | 6.1:1 |
 
 **Supporting tints**
 
 | Name | Hex | Use |
 |---|---|---|
-| Hairline | `#DFE5E2` | Decorative dividers |
-| Field Border | `#7C8783` | Input borders; 3.7:1 on white |
-| Pale Green | `#E8F1ED` | Selected or success background |
+| Hairline | `#E3E9E5` | Decorative dividers |
+| Field Border | `#7F8984` | Input borders; 3.6:1 on white |
+| Pearl | `#F3F1EC` | Photo space while a picture loads |
+| Blush | `#F1EEEC` | Photo space while a picture loads |
 
-All text colours above pass the WCAG AA level of 4.5:1 on white.
+All text colours pass the WCAG AA level of 4.5:1 on white, Whisper and Sage Mist. Soft Brass does not, so the measurements beside the line use Stone.
 
 ### Balance
 
-- About 80% white and Mist
-- About 15% Ink and Stone Grey
-- About 5% green, brass and ruby
+- About 85% white, Whisper and Sage Mist
+- About 12% Soft Charcoal and Stone
+- About 3% Sage, Soft Brass and Clay
+
+The products bring the strong colour. The page should not compete with them.
 
 ### Avoid
 
-- Shiny gold gradients and glitter effects
+- Pure black, bright green, shiny gold gradients and glitter effects
 - Mandala patterns behind text
 - Gold body text
 - More than one strong colour in the same section
@@ -80,7 +94,7 @@ All text colours above pass the WCAG AA level of 4.5:1 on white.
 
 | Role | Font | Why |
 |---|---|---|
-| Headings and logo text | **Marcellus** | Its carved, flared letters suit metalwork and stay clean |
+| Headings and logo text | **Cormorant Garamond** | Light, graceful and calm at large sizes |
 | Everything else | **Figtree** | Clear on phones, friendly, easy to read in forms |
 
 Backup fonts: Georgia for headings and Arial for body text.
@@ -89,20 +103,23 @@ Backup fonts: Georgia for headings and Arial for body text.
 
 | Element | Phone | Desktop | Weight | Line height |
 |---|---|---|---|---|
-| Homepage headline | 38 px | 64 px | 400 | 1.08 |
-| Page title | 32 px | 44 px | 400 | 1.15 |
-| Section heading | 26 px | 32 px | 400 | 1.2 |
-| Product name on its page | 28 px | 36 px | 400 | 1.2 |
-| Product name in a grid | 16 px | 17 px | 500 | 1.4 |
-| Body text | 16 px | 17 px | 400 | 1.6 |
-| Price on product page | 20 px | 22 px | 600 | 1.3 |
-| Button | 16 px | 16 px | 600 | 1 |
-| Small text | 14 px | 14 px | 400 | 1.5 |
+| Homepage headline | 46 px | 84 px | 400 | 1.0 |
+| Page title | 36 px | 52 px | 400 | 1.1 |
+| Section heading | 34 px | 50 px | 400 | 1.1 |
+| Large statement, once per page | 40 px | 66 px | 400 | 1.04 |
+| Collection name | 30 px | 30 px | 500 | 1.2 |
+| Product name on its page | 32 px | 40 px | 500 | 1.15 |
+| Product name in a grid (Figtree) | 16 px | 17 px | 500 | 1.5 |
+| Body text | 16 px | 17 px | 400 | 1.65 |
+| Price on product page | 20 px | 22 px | 500 | 1.3 |
+| Button | 16 px | 17 px | 500 | 1 |
+| Small text | 15 px | 15 px | 400 | 1.5 |
 
 ### Rules
 
-- Use sentence case: "Shop earrings", not "SHOP EARRINGS".
-- Marcellus has one weight. Do not apply fake bold.
+- Use sentence case: "Shop the collection", not "SHOP THE COLLECTION".
+- Use Cormorant Garamond only at 26 px or larger. Its thin strokes are hard to read when small.
+- Never use it for prices, buttons, forms or care instructions.
 - Keep paragraphs under about 65 characters wide.
 - Align prices and measurements using equal-width numbers.
 - Never go below 14 px.
@@ -113,16 +130,17 @@ Backup fonts: Georgia for headings and Arial for body text.
 
 | Type | Look | Use |
 |---|---|---|
-| Primary | Green fill, white text | One main action: "Add to bag" |
-| Secondary | White fill, green outline and text | Second choice: "View size guide" |
-| Text link | Green, underlined | Low-priority action |
-| Disabled | Mist fill, grey text, clear reason | "Sold out" |
+| Primary | Sage fill, white text | One main action: "Add to bag" |
+| Secondary | White fill, sage outline, Deep Sage text | Second choice: "Request a group quote" |
+| Text link | Deep Sage, thin underline | Low-priority action: "View all" |
+| Disabled | Sage Mist fill, Stone text, clear reason | "Sold out" |
 
 ### Exact style
 
 - Height: 52 px on main buttons, 44 px minimum elsewhere
-- Side padding: 28 px
-- Corner radius: 2 px, so edges look crisp but not harsh
+- Side padding: 34 px
+- Fully rounded ends (26 px radius)
+- Medium weight text, not bold
 - No shadow, gradient or arrow
 - "Add to bag" is full width on phones
 
@@ -130,9 +148,9 @@ Backup fonts: Georgia for headings and Arial for body text.
 
 | State | What changes |
 |---|---|
-| Hover | Green changes to Deep Green over 150 ms |
-| Press | Stays Deep Green and moves down 1 px |
-| Keyboard focus | 2 px Ink outline with a 3 px gap |
+| Hover | Sage changes to Deep Sage over 200 ms |
+| Press | Stays Deep Sage |
+| Keyboard focus | 2 px Soft Charcoal outline with a 3 px gap |
 | Loading | "Adding..." and button cannot be pressed twice |
 | Done | "Added to bag", then the bag summary opens |
 
@@ -140,7 +158,7 @@ Backup fonts: Georgia for headings and Arial for body text.
 
 | Use | Avoid |
 |---|---|
-| Shop earrings | Discover more |
+| Shop the collection | Discover more |
 | Add to bag | Buy now! Limited time! |
 | Request a group quote | Submit |
 | Join the waitlist | Click here |
@@ -149,14 +167,25 @@ Backup fonts: Georgia for headings and Arial for body text.
 
 ## 5. Layout and spacing
 
-- Maximum page width: 1280 px
-- Side margin: 20 px on phones, 32 px on tablets, 48 px on desktop
-- Grid: 4 columns on phones, 8 on tablets, 12 on desktop
-- Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px
-- Space between sections: 64 px on phones, 112 px on desktop
-- Text is left-aligned; centre only the logo and very short messages
-- Product images are square-cornered with no shadow
-- Separate content with space first, then a hairline if still needed
+- The festival photo runs to the left edge of the screen
+- Maximum width for other content: 1280 px
+- Side margin: 20 px on phones, about 5% of the screen on larger sizes
+- Grid gaps: 14 px on phones, 28 px on desktop
+- Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64, 96, 150 px
+- Space between sections: about 90 px on phones, 150 px on desktop
+- Text is left-aligned; centre only very short messages
+- Photos have square corners, no shadow and no border, except the white edge where two photos overlap
+- Separate content with space first, then a soft tint, then a hairline if still needed
+
+### What makes it feel special
+
+Use each of these once on the homepage, and nowhere else:
+
+1. **Layered main photo:** a small detail photo overlaps the lower left of the tall main photo, separated by a 12 px white edge, with a Sage Mist panel behind.
+2. **Staggered collections:** the second and fourth photos sit about 50 px lower than the others.
+3. **Overlapping festival panel:** the white text area cuts into the corner of the festival photo.
+
+If a page feels busy, remove something before making anything smaller.
 
 ---
 
@@ -165,13 +194,14 @@ Backup fonts: Georgia for headings and Arial for body text.
 ```text
 Home
 Shop
-  Earrings
-  Necklaces
-  Bangles and cuffs
-  Rings
+  Jewellery (earrings, necklaces, bangles, rings)
+  Clothing (kurtis, kurta sets, dresses, T-shirts)
+  Festival wear (kasavu sarees, set mundu)
+  Bags (totes, potlis, jute, slings)
   Festival edit (seasonal: Vishu, Onam, Navratri, Diwali)
 Group orders
-Care and skin guide
+Care guide
+  One page for each product type
 About us
 Help
   Size guide
@@ -180,8 +210,8 @@ Help
   Contact
 ```
 
-**Main menu:** Shop, Group orders, Care guide, About
-**Icons with text labels for screen readers:** Search, Account, Bag
+**Main menu:** Shop, Group orders, Care guide, About, Bag. On phones, use a menu button and keep Bag visible.
+**Also include:** Search and Account, with text labels for screen readers.
 
 Only show a category once it has at least four products.
 
@@ -193,49 +223,56 @@ Only show a category once it has at least four products.
 
 ```text
 +------------------------------------------------------------+
-| [Logo]     Shop  Group orders  Care guide  About    Q  Bag |
-+------------------------------------------------------------+
-|                                                            |
-|  Indian jewellery,                    [ Large photo of  ]  |
-|  light enough                         [ one jhumka on   ]| |
-|  for every day.                       [ pure white      ]| 48 mm
-|                                       [                 ]| 9 g |
-|  [Shop earrings]                                           |
-|                                                            |
-+------------------------------------------------------------+
-|  Shop by type:  Earrings | Necklaces | Bangles | Rings      |
-+------------------------------------------------------------+
-|  Light everyday earrings                                   |
-|  [photo]      [photo]      [photo]      [photo]            |
-|  Name         Name         Name         Name               |
-|  $00, 9 g     $00, 7 g     $00, 11 g    $00, 8 g           |
-+------------------------------------------------------------+
-|  [Wide photo of people wearing    Matching sets for groups |
-|   coordinated jewellery]          [Request a group quote]  |
-+------------------------------------------------------------+
-|  Know what touches your skin                               |
-|  Base metal, post and weight are listed for every piece.   |
-|  Read the skin guide                                       |
-+------------------------------------------------------------+
-|  Delivery   Returns   Care   Contact   Social   ABN         |
+| [Logo]          Shop  Group orders  Care guide  About  Bag |
+|                                          ..................|
+|  Beautiful things,                +---------------------+..|
+|  quietly made                     |                     |..|
+|  in India                         |    [Main photo]     |..|
+|                            +------+--+                  |..|
+|  [Shop the collection]     | [Detail]|                  |..|
+|                            |         |------------------+  |
+|                            +---------+                     |
+|  Shop by collection                                        |
+|  [photo]                     [photo]                       |
+|  Jewellery     [photo]       Festival wear   [photo]       |
+|                Clothing                      Bags          |
++--------------------------------+                           |
+|       [Festival photo]         |                           |
+|                         +------+                           |
+|                         |  Celebrating together?           |
+|                         |  [Request a group quote]         |
++-------------------------+                                  |
+|  New arrivals                                    View all  |
+|  [photo]       [photo]       [photo]         [photo]       |
+|  Name          Name          Name            Name          |
+|  $00           $00           $00             $00           |
+|............................................................|
+|.. Every piece measured.          [Close-up] |            ..|
+|.. Every material named.          [ photo  ] | 00 mm      ..|
+|............................................................|
+|  Business name          Shop links          Help links     |
+|  ABN                                                       |
 +------------------------------------------------------------+
 ```
+
+Dotted areas are Sage Mist.
 
 ### Order on phones
 
 1. Logo, menu, search and bag
-2. Product photo with measuring line
-3. Headline and "Shop earrings"
-4. Product types in two columns
-5. Four featured products in two columns
-6. Group orders
-7. Skin and care guide
+2. Headline and "Shop the collection"
+3. Main photo with the detail photo overlapping it
+4. Four collections in two columns
+5. Festival photo and group orders
+6. Four new arrivals in two columns
+7. Close-up with measuring line
 8. Footer
 
 ### Before using this copy
 
-- Say "light" only if the featured earrings meet your weight target.
-- Publish the skin statement only when every product has those details.
+- Say "small batches" only if it is true.
+- Use "Every piece measured. Every material named." only when it is true for every product.
+- Show only the collections you sell at launch.
 - Do not use an automatic slideshow or an opening pop-up.
 
 ---
@@ -243,25 +280,33 @@ Only show a category once it has at least four products.
 ## 8. Shop page
 
 - 2 products per row on phones, 3 on tablets and 4 on desktop
-- Show photo, name, price, finish and weight
-- Show a second photo of the item being worn on desktop hover
+- Photos in the same upright 4:5 shape
+- Show photo, name, one useful detail and price
+- Show a second photo of the item being worn or carried on desktop hover
 - Keep Filter and Sort visible while scrolling on phones
 - Show the number of results and an easy "Clear filters" option
 - Use "Show more products", not endless scrolling
 
+**Detail to show under the name**
+
+| Product | Detail |
+|---|---|
+| Jewellery | Finish and weight |
+| Clothing | Fabric and sizes in stock |
+| Festival wear | Fabric and length |
+| Bags | Material and size |
+
 **Filters**
 
-| Filter | Options |
+| Collection | Filters |
 |---|---|
-| Type | Studs, jhumkas, hoops, necklaces, cuffs |
-| Weight per earring | Under 5 g, 5 to 10 g, 10 to 15 g |
-| Post material | Titanium, tested nickel-free, other |
-| Finish | Oxidised, matte gold, gold-plated, enamel |
-| Occasion | Everyday, festival, wedding, dance |
-| Price | Under $25, $25 to $50, over $50 |
-| Availability | Ready to ship, pre-order |
+| All | Price, occasion, ready to ship or pre-order |
+| Jewellery | Type, finish, post material, weight per earring |
+| Clothing | Type, size, fabric, colour |
+| Festival wear | Type, border style, blouse piece included |
+| Bags | Type, material, closure |
 
-The weight and post filters fit your brand especially well. Make them easy to see.
+Only show filters that have enough products to be useful.
 
 ---
 
@@ -270,26 +315,34 @@ The weight and post filters fit your brand especially well. Make them easy to se
 ```text
 +-------------------------------+----------------------------+
 |                               | Product name               |
-|  [ Large photo with       ]|  | $00                        |
-|  [ measuring line         ]|  | Short plain description    |
+|  [ Large photo ]              | $00                        |
+|                               | Short plain description    |
 |                               |                            |
-|  [Worn] [Back] [Close-up]     | Finish:  (Gold) (Silver)   |
-|                               | [        Add to bag      ] |
+|  [Worn] [Detail] [True size]  | Colour or size             |
+|                               | (       Add to bag       ) |
 |                               | Ready to ship from Sydney  |
 |                               |                            |
-|                               | Weight       9 g each      |
-|                               | Length       48 mm         |
-|                               | Base metal   Brass         |
-|                               | Post         Titanium      |
-|                               | Nickel       Tested, report|
+|                               | Size and materials         |
+|                               | (open, see table below)    |
 |                               |                            |
 |                               | + Care                     |
 |                               | + Delivery and returns     |
 +-------------------------------+----------------------------+
 ```
 
+**Always show, without a click**
+
+| Product | Details |
+|---|---|
+| Jewellery | Weight, length, base metal, post material, nickel status |
+| Clothing | Fibre content, lining, garment measurements for each size |
+| Festival wear | Fabric, border type, length and width, blouse piece included or not |
+| Bags | Material, size, handle drop, closure |
+
+The full lists are in the product guides: [jewellery](jewellery-guide.md), [women's clothing](womens-clothing-guide.md), [festival wear](festival-wear-guide.md), [T-shirts](tshirts-guide.md) and [bags](bags-guide.md). Those guides also hold private information, so do not send them to a designer without removing Part B.
+
 - Show price, options, stock status and "Add to bag" without a long scroll.
-- Keep material and weight details open. Do not hide them.
+- Put a size chart link beside the size choice for clothing.
 - Keep the add button at the bottom of the screen on phones.
 - For a pre-order, show the expected dispatch date **above** the button.
 - Show no more than four related products.
@@ -313,16 +366,16 @@ Do not use fake countdowns, false low-stock messages, pre-ticked extras or hidde
 
 ## 11. Group order page
 
-This page could be your strongest difference from other stores.
+This page could be your strongest difference from other stores. It covers matching jewellery, festival wear, T-shirts and custom bags.
 
-**Headline:** Matching sets for your group
+**Headline:** Celebrating together?
 
 **Steps**
 1. Tell us the event, quantity and date.
 2. Approve a sample and quote.
 3. Pay the deposit, then we order.
 
-**Form fields:** name, email or phone, group type, quantity, date needed, budget and optional photo.
+**Form fields:** name, email or phone, group type, product, quantity, date needed, budget and optional photo.
 
 **Button:** Request a group quote
 **Success message:** "Request received. We'll reply within [X] business days."
@@ -331,32 +384,52 @@ This page could be your strongest difference from other stores.
 
 ## 12. Photography
 
-| Photo | Requirement |
-|---|---|
-| Main | One piece on pure white with a soft natural shadow |
-| Size | Same photo with the brass measuring line |
-| Worn | On an adult, close enough to judge scale |
-| Back | Shows post, clasp or closure |
-| Detail | Shows texture, enamel or stones |
+Photos decide whether this site looks professional. Spend time here before anything else.
 
-- Use square images, at least 2000 x 2000 px, for product photos.
-- Keep the camera angle, light and crop the same.
-- Use soft window light or one soft light and a white reflector.
+**The look:** soft daylight, white or very pale surroundings, one clear subject and plenty of empty space.
+
+| Photo | Shape | Requirement |
+|---|---|---|
+| Main homepage photo | Tall, about 3:5 | One striking piece, shown whole, on a plain background |
+| Homepage detail photo | Square | Fabric, border or texture that contrasts with the main photo |
+| Festival photo | Landscape, about 5:4 | Festival fabric close up, or people wearing matching pieces |
+| Collection photo | Upright 3:4 | One typical item for each collection |
+| Product photo | Upright 4:5 | One item on white with a soft natural shadow |
+| True size | Upright 4:5 | Item fills the full height, with the measuring line beside it |
+| Worn or carried | Upright 4:5 | On an adult, close enough to judge scale |
+| Detail | Upright 4:5 | Clasp, fabric, print, border or stitching |
+
+- Take photos at least 2000 px on the longest side.
+- Keep the camera angle, light, distance and crop the same for every product.
+- Use soft window light and a sheet of white card to brighten the shadows.
+- Steam clothing and festival wear first.
 - Show accurate colours. Do not hide marks through editing.
 - Use models with a range of ages and skin tones, with written consent.
 - Do not copy photos from suppliers unless you have permission.
-- Compress images for the web, ideally below about 250 KB each.
+- The example photos in this project's `images/` folders are not our stock. The preview uses some of them, with colours softened, to show the layout. Replace them all before launch.
+- Compress images for the web, ideally below about 250 KB each, or 400 KB for the main photo.
+
+### Using AI images
+
+| Use | Allowed? |
+|---|---|
+| Main or festival photo while designing | Yes |
+| Main or festival photo on the live site | Only if it does not show or suggest products you do not sell |
+| Cleaning up the background of your own product photo | Yes, if colour, shape and detail stay true |
+| Photo of an item for sale | No. Use the real item, so buyers are not misled |
+
+Check the AI tool's terms allow business use. Do not make an image of a real person without their consent.
 
 ---
 
 ## 13. Icons and movement
 
-**Icons:** simple 1.5 px outlines, 24 px size, Ink colour. Use them for search, bag, menu and close only. Avoid emoji and decorative icons.
+**Icons:** simple 1.5 px outlines, 24 px size, Soft Charcoal. Use them for search, bag, menu and close only. Avoid emoji and decorative icons.
 
 **Movement**
-- When a product page opens, the measuring line draws once in 500 ms.
-- The bag slides open in 200 ms.
-- Buttons change colour in 150 ms.
+- The bag slides open in 250 ms.
+- Buttons change colour in 200 ms.
+- The second product photo fades in over 250 ms.
 - Nothing else moves by itself.
 - Turn movement off for people who choose reduced motion on their device.
 
@@ -364,17 +437,17 @@ This page could be your strongest difference from other stores.
 
 ## 14. Words and tone
 
-Clear, warm and exact. Sound like a helpful person at a market stall.
+Clear, warm and unhurried. Sound like a helpful person at a market stall. Use short sentences and no exclamation marks.
 
 | Moment | Write |
 |---|---|
-| Empty bag | "Your bag is empty. Shop earrings" |
+| Empty bag | "Your bag is empty. Shop the collection" |
 | No results | "No pieces match these filters. Clear filters" |
 | Sold out | "Sold out. Join the waitlist" |
 | Wrong email | "Enter an email address like name@example.com" |
 | Payment fails | "Payment did not go through. Check your card details or try another method." |
 
-Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof" and "handmade" unless you can support them.
+Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof", "eco-friendly" and "handmade" unless you can support them.
 
 ---
 
@@ -385,6 +458,7 @@ Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof" and "handmade" un
 - [ ] Every product image has useful alt text
 - [ ] Every form field has a visible label
 - [ ] Touch areas are at least 44 x 44 px
+- [ ] Text placed over a photo is avoided, or stays easy to read
 - [ ] Text can be enlarged to 200% without breaking
 - [ ] Errors use words as well as colour
 - [ ] Main content loads within 2.5 seconds on mobile
@@ -398,29 +472,30 @@ Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof" and "handmade" un
 ```css
 :root {
   --white: #FFFFFF;
-  --mist: #F5F7F6;
-  --ink: #17201D;
-  --grey: #59635F;
-  --green: #0B5743;
-  --green-deep: #073E30;
-  --green-pale: #E8F1ED;
-  --brass: #866526;
-  --ruby: #A11D3A;
-  --hairline: #DFE5E2;
-  --field-border: #7C8783;
+  --whisper: #F7F9F7;
+  --mist: #EEF2EF;
+  --ink: #2B3330;
+  --stone: #5E6863;
+  --sage: #4F6B5E;
+  --sage-deep: #3C5449;
+  --brass: #A58A57;
+  --clay: #9A4A3C;
+  --hairline: #E3E9E5;
+  --field-border: #7F8984;
 
-  --font-heading: "Marcellus", Georgia, serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Figtree", Arial, sans-serif;
 
   --page-width: 1280px;
-  --radius: 2px;
+  --button-radius: 26px;
+  --field-radius: 6px;
 }
 
 body {
   margin: 0;
   background: var(--white);
   color: var(--ink);
-  font: 400 1rem/1.6 var(--font-body);
+  font: 400 1.0625rem/1.65 var(--font-body);
 }
 
 h1, h2, h3 {
@@ -429,35 +504,46 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-h1 { font-size: clamp(2.375rem, 5vw, 4rem); line-height: 1.08; }
+h1 { font-size: clamp(2.875rem, 6.6vw, 5.5rem); line-height: 1; }
+h2 { font-size: clamp(2.125rem, 4vw, 3.125rem); line-height: 1.1; }
+
+.photo { display: block; width: 100%; object-fit: cover; background: var(--mist); }
+.photo--product { aspect-ratio: 4 / 5; }
+.photo--collection { aspect-ratio: 3 / 4; }
+
+.measure { color: var(--stone); }
+.measure-line {
+  width: 9px;
+  border: 1px solid var(--brass);
+  border-left: 0;
+}
 
 .price, .measure { font-variant-numeric: tabular-nums; }
 
 .button {
   min-height: 52px;
-  padding: 0 28px;
-  border: 1px solid var(--green);
-  border-radius: var(--radius);
-  background: var(--green);
+  padding: 0 34px;
+  border: 1px solid var(--sage);
+  border-radius: var(--button-radius);
+  background: var(--sage);
   color: var(--white);
-  font: 600 1rem/1 var(--font-body);
+  font: 500 1rem/1 var(--font-body);
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background-color 200ms ease;
 }
 
-.button:hover { background: var(--green-deep); }
-.button:active { background: var(--green-deep); transform: translateY(1px); }
+.button:hover { background: var(--sage-deep); }
+.button:active { background: var(--sage-deep); }
 
-.button--secondary { background: var(--white); color: var(--green); }
+.button--secondary { background: var(--white); color: var(--sage-deep); }
 .button--secondary:hover,
-.button--secondary:active { background: var(--green-pale); }
+.button--secondary:active { background: var(--mist); }
 
 .button:disabled {
   border-color: var(--hairline);
   background: var(--mist);
-  color: var(--grey);
+  color: var(--stone);
   cursor: not-allowed;
-  transform: none;
 }
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -466,7 +552,7 @@ input, select, textarea {
   min-height: 48px;
   padding: 0 14px;
   border: 1px solid var(--field-border);
-  border-radius: var(--radius);
+  border-radius: var(--field-radius);
   background: var(--white);
   color: var(--ink);
   font: inherit;
@@ -489,11 +575,12 @@ textarea { padding-block: 12px; }
 | Design item | How to do it |
 |---|---|
 | Colours | Set them in Site design; if a colour is unavailable, use the closest one |
-| Fonts | Look for Marcellus and Figtree; custom font uploads need a paid plan |
-| Buttons | Choose filled primary, outlined secondary and sharp or slightly rounded corners |
+| Fonts | Look for Cormorant Garamond and Figtree. If unavailable, choose another light serif for headings and a simple sans serif for text; custom font uploads need a paid plan |
+| Buttons | Choose filled primary, outlined secondary and fully rounded corners |
+| Large photos | Crop to the shapes in the photography section before uploading |
 | Measuring line | Add it to the product photo, so no custom code is needed |
 | Material details | Put them at the top of each product description |
-| Weight and post filters | Check what your plan supports; use categories if filters are unavailable |
+| Filters | Check what your plan supports; use categories if filters are unavailable |
 | Custom web address | Needs a paid plan |
 
 Start with the free plan while testing. Upgrade when sales justify it, or when you need your own web address. Check current plan features before paying.
@@ -503,11 +590,11 @@ Start with the free plan while testing. Upgrade when sales justify it, or when y
 ## 18. Build order
 
 1. Choose the business name and logo.
-2. Photograph 8 to 12 products in one consistent style.
+2. Photograph 8 to 12 products in one consistent style, plus the main and festival photos.
 3. Build Home, Shop, Product, Group orders, Care, About and Help.
 4. Add the filled-in delivery, returns and privacy information.
 5. Place test orders on a phone and laptop.
-6. Ask five people to find an earring under 10 g and buy it.
+6. Ask five people to find a gift under [A$ amount], check its size and buy it.
 7. Fix anything that makes them stop or ask for help.
 8. Launch.
 
@@ -515,7 +602,9 @@ Start with the free plan while testing. Upgrade when sales justify it, or when y
 
 - [ ] Is the product the first thing people notice?
 - [ ] Can a visitor tell what you sell within five seconds?
-- [ ] Is there only one green filled button in each view?
-- [ ] Are weight, size, base metal and post material easy to find?
+- [ ] Is there only one sage filled button in each view?
+- [ ] Are size and materials easy to find for every type of product?
+- [ ] Do all product photos share the same light, angle and crop?
+- [ ] Does the page still feel calm on a phone?
 - [ ] Is every product claim true and supported?
 - [ ] Can one more decorative item be removed?
