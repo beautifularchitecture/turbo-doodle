@@ -1,0 +1,32 @@
+import Link from "next/link";
+import { categories } from "@/lib/products";
+import { site } from "@/lib/site";
+
+export function Footer() {
+  return (
+    <footer className="footer gutter">
+      <div className="footer-top">
+        <div>
+          <div className="footer-name">{site.name}</div>
+          <p>Sydney, Australia</p>
+        </div>
+        <div className="footer-links">
+          <nav aria-label="Shop">
+            <strong>Shop</strong>
+            {categories.map((c) => (
+              <Link key={c.slug} href={`/shop/${c.slug}/`}>{c.name}</Link>
+            ))}
+          </nav>
+          <nav aria-label="Help">
+            <strong>Help</strong>
+            <Link href="/help/#delivery">Delivery</Link>
+            <Link href="/help/#returns">Returns</Link>
+            <Link href="/care/">Care guide</Link>
+            <Link href="/help/#contact">Contact</Link>
+          </nav>
+        </div>
+      </div>
+      <p className="small">ABN {site.abn}</p>
+    </footer>
+  );
+}
