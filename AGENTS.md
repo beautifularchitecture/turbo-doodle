@@ -1,12 +1,14 @@
 # AGENTS.md
 
-Planning documents for a small Sydney business selling India-made clothing, bags and fashion jewellery. There is no code, build or test setup.
+Planning documents for a small Sydney business selling India-made clothing, bags and fashion jewellery. The website code is in `web/` (Next.js static export; see `web/README.md`).
 
 - `business-intent.md`: scope, roles (the owner, "Me", is in Sydney; a partner is in India), costs, plan, open decisions.
 - `jewellery-guide.md`: general jewellery reference, not a commitment to stock or do everything in it. Part A is customer-facing website copy. Part B (from `# PART B`) is private.
 - `bags-guide.md`, `womens-clothing-guide.md`, `festival-wear-guide.md`, `tshirts-guide.md`: the same format for the other products. Part B is private in each.
 - `images/jewellery/`: openly licensed example photos, not our stock. Keep the guide's photo credits in step with them.
-- Other `images/` folders: example photos with no recorded source or licence yet. Do not publish them until credited.
+- `web/`: run `npm run lint`, `npm run typecheck` and `npm run build` after changes. Customer-facing copy rules below apply here too.
+- `docs/images/<product>/<type>/`: Pexels example photos, listed in `docs/images/sources.csv`. Not our stock. Read `docs/images/README.md` before using one.
+- Photos directly inside `docs/images/` product folders, other than jewellery, have no recorded source or licence. Do not publish them until credited.
 
 ## Editing rules
 

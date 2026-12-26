@@ -1,0 +1,33 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useBag } from "@/lib/bag";
+import { site } from "@/lib/site";
+
+const links = [
+  { href: "/shop/", label: "Shop" },
+  { href: "/group-orders/", label: "Group orders" },
+  { href: "/care/", label: "Care guide" },
+  { href: "/about/", label: "About" },
+];
+
+export function Header() {
+  const path = usePathname();
+  const count = useBag().reduce((total, item) => total + item.quantity, 0);
+  return (
+    <header className="header glass">
+      <Link href="/" className="logo">{site.name}</Link>
+      <nav aria-label="Main">
+        {links.map(({ href, label }) => (
+          <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <Link href="/bag/" className="bag-link">
+        Bag{count > 0 && <> ({count})</>}
+      </Link>
+    </header>
+  );
+}

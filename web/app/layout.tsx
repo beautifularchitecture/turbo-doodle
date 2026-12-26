@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource-variable/figtree";
+import "./globals.css";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { Tilt } from "@/components/Tilt";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: { default: site.name, template: `%s | ${site.name}` },
+  description: "Jewellery, clothing, festival wear and bags from India, brought to Sydney in small batches.",
+  // Keep the unfinished site out of search results. Remove at launch.
+  robots: { index: false, follow: false },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-AU">
+      <body>
+        <a className="skip-link" href="#content">Skip to content</a>
+        <Header />
+        <main id="content">{children}</main>
+        <Footer />
+        <Tilt />
+      </body>
+    </html>
+  );
+}
