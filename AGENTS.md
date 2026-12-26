@@ -1,0 +1,27 @@
+# AGENTS.md
+
+Planning documents for a small Sydney business selling India-made clothing, bags and fashion jewellery. There is no code, build or test setup.
+
+- `business-intent.md`: scope, roles (the owner, "Me", is in Sydney; a partner is in India), costs, plan, open decisions.
+- `jewellery-guide.md`: general jewellery reference, not a commitment to stock or do everything in it. Part A is customer-facing website copy. Part B (from `# PART B`) is private.
+- `images/jewellery/`: openly licensed example photos, not our stock. Keep the guide's photo credits in step with them.
+
+## Editing rules
+
+- Use Australian English, A$, and metric units.
+- Square-bracket fields and the items under "To decide" are unresolved. Do not invent values for them.
+- Food and slippers are currently out of scope.
+- If costs, quantities or prices change, recalculate the totals and profit/shortfall figures in the Money section.
+- Keep documents concise and in plain language, using the existing short sections and tables.
+
+## Customer-facing copy
+
+- Never include Part B or other internal material (suppliers, costs, testing, batch numbers).
+- Part A is not ready to publish until brackets are filled and every statement matches actual stock. Its durability ratings are general guidance, not test results.
+- Do not add claims such as hypoallergenic, waterproof, tarnish-proof, lead-free or real gold/silver/kundan. See "Claims to be careful with" in the guide for permitted wording and the evidence it needs.
+- Nothing in returns or refund wording may limit Australian Consumer Law rights.
+- Designs must be original or licensed.
+
+## Legal and regulatory facts
+
+- Verify thresholds, rules and shipping rates against current official sources before changing or relying on them. Cite the source, and update the guide's "Checked" date only after rechecking what it covers.

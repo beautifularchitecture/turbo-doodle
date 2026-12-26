@@ -1,0 +1,91 @@
+# Business intent: 
+
+## 1. What the business is
+A small Sydney business selling India-made clothing, bags and fashion jewellery, run with Person in India.
+
+## 2. Why
+- Avoid loss while testing demand.
+- Aim for atleast A$500 profit [per month / per batch].
+
+## 3. Products
+| Category | Range | How sold |
+|---|---|---|
+| Bags | Custom cotton totes, potli, jute, sling | Bulk pre-order, small ready stock |
+| Jewellery (adults) | Jhumkas, oxidised sets, kundan, bangles | Small ready stock |
+| Women's clothing | Kurtis, kurta sets, dresses | Samples, then small stock or pre-order |
+| Festival wear | Kasavu sarees, set mundu | Pre-order |
+| T-shirts | India-inspired original prints | Pre-order |
+
+For general jewellery information, see the [jewellery guide](jewellery-guide.md). It is a reference only; we will not necessarily stock or do everything in it.
+
+Not included for now: food and slippers.
+
+## 4. Customers and sales channels
+- **Customers:** Indian families and associations, cafés, schools, clubs, event organisers and market shoppers.
+- **Channels:** Instagram, Facebook, WhatsApp, weekend markets and a free online store (Square Online to start). Amazon later for proven items.
+
+## 5. Roles
+| Me (Sydney) | Person (India) |
+|---|---|
+| Customers and marketing | Find and check suppliers |
+| Payments and accounts | Quotes and samples |
+| Registrations and import | Quality and size checks |
+| Website and delivery | Photos, packing, dispatch, weekly update |
+
+## 6. Money
+**First test (100 totes and 100 jewellery pieces):** about A$2,080, including freight, two market days and insurance.
+
+| If sold | Sales | Result |
+|---|---|---|
+| All | A$2,640 | about A$560 profit |
+| 70% | A$1,848 | about A$230 short, with stock left |
+
+Clothing and paid website features are extra.
+
+**Loss limit:** [A$ amount]. Custom orders need a deposit that covers costs.
+
+## 7. Sourcing and shipping
+| Item | Source area |
+|---|---|
+| Totes | Tiruppur, Karur |
+| Kurtis and dresses | Jaipur |
+| Kasavu | Balaramapuram |
+| Jewellery | Jaipur, Mumbai |
+
+- Economy air: about 1–3 weeks, roughly A$8–14 per kg.
+- Production: allow 2–4 weeks before shipping.
+- Onam 2027: close orders early enough to have stock by late July.
+
+## 8. Legal and compliance
+- ABN, and business name registration if trading under a name.
+- GST registration once turnover reaches A$75,000.
+- Public liability insurance and market organiser rules.
+- Goods worth A$1,000 or less generally pay no border duty or tax. Use a customs broker above that.
+- Check plant materials such as jute in BICON.
+- Labels: country of origin; fibre content and care for clothing.
+- Australian Consumer Law for refunds. No unproven metal claims. Original or licensed designs only.
+
+## 9. Plan
+| When | Action |
+|---|---|
+| January 2027 | Register, find suppliers, order samples |
+| February | Show samples to buyers, open the online store |
+| March to April | First order and Vishu test |
+| May to July | Take Onam pre-orders and ship |
+| August to September | Onam sales |
+| October to December | Diwali and Christmas sales, then review |
+
+## 10. Risks
+| Risk | Response |
+|---|---|
+| Unsold stock | Samples and pre-orders first |
+| Wrong sizes | Measure in cm, check each batch |
+| Poor quality or unreliable supplier | Verify, sample, pay traceably |
+| Late shipping | Order early and add buffer time |
+| Copycat competition | Offer custom designs and reliable service |
+
+## 11. Review rules
+After three months, check profit, faults, delivery times and repeat buyers. Keep what sells. Pause if less than half the stock has sold or the loss limit is near.
+
+## 12. To decide
+Business name, budget, loss limit, profit period, suppliers, prices and how my Person is paid.
