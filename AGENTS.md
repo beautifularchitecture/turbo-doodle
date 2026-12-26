@@ -4,6 +4,7 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 
 - `business-intent.md`: scope, roles (the owner, "Me", is in Sydney; a partner is in India), costs, plan, open decisions.
 - `jewellery-guide.md`: general jewellery reference, not a commitment to stock or do everything in it. Part A is customer-facing website copy. Part B (from `# PART B`) is private.
+- `bags-guide.md`: the same format for bags. Part B is private. The photos in `images/bags/` have no recorded source or licence yet; do not publish them until credited.
 - `images/jewellery/`: openly licensed example photos, not our stock. Keep the guide's photo credits in step with them.
 
 ## Editing rules

@@ -16,7 +16,7 @@ A small Sydney business selling India-made clothing, bags and fashion jewellery,
 | Festival wear | Kasavu sarees, set mundu | Pre-order |
 | T-shirts | India-inspired original prints | Pre-order |
 
-For general jewellery information, see the [jewellery guide](jewellery-guide.md). It is a reference only; we will not necessarily stock or do everything in it.
+For general information, see the [jewellery guide](jewellery-guide.md) and [bags guide](bags-guide.md). They are references only; we will not necessarily stock or do everything in them.
 
 Not included for now: food and slippers.
 
