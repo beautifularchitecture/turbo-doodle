@@ -100,6 +100,15 @@ The products bring the strong colour. The page should not compete with them.
 
 Backup fonts: Georgia for the shop name and headings and Arial for body text.
 
+### Logo
+
+| Version | Where | Size |
+|---|---|---|
+| Feather alone, beside the name | Header, browser tab and phone home screen | 46 px high, less on narrow phones |
+| Full round logo | Footer, labels, packaging and stall signs | 96 px or larger; the border blurs when smaller |
+
+The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a vector file (SVG or PDF) before printing it large. Do not stretch or recolour it.
+
 ### Sizes
 
 | Element | Phone | Desktop | Weight | Line height |
