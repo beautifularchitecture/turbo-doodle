@@ -15,7 +15,7 @@ export function Footer() {
               <span lang="hi" aria-hidden="true">{site.nameHindi}</span>
               <span className="logo-english">{site.name}</span>
             </div>
-            <p>Sydney, Australia</p>
+            <p>{site.places.join(" · ")}</p>
           </div>
         </div>
         <div className="footer-links">
