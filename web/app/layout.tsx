@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@fontsource/amita/devanagari-400.css";
 import "@fontsource/amita/latin-400.css";
 import "@fontsource/cormorant-garamond/latin-400.css";
 import "@fontsource/cormorant-garamond/latin-500.css";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AU">
+    <html lang="en-AU" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#content">Skip to content</a>
         <Header />
