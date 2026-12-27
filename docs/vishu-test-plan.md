@@ -6,7 +6,7 @@ A small test sale for Vishu, Thursday 15 April 2027. The aim is to learn what se
 
 - Ready-made stock only, about 80 pieces in 4 products.
 - Adult jewellery only. No totes unless a group pays a deposit.
-- Little is spent before the order decision on 17 February.
+- Little is spent before the order decision on 5 February.
 
 ## 2. Who does what
 
@@ -19,22 +19,34 @@ A small test sale for Vishu, Thursday 15 April 2027. The aim is to learn what se
 
 ## 3. Schedule
 
-| By (2027) | Who | What |
+| By | Who | What |
 |---|---|---|
-| Sun 3 Jan | Owner | Everyone agrees the terms in section 7; send out tasks |
-| Sun 10 Jan | Owner | See an accountant, then apply for an ABN and business name; ask for insurance, broker and event quotes |
-| Sun 10 Jan | Kerala, Delhi | 3 suppliers each with ready stock, prices and export options |
-| Sun 10 Jan | Sellers | 5 product ideas each, with price checks and answers from 10 possible buyers |
-| Sun 17 Jan | Owner, sellers | Choose up to 10 samples |
-| Wed 20 Jan | Kerala, Delhi | Send samples |
-| Wed 3 Feb | Owner | Samples arrive; photograph them |
-| 3–14 Feb | Sellers | Wear jewellery for 7 days, wash clothing 3 times, show samples, collect deposits |
-| **Wed 17 Feb** | Owner | **Order or stop** (section 6) |
-| Fri 5 Mar | Kerala, Delhi | Check, label, pack and send as one shipment |
-| Sun 28 Mar | Owner | Latest arrival; count and check every piece |
-| 28 Mar–14 Apr | Sellers, owner | Sell to friends, online and at one or two events |
+| Thu 31 Dec | Owner | Everyone agrees the terms in section 7; send out tasks |
+| Wed 6 Jan | Kerala, Delhi | 3 suppliers each with ready stock, prices and export options |
+| Wed 6 Jan | Sellers | 5 product ideas each, with price checks |
+| Fri 8 Jan | Owner, sellers | Choose up to 10 samples |
+| Mon 11 Jan | Kerala, Delhi | Send samples by express courier |
+| Fri 15 Jan | Owner | See an accountant, then apply for an ABN and business name; ask for insurance, broker and event quotes |
+| Fri 22 Jan | Owner | Samples arrive; photograph them |
+| Wed 3 Feb | Sellers | Finish testing: wear jewellery for 7 days, wash clothing 3 times. Show samples to 10 possible buyers each and collect deposits |
+| Fri 5 Feb | Owner | **Order or stop** (section 6) |
+| Fri 19 Feb | Kerala, Delhi | **Ship:** check, label, pack and send as one shipment |
+| Fri 12 Mar | Owner | Expected arrival at the latest; count and check every piece |
+| Wed 14 Apr | Sellers, owner | Sell from 13 March: friends, online and at one or two events |
 | Sun 2 May | Everyone | Count sales, refunds and leftovers |
 | Sun 16 May | Owner | Pay profit shares |
+
+Economy air takes about 1 to 3 weeks, so a parcel sent on 19 February should arrive between 26 February and 12 March. That leaves about two spare weeks before Vishu shopping peaks.
+
+### Shipments for the year
+
+| Shipment | For | Order by | Ship by | In Sydney by |
+|---|---|---|---|---|
+| 1 | Vishu, 15 April | Fri 5 Feb | Fri 19 Feb | Fri 12 Mar |
+| 2 | Onam, about 12 September | Tue 1 Jun | Fri 2 Jul | Fri 23 Jul |
+| 3 | Navratri and Diwali (confirm dates) | Mon 2 Aug | Fri 3 Sep | Fri 24 Sep |
+
+Shipments 2 and 3 go ahead only if the one before it sold well enough. Onam samples need to be sent by 16 April, so they can be tested before the review on 17 May.
 
 ## 4. Example batch
 
@@ -53,13 +65,13 @@ Selling prices are examples. Goods costs use online asking prices at A$1 = ₹60
 | Air freight, about 11.4 kg at A$14 per kg | 160 |
 | Pickup and packing in India | 60 |
 | Labels and packaging | 40 |
-| Samples and courier | 200 |
+| Samples and courier (express may cost more) | 200 |
 | Two stall days, and insurance for them | 300 |
 | Business name, web address and other setup | 125 |
 | 15% for surprises | 194 |
 | **Total with goods** | **About 1,490** |
 
-Setup and samples, about A$325, are the only costs before 17 February. Not included: border charges, travel and Indian licence costs.
+Setup and samples, about A$325, are the only costs before 5 February. Not included: border charges, travel and Indian licence costs.
 
 ## 5. What it could make
 
