@@ -76,7 +76,7 @@ export default function Home() {
           <div className="measured">
             <Image src={earring} alt="One earring beside a line showing its length" />
             <div className="measure-line" aria-hidden="true" />
-            <div className="measure">[00] mm<br />[0] g each</div>
+            <div className="measure">68 mm<br />14 g each</div>
           </div>
         </div>
       </section>

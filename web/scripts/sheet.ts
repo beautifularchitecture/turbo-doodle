@@ -13,6 +13,7 @@ export type Row = {
   priceCents: number | null;
   stock: string;
   isNew?: boolean;
+  isExample?: boolean;
   description: string;
   photo: NamedPhoto;
   wornPhoto?: NamedPhoto;
@@ -24,7 +25,7 @@ export type Row = {
 export type NamedPhoto = { file: string; alt: string };
 
 const COLUMNS = [
-  "Code", "Show", "New arrival", "Name", "Collection", "Type", "Subtype", "Price", "Stock", "Colour", "Style", "Occasion", "Materials",
+  "Code", "Show", "New arrival", "Example", "Name", "Collection", "Type", "Subtype", "Price", "Stock", "Colour", "Style", "Occasion", "Materials",
   "Short detail", "Description", "Photo", "Photo description", "Worn photo", "Worn photo description",
   "True size photo", "True size photo description", "Choice name", "Choices", "Care",
 ];
@@ -90,6 +91,9 @@ export function readSheet(text: string) {
     if (show === "no") return;
     const isNew = get("New arrival").toLowerCase();
     if (!["yes", "no", ""].includes(isNew)) problem("New arrival must be Yes, No or empty.");
+
+    const example = get("Example").toLowerCase();
+    if (!["yes", "no", ""].includes(example)) problem("Example must be Yes, No or empty.");
 
     const needed = (name: string) => {
       const value = get(name);
@@ -159,6 +163,7 @@ export function readSheet(text: string) {
       priceCents,
       stock: stock ?? "",
       ...(isNew === "yes" && { isNew: true }),
+      ...(example === "yes" && { isExample: true }),
       description: needed("Description"),
       photo: mainPhoto ?? { file: "", alt: "" },
       wornPhoto: photo("Worn photo"),
@@ -169,6 +174,8 @@ export function readSheet(text: string) {
       care: needed("Care"),
     });
   });
+  const examples = products.filter((p) => p.isExample).length;
+  if (examples) warnings.unshift(`${examples} products are examples. Replace them before you sell.`);
   if (!products.length && !problems.length) problems.push("No product has Show set to Yes.");
   return { products, problems, warnings };
 }

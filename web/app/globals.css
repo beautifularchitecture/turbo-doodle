@@ -313,6 +313,8 @@ figcaption { margin-top: 12px; }
 .options input:checked + .pill { border-color: var(--sage); background: var(--mist); box-shadow: inset 0 0 0 1px var(--sage); }
 .options input:focus-visible + .pill { outline: 2px solid var(--ink); outline-offset: 3px; }
 .stock-note { margin-bottom: 14px; }
+.product-info .example-note { margin-bottom: 24px; padding: 10px 16px; border-radius: 12px; background: var(--mist); color: var(--ink); }
+main > .example-note { margin-bottom: 16px; }
 .buy-bar .button { width: 100%; }
 .buy-bar-price { display: none; }
 .added { min-height: 28px; margin-top: 12px; }

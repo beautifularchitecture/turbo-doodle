@@ -25,6 +25,8 @@ export type Product = {
   stock: Stock;
   /** Shown under "New arrivals" on the home page. */
   isNew?: boolean;
+  /** Made-up details, with a note to say so. */
+  isExample?: boolean;
   description: string;
   photo: ProductPhoto;
   wornPhoto?: Photo;
@@ -37,6 +39,7 @@ export type Product = {
 
 /** From the product sheet, checked by scripts/products.ts. */
 export { products };
+export const hasExamples = products.some((p) => p.isExample);
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const collectionOf = (product: Product) => product.path.split("/")[0];
