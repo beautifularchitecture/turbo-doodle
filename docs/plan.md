@@ -2,12 +2,21 @@
 
 **Step 3: Build.** The work, in order. Dates for stock are in the [shipment schedule](business/shipment-schedule.md).
 
+## Done
+
+| Task | Finished |
+|---|---|
+| Products read from a checked spreadsheet | 27 December 2026 |
+| Realistic example prices and sizes, marked as examples | 27 December 2026 |
+
 ## Now: ready to launch
 
 | Task | Who | Done |
 |---|---|---|
 | Confirm the live Cloudflare address opens on a phone and a computer | Owner | [ ] |
-| Confirm the name, ABN, web address and contact details | Owner | [ ] |
+| Check that the name "Akriti" is free to use | Owner | [ ] |
+| Get the ABN, business name and web address, after seeing an accountant; see [setup](business/setup-abn-domain.md) | Owner | [ ] |
+| Confirm contact details | Owner | [ ] |
 | Write the story, delivery and change-of-mind policies | Owner | [ ] |
 | Photograph real stock, starting with the Vishu samples | Owner, sellers | [ ] |
 | Fill in the [product sheet](../web/data/README.md): names, prices, sizes and materials | Sellers | [ ] |

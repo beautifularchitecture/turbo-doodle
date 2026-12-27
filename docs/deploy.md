@@ -35,6 +35,8 @@ Merging to `main` changes the live site, so merge only what is ready.
 ## Before the first public launch
 
 - [ ] Every "Now" task in [plan.md](plan.md) is done
+- [ ] No example products are left in the [product sheet](../web/data/README.md)
+- [ ] ABN and business name are registered, before taking any money
 - [ ] Every [bracket] on the site is filled in
 - [ ] `PAGE_MINIMUM` in `web/lib/products.ts` is 4
 - [ ] `robots` is removed from `web/app/layout.tsx`, so search engines can list the site

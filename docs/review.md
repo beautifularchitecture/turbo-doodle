@@ -44,6 +44,7 @@ npm run build
 ## Products
 
 - [ ] Photos show the real item
+- [ ] "Example" is No for real products only, and nothing marked as an example can be bought
 - [ ] Price, size in cm or mm, materials, care and stock are correct
 - [ ] Photos and designs are ours or licensed
 

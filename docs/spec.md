@@ -13,7 +13,7 @@
 | Group orders | Explains how to ask for a quote |
 | Care guide, Help, About | Care, delivery, returns, contact and our story |
 
-Products are examples. **Checkout is switched off**, so nothing can be bought yet.
+Products are examples with made-up prices and details. The shop and product pages say so, until "Example" is set to No in the product sheet. **Checkout is switched off**, so nothing can be bought yet.
 
 ## How it is built
 
