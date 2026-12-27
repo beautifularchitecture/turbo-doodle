@@ -11,6 +11,7 @@
   --gold-ink: #2b2410;
   --hairline: #e3e9e5;
   --field-border: #7f8984;
+  --problem: #9a4a3c;
   --font-name: "Amita", "Cormorant Garamond", Georgia, serif; /* The shop name only */
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Figtree Variable", Arial, sans-serif;
@@ -368,6 +369,19 @@ main > .example-note { margin-bottom: 16px; }
 .quantity button:disabled { color: var(--field-border); cursor: not-allowed; }
 .reading .bag-total { display: flex; justify-content: space-between; margin-bottom: 24px; font-size: 1.25rem; font-weight: 500; }
 .bag-total ~ .small { margin-top: 12px; }
+.order-form { padding-top: 12px; border-top: 1px solid var(--hairline); }
+.reading .order-form > p { margin-bottom: 24px; }
+.order-sent h2 { scroll-margin-top: 150px; }
+.order-sent h2:focus { outline: none; }
+.field { margin-bottom: 22px; }
+.field label { display: block; margin-bottom: 8px; font-weight: 500; }
+.field input, .field textarea { display: block; width: 100%; min-height: 50px; padding: 12px 18px; border: 1px solid var(--field-border); border-radius: 14px; background: var(--white); color: var(--ink); font: inherit; }
+.field textarea { resize: vertical; }
+.field [aria-invalid="true"] { border-color: var(--problem); }
+.reading .problem { margin: 8px 0 0; color: var(--problem); font-size: 0.9375rem; }
+.button[aria-disabled="true"] { cursor: progress; opacity: 0.7; }
+.email-preview { margin-top: 32px; padding: 22px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--white); }
+.email-preview pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.9375rem/1.6 var(--font-body); }
 
 @media (max-width: 960px) {
   .stage { --height: 620px; }

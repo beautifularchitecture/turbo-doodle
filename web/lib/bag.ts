@@ -74,6 +74,8 @@ export function addToBag(slug: string, option: string | null) {
   else write([...items, { slug, option, quantity: 1 }]);
 }
 
+export const clearBag = () => write([]);
+
 export function setQuantity(slug: string, option: string | null, quantity: number) {
   write(
     read()

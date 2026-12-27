@@ -28,7 +28,7 @@ Then open http://localhost:3000.
 - `images/`: example photos. The number in a file name is its Pexels photo number; see `../docs/images/README.md` for the licence
 - `components/SilkBackground.tsx`, `HangingEarrings.tsx`, `Tilt.tsx`, `PhotoLens.tsx`: the moving silk, swinging earrings, 3D tilt and magnifying lens. They stop for visitors who ask for reduced motion, except the lens
 
-The bag is saved in the visitor's browser. Checkout is switched off.
+The bag is saved in the visitor's browser. Its order request form is closed until `orderFormKey` is set in `lib/site.ts`. To try the form without sending anything, run `NEXT_PUBLIC_ORDER_PREVIEW=1 npm run dev`.
 
 ## Hosting
 

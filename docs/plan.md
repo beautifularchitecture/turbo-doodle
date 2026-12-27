@@ -21,6 +21,9 @@
 | Photograph real stock, starting with the Vishu samples | Owner, sellers | [ ] |
 | Fill in the [product sheet](../web/data/README.md): names, prices, sizes and materials | Sellers | [ ] |
 | Decide whether to connect Google Sheets and Drive | Owner | [ ] |
+| Get a Web3Forms key for the email address that should receive orders | Owner | [ ] |
+| Write the privacy notice, naming the form service | Owner, Claude | [ ] |
+| Add the key, send a test order, then open order requests | Claude, owner | [ ] |
 | Replace example products and photos in the sheet | Owner, sellers | [ ] |
 | Raise the smallest type page to 4 products | Claude | [ ] |
 | Test in Safari and on real phones | Owner, sellers | [ ] |

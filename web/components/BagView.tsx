@@ -2,21 +2,28 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+import { OrderForm, OrderSent, type Sent } from "@/components/OrderForm";
 import { MAX_QUANTITY, setQuantity, useBag } from "@/lib/bag";
 import { formatPrice, getProduct } from "@/lib/products";
+import { orderPreview, ordersOpen } from "@/lib/site";
 
 export function BagView() {
+  const [sent, setSent] = useState<Sent | null>(null);
   const lines = useBag().flatMap((item) => {
     const product = getProduct(item.slug);
     return product ? [{ ...item, product }] : [];
   });
 
+  if (sent) return <OrderSent sent={sent} onBack={() => setSent(null)} />;
   if (lines.length === 0) {
     return <p>Your bag is empty. <Link href="/shop/">Shop the collection</Link></p>;
   }
 
   const priced = lines.every((line) => line.product.priceCents !== null);
   const total = lines.reduce((sum, line) => sum + (line.product.priceCents ?? 0) * line.quantity, 0);
+  // Examples and products without a price can never be ordered.
+  const canOrder = ordersOpen && priced && (orderPreview || !lines.some((line) => line.product.isExample));
   const mixed = new Set(lines.map((line) => line.product.stock)).size > 1;
 
   return (
@@ -54,8 +61,20 @@ export function BagView() {
         <span>Total before delivery</span>
         <span className="price">{priced ? formatPrice(total) : "[total]"}</span>
       </p>
-      <button type="button" className="button" disabled>Checkout</button>
-      <p className="small">Checkout is not open yet.</p>
+      {canOrder ? (
+        <OrderForm
+          lines={lines.map(({ slug, option, quantity, product }) => ({
+            slug, option, quantity, name: product.name, price: formatPrice(product.priceCents), preOrder: product.stock === "pre-order",
+          }))}
+          total={formatPrice(total)}
+          onSent={setSent}
+        />
+      ) : (
+        <>
+          <button type="button" className="button" disabled>Send order request</button>
+          <p className="small">{ordersOpen ? "Your bag has an example product, which cannot be ordered. Remove it to continue." : "Orders are not open yet."}</p>
+        </>
+      )}
     </>
   );
 }
