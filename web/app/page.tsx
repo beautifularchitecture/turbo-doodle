@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { HangingEarrings } from "@/components/HangingEarrings";
+import { HangingEarring } from "@/components/HangingEarring";
 import { ProductCard } from "@/components/ProductCard";
 import { SilkBackground } from "@/components/SilkBackground";
 import baskets from "@/images/basket-bags-8356229.webp";
@@ -30,7 +30,7 @@ export default function Home() {
           <p>Jewellery, clothing, T-shirts, festival wear and bags for every day and every celebration.</p>
           <Link href="/shop/" className="button">Shop the collection</Link>
         </div>
-        <HangingEarrings />
+        <HangingEarring />
       </section>
 
       <section className="section gutter">

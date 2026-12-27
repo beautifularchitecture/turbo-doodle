@@ -191,7 +191,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 ### What makes it feel special
 
 1. **White silk:** slow-moving pale folds behind the homepage only. The pointer presses into the cloth.
-2. **Hanging earrings:** a cut-out pair swings on fine threads, one of them behind a pane of frosted glass.
+2. **Hanging earring:** one cut-out earring swings on a fine thread in front of a pane of frosted glass, which shows its blurred reflection.
 3. **Staggered collections:** the second and fourth photos sit about 50 px lower than the others. Each photo tilts in 3D and its glass label floats above it.
 4. **Curved row:** new arrivals turn towards the shopper as they scroll sideways.
 5. **Magnifying lens:** on a product page, a round glass lens shows fine detail.
@@ -449,7 +449,7 @@ Check the AI tool's terms allow business use. Do not make an image of a real per
 **Movement**
 - The bag slides open in 250 ms.
 - Buttons change colour in 200 ms.
-- Tilt, swing and lens follow the shopper's pointer or finger. The silk and earrings also drift gently.
+- Tilt, swing and lens follow the shopper's pointer or finger. The silk and earring also drift gently.
 - Nothing flashes, bounces or gets in the way of buying.
 - Turn movement off for people who choose reduced motion on their device.
 
