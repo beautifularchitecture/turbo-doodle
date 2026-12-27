@@ -64,3 +64,11 @@ Decision: go ahead / not now / no
 - **Limits:** pre-orders only, with sizes paid for by deposit.
 - **How we will know:** samples pass, and deposits cover every pair.
 - **Decision:** go ahead as a small trial for Navratri and Diwali 2027. Not on the website until samples pass. See the [footwear guide](domain/footwear-guide.md).
+
+### Products from a spreadsheet
+
+- **What we want:** add a product or change a price without a developer.
+- **Why:** the owner and sellers look after the range. An admin page and database are more than a small range needs.
+- **Limits:** no monthly cost. No costs, suppliers or customer details in the sheet. Mistakes must not reach the live site.
+- **How we will know:** a seller fills in a real product, and it goes live with no code changes.
+- **Decision:** go ahead. Built and live with example products on 27 December 2026. Google Sheets and Drive can be connected later. See the [product sheet guide](../web/data/README.md).

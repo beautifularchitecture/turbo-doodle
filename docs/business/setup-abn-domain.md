@@ -13,6 +13,8 @@ What to register, in what order, and what it costs. Prices were found on 27 Dece
 | 5 | Buy the domain, on the same day as step 4 | See section 3 |
 | 6 | Connect the domain to the website on Cloudflare | Free |
 
+**Status, 27 December 2026:** nothing is registered yet.
+
 Dates are in each shipment plan. The name and domain have not been checked yet. The free `.workers.dev` address works until a domain is bought.
 
 ## 2. ABN

@@ -151,7 +151,7 @@ The limits of 4, 24 and 300 are starting points to adjust, not fixed rules.
 
 ## 8. Example products
 
-The site has 35 example products, listed with their types and tags in `web/lib/products.ts`. Replace them with real stock.
+The site has 35 example products, listed with their types and tags in `web/data/products.csv`. Replace them with real stock.
 
 ## 9. Build order
 
