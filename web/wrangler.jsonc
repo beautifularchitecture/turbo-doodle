@@ -1,7 +1,7 @@
 {
   // Cloudflare: serve the finished static site in out/. No server code.
   // "name" must match the project name in the Cloudflare dashboard.
-  "name": "turbo-doodle",
+  "name": "akriti",
   "compatibility_date": "2026-12-17",
   "assets": {
     "directory": "./out",
