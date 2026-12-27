@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categories } from "@/lib/products";
+import { sectionsIn } from "@/lib/products";
 import { site } from "@/lib/site";
 
 export function Footer() {
@@ -16,7 +16,7 @@ export function Footer() {
         <div className="footer-links">
           <nav aria-label="Shop">
             <strong>Shop</strong>
-            {categories.map((c) => (
+            {sectionsIn("").map((c) => (
               <Link key={c.slug} href={`/shop/${c.slug}/`}>{c.name}</Link>
             ))}
           </nav>

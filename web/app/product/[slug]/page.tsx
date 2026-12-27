@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { BuyBox } from "@/components/BuyBox";
 import { PhotoLens } from "@/components/PhotoLens";
 import { ProductCard } from "@/components/ProductCard";
-import { formatPrice, getCategory, getProduct, products } from "@/lib/products";
+import { collectionOf, formatPrice, getProduct, products } from "@/lib/products";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,21 +21,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
-  const category = getCategory(product.category)!;
-  // One piece from each other collection, then one more from the same one.
-  const others = products.filter((p) => p !== product && p.stock !== "sold-out");
-  const related = [
-    ...others.filter((p, i) => p.category !== category.slug && others.findIndex((o) => o.category === p.category) === i),
-    ...others.filter((p) => p.category === category.slug).slice(0, 1),
-  ];
+  const collection = collectionOf(product);
+  // Closest first: the number of matching levels in the path, such as jewellery, then earrings.
+  const closeness = (path: string) => path.split("/").filter((slug, i) => slug === product.path.split("/")[i]).length;
+  const related = products
+    .filter((p) => p !== product && p.stock !== "sold-out")
+    .sort((a, b) => closeness(b.path) - closeness(a.path))
+    .slice(0, 4);
 
   return (
     <>
-      <nav aria-label="Breadcrumb" className="breadcrumb gutter">
-        <Link href="/shop/">Shop</Link>
-        <span aria-hidden="true">/</span>
-        <Link href={`/shop/${category.slug}/`}>{category.name}</Link>
-      </nav>
+      <Breadcrumb path={product.path} current={product.name} />
       <div className="product gutter">
         <div className="gallery">
           <PhotoLens src={product.photo.large} alt={product.photo.alt} />
@@ -50,7 +47,7 @@ export default async function Page({ params }: Props) {
             )}
             <figure>
               <div className="photo-space">Photo to come</div>
-              <figcaption>{product.category === "bags" ? "Carried" : "Worn"}</figcaption>
+              <figcaption>{collection === "bags" ? "Carried" : "Worn"}</figcaption>
             </figure>
           </div>
         </div>
@@ -65,7 +62,7 @@ export default async function Page({ params }: Props) {
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ))}
           </dl>
-          {product.category === "jewellery" && (
+          {collection === "jewellery" && (
             <p className="small skin-note">
               Have a metal allergy? Check the metal details before you buy.{" "}
               <Link href="/care/#skin">Read the skin guide</Link>
@@ -83,7 +80,7 @@ export default async function Page({ params }: Props) {
         </div>
       </div>
       <section className="section section--last gutter">
-        <h2>Lovely together</h2>
+        <h2>You may also like</h2>
         <div className="grid grid--four">{related.map((p) => <ProductCard key={p.slug} product={p} />)}</div>
       </section>
     </>

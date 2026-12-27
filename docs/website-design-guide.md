@@ -204,7 +204,8 @@ If a page feels busy, remove something before making anything smaller.
 Home
 Shop
   Jewellery (earrings, necklaces, bangles, rings)
-  Clothing (kurtis, kurta sets, dresses, T-shirts)
+  Clothing (kurtis, kurta sets, dresses)
+  T-shirts (plain, printed, polos)
   Festival wear (kasavu sarees, set mundu)
   Bags (totes, potlis, jute, slings)
   Festival edit (seasonal: Vishu, Onam, Navratri, Diwali)
@@ -222,7 +223,7 @@ Help
 **Main menu:** Shop, Group orders, Care guide, About, Bag. On phones, use a menu button and keep Bag visible.
 **Also include:** Search and Account, with text labels for screen readers.
 
-Only show a category once it has at least four products.
+Only show a category once it has at least four products. The [shop structure plan](shop-structure-plan.md) has the full list of types, tags and filters.
 
 ---
 
@@ -236,7 +237,7 @@ Only show a category once it has at least four products.
 |                                          ..................|
 |  Beautiful things,                +---------------------+..|
 |  quietly made                     |                     |..|
-|  in India                         |    [Main photo]     |..|
+|                                   |    [Main photo]     |..|
 |                            +------+--+                  |..|
 |  [Shop the collection]     | [Detail]|                  |..|
 |                            |         |------------------+  |
