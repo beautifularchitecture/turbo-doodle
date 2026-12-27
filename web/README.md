@@ -25,6 +25,10 @@ Then open http://localhost:3000.
 
 The bag is saved in the visitor's browser. Checkout is switched off.
 
+## Hosting
+
+Cloudflare builds and deploys `main` with these project settings: root directory `web`, build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to serve `out/`. Its `name` must match the Cloudflare project name.
+
 ## Before launch
 
 - Fill in every [bracket].
