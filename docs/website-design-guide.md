@@ -150,6 +150,7 @@ Backup fonts: Georgia for the shop name and headings and Arial for body text.
 | State | What changes |
 |---|---|
 | Hover | Sage changes to Deep Sage over 200 ms |
+| Link hover | Text looks bolder and a thin brass line draws in; nothing beside it moves |
 | Press | Stays Deep Sage |
 | Keyboard focus | 2 px Soft Charcoal outline with a 3 px gap |
 | Loading | "Adding..." and button cannot be pressed twice |
