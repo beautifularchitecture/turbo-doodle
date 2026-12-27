@@ -7,7 +7,10 @@ export function Footer() {
     <footer className="footer gutter">
       <div className="footer-top">
         <div>
-          <div className="footer-name">{site.name}</div>
+          <div className="footer-name">
+            <span lang="hi" aria-hidden="true">{site.nameHindi}</span>
+            <span className="logo-english">{site.name}</span>
+          </div>
           <p>Sydney, Australia</p>
         </div>
         <div className="footer-links">
