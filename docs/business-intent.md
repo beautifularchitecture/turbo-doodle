@@ -35,6 +35,8 @@ Not included for now: food and slippers.
 ## 6. Money
 **First test (100 totes and 100 jewellery pieces):** about A$2,080, including freight, two market days and insurance.
 
+For sourcing travel, landed-cost, pricing, break-even and seller-channel calculations, see [Business model and maths](business-model-maths.md). The figures below are a baseline to recheck against complete quotes.
+
 | If sold | Sales | Result |
 |---|---|---|
 | All | A$2,640 | about A$560 profit |
