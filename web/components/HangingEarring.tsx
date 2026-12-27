@@ -84,9 +84,8 @@ export function HangingEarring() {
       </div>
       <svg className="pane-shadow" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d={star} /></svg>
       <div className="pane glass" aria-hidden="true">
-        <svg viewBox="0 0 1 1" preserveAspectRatio="none">
+        <svg width="0" height="0">
           <clipPath id="star" clipPathUnits="objectBoundingBox"><path d={star} /></clipPath>
-          <path d={star} vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
       <div className="hang hang--front">
