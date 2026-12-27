@@ -10,8 +10,9 @@
 | Confirm the name, ABN, web address and contact details | Owner | [ ] |
 | Write the story, delivery and change-of-mind policies | Owner | [ ] |
 | Photograph real stock, starting with the Vishu samples | Owner, sellers | [ ] |
-| Send names, prices, sizes and materials for each product | Sellers | [ ] |
-| Replace example products and photos | Claude | [ ] |
+| Fill in the [product sheet](../web/data/README.md): names, prices, sizes and materials | Sellers | [ ] |
+| Decide whether to connect Google Sheets and Drive | Owner | [ ] |
+| Replace example products and photos in the sheet | Owner, sellers | [ ] |
 | Raise the smallest type page to 4 products | Claude | [ ] |
 | Test in Safari and on real phones | Owner, sellers | [ ] |
 

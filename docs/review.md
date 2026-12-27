@@ -7,6 +7,14 @@
 Run in `web/`. All must pass.
 
 ```bash
+npm run products
+```
+
+```bash
+npm test
+```
+
+```bash
 npm run lint
 ```
 

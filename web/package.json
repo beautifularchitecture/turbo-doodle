@@ -3,10 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "products": "node --no-warnings --experimental-strip-types scripts/products.ts",
+    "predev": "npm run -s products",
     "dev": "next dev",
+    "prebuild": "npm run -s products",
     "build": "next build",
     "preview": "npx --yes serve@14 out",
+    "test": "node --no-warnings --experimental-strip-types --test scripts/*.test.ts",
     "lint": "eslint .",
+    "pretypecheck": "npm run -s products",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
@@ -23,6 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
+    "sharp": "^0.35.6",
     "typescript": "~6.0"
   }
 }

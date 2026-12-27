@@ -1,0 +1,100 @@
+/** Checks the product sheet and prepares its photos, before every build. Writes generated/, which is not kept in git.
+    The sheet comes from Google when that is set up, otherwise from data/products.csv. See data/README.md. */
+import { existsSync } from "node:fs";
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
+import { googleDrive } from "./google.ts";
+import { type NamedPhoto, readSheet } from "./sheet.ts";
+
+const root = path.join(import.meta.dirname, "..");
+const out = path.join(root, "generated");
+
+async function localPhotos() {
+  const found = new Map<string, () => Promise<Buffer>>();
+  for (const folder of ["images", "data/photos"]) {
+    const full = path.join(root, folder);
+    if (!existsSync(full)) continue;
+    for (const name of await readdir(full)) found.set(name.toLowerCase(), () => readFile(path.join(full, name)));
+  }
+  return found;
+}
+
+function stop(problems: string[]): never {
+  console.error(`\nThe product sheet has ${problems.length} problem${problems.length > 1 ? "s" : ""} to fix. The website was not changed.\n`);
+  for (const p of problems) console.error(`  - ${p}`);
+  console.error("");
+  process.exit(1);
+}
+
+async function main() {
+  const settings = path.join(root, ".env.local");
+  if (existsSync(settings)) process.loadEnvFile(settings);
+  const google = googleDrive();
+  const { products, problems, warnings } = readSheet(google ? await google.sheet() : await readFile(path.join(root, "data/products.csv"), "utf8"));
+  if (problems.length) stop(problems);
+
+  const photos = google ? await google.photos() : await localPhotos();
+  await rm(out, { recursive: true, force: true });
+  await mkdir(path.join(out, "photos"), { recursive: true });
+
+  const imports: string[] = [];
+  /** Saves one picture at the size the page needs, and returns the name it is imported as. */
+  async function save(name: string, write: (to: string) => Promise<unknown>) {
+    await write(path.join(out, "photos", `${name}.webp`));
+    const variable = `p${imports.length}`;
+    imports.push(`import ${variable} from "./photos/${name}.webp";`);
+    return variable;
+  }
+  async function prepare(slug: string, label: string, { file, alt }: NamedPhoto, main: boolean) {
+    const read = photos.get(file.toLowerCase());
+    if (!read) {
+      problems.push(`${slug}: ${label} "${file}" was not found in ${google ? "the Drive photo folder" : "data/photos"}.`);
+      return "";
+    }
+    // The example photos already come in both sizes.
+    const large = path.join(root, "images", file.replace(/\.webp$/, "-large.webp"));
+    const name = `${slug}-${label.toLowerCase().replaceAll(" ", "-")}`;
+    try {
+      if (!google && main && file.endsWith(".webp") && existsSync(large)) {
+        const src = await save(name, (to) => copyFile(path.join(root, "images", file), to));
+        return `{ src: ${src}, large: ${await save(`${name}-large`, (to) => copyFile(large, to))}, alt: ${JSON.stringify(alt)} }`;
+      }
+      const picture = sharp(await read()).rotate();
+      const size = (width: number) => (to: string) =>
+        picture.clone().resize({ width, height: Math.round((width * 5) / 4), fit: main ? "cover" : "inside", withoutEnlargement: true }).webp({ quality: 82 }).toFile(to);
+      if (!main) return `{ src: ${await save(name, size(720))}, alt: ${JSON.stringify(alt)} }`;
+      const { autoOrient } = await picture.metadata();
+      if (Math.min(autoOrient.width, autoOrient.height) < 600) warnings.push(`${slug}: ${label} "${file}" is small and may look blurred. Use one at least 1200 pixels wide.`);
+      // Never ask for more than the photo has, so small photos are still trimmed to 4:5.
+      const width = Math.floor(Math.min(autoOrient.width, (autoOrient.height * 4) / 5));
+      const trimmed = (w: number) => size(Math.min(w, width));
+      return `{ src: ${await save(name, trimmed(720))}, large: ${await save(`${name}-large`, trimmed(1200))}, alt: ${JSON.stringify(alt)} }`;
+    } catch (error) {
+      problems.push(`${slug}: ${label} "${file}" cannot be read. Save it as JPG, PNG or WebP. iPhone HEIC photos need converting first. (${(error as Error).message})`);
+      return "";
+    }
+  }
+
+  const lines: string[] = [];
+  for (const { photo, wornPhoto, trueSizePhoto, ...rest } of products) {
+    const parts = [`photo: ${await prepare(rest.slug, "Photo", photo, true)}`];
+    if (wornPhoto) parts.push(`wornPhoto: ${await prepare(rest.slug, "Worn photo", wornPhoto, false)}`);
+    if (trueSizePhoto) parts.push(`trueSizePhoto: ${await prepare(rest.slug, "True size photo", trueSizePhoto, false)}`);
+    lines.push(`  { ...${JSON.stringify(rest)}, ${parts.join(", ")} },`);
+  }
+  if (problems.length) stop(problems);
+
+  await writeFile(
+    path.join(out, "products.ts"),
+    `// Made by scripts/products.ts. Do not edit; change the product sheet instead.\nimport type { Product } from "@/lib/products";\n${imports.join("\n")}\n\nexport const products: Product[] = [\n${lines.join("\n")}\n];\n`,
+  );
+  const shown = warnings.slice(0, 5);
+  if (warnings.length) console.warn(`${warnings.length} things to check before customers see this:\n${shown.map((w) => `  - ${w}`).join("\n")}${warnings.length > 5 ? `\n  - and ${warnings.length - 5} more` : ""}`);
+  console.log(`${products.length} products ready, from ${google ? "Google" : "data/products.csv"}.`);
+}
+
+main().catch((error: Error) => {
+  console.error(`\nThe product list could not be read. The website was not changed.\n  ${error.message}\n`);
+  process.exit(1);
+});

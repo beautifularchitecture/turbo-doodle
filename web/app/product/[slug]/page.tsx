@@ -46,7 +46,9 @@ export default async function Page({ params }: Props) {
               </figure>
             )}
             <figure>
-              <div className="photo-space">Photo to come</div>
+              {product.wornPhoto
+                ? <Image src={product.wornPhoto.src} alt={product.wornPhoto.alt} className="photo" />
+                : <div className="photo-space">Photo to come</div>}
               <figcaption>{collection === "bags" ? "Carried" : "Worn"}</figcaption>
             </figure>
           </div>
