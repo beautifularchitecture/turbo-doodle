@@ -1,6 +1,6 @@
-# Vishu 2027 test plan
+# Shipment 1: Vishu 2027
 
-A small test sale for Vishu, Thursday 15 April 2027. The aim is to learn what sells. For this test, this plan replaces the 100 totes and 100 jewellery pieces in [business-intent.md](business-intent.md). Amounts are estimates until there are written quotes.
+Our first shipment: a small batch to sell before Vishu, Thursday 15 April 2027. The aim is to learn what sells. Later shipments follow the [shipment schedule](shipment-schedule.md). For this shipment, this plan replaces the 100 totes and 100 jewellery pieces in [business-intent.md](business-intent.md). Amounts are estimates until there are written quotes.
 
 ## 1. Rules
 
@@ -32,21 +32,12 @@ A small test sale for Vishu, Thursday 15 April 2027. The aim is to learn what se
 | Fri 5 Feb | Owner | **Order or stop** (section 6) |
 | Fri 19 Feb | Kerala, Delhi | **Ship:** check, label, pack and send as one shipment |
 | Fri 12 Mar | Owner | Expected arrival at the latest; count and check every piece |
+| Fri 9 Apr | Owner | Review sales after 4 weeks; decide on any top-up |
 | Wed 14 Apr | Sellers, owner | Sell from 13 March: friends, online and at one or two events |
 | Sun 2 May | Everyone | Count sales, refunds and leftovers |
 | Sun 16 May | Owner | Pay profit shares |
 
 Economy air takes about 1 to 3 weeks, so a parcel sent on 19 February should arrive between 26 February and 12 March. That leaves about two spare weeks before Vishu shopping peaks.
-
-### Shipments for the year
-
-| Shipment | For | Order by | Ship by | In Sydney by |
-|---|---|---|---|---|
-| 1 | Vishu, 15 April | Fri 5 Feb | Fri 19 Feb | Fri 12 Mar |
-| 2 | Onam, about 12 September | Tue 1 Jun | Fri 2 Jul | Fri 23 Jul |
-| 3 | Navratri and Diwali (confirm dates) | Mon 2 Aug | Fri 3 Sep | Fri 24 Sep |
-
-Shipments 2 and 3 go ahead only if the one before it sold well enough. Onam samples need to be sent by 16 April, so they can be tested before the review on 17 May.
 
 ## 4. Example batch
 
@@ -96,7 +87,7 @@ After 2% card fees, with no sales commission:
 
 If not, skip Vishu and use the samples to prepare for Onam.
 
-## 7. Agreement for this test
+## 7. Agreement for this shipment
 
 - The owner pays all costs and carries any loss.
 - Costs are repaid first. The profit is then split equally between six people: the owner, Kerala, Delhi and three sellers.
@@ -104,7 +95,7 @@ If not, skip Vishu and use the samples to prepare for Onam.
 - Expenses are agreed before they are spent, and repaid with receipts.
 - Leftover stock counts only once it sells, and is shared the same way.
 - Everyone can see one shared record of costs and sales.
-- This covers Vishu only. Agree again before Onam.
+- This covers shipment 1 only. Agree again before shipment 2.
 
 ## 8. Licences and labels
 

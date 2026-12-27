@@ -6,6 +6,7 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - `jewellery-guide.md`: general jewellery reference, not a commitment to stock or do everything in it. Part A is customer-facing website copy. Part B (from `# PART B`) is private.
 - `bags-guide.md`, `womens-clothing-guide.md`, `festival-wear-guide.md`, `tshirts-guide.md`: the same format for the other products. Part B is private in each.
 - `images/jewellery/`: openly licensed example photos, not our stock. Keep the guide's photo credits in step with them.
+- `docs/shipment-schedule.md`: how to plan first, repeat and customer orders, with the year's shipments. Each shipment has its own plan, such as `docs/shipment-1-vishu.md`. The repository is public: leave out names, family details and personal finances.
 - `docs/shop-structure-plan.md`: collections, types, tags and search for the website shop. The working list is `web/lib/taxonomy.ts`.
 - `web/`: run `npm run lint`, `npm run typecheck` and `npm run build` after changes. Customer-facing copy rules below apply here too.
 - `docs/images/<product>/<type>/`: Pexels example photos, listed in `docs/images/sources.csv`. Not our stock. Read `docs/images/README.md` before using one.
