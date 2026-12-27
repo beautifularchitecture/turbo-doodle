@@ -26,7 +26,7 @@ Our first shipment: a small batch to sell before Vishu, Thursday 15 April 2027. 
 | Wed 6 Jan | Sellers | 5 product ideas each, with price checks |
 | Fri 8 Jan | Owner, sellers | Choose up to 10 samples |
 | Mon 11 Jan | Kerala, Delhi | Send samples by express courier |
-| Fri 15 Jan | Owner | See an accountant, then apply for an ABN and business name; ask for insurance, broker and event quotes |
+| Fri 15 Jan | Owner | See an accountant, then apply for an ABN and business name ([setup steps](setup-abn-domain.md)); ask for insurance, broker and event quotes |
 | Fri 22 Jan | Owner | Samples arrive; photograph them |
 | Wed 3 Feb | Sellers | Finish testing: wear jewellery for 7 days, wash clothing 3 times. Show samples to 10 possible buyers each and collect deposits |
 | Fri 5 Feb | Owner | **Order or stop** (section 6) |
@@ -101,8 +101,8 @@ If not, skip Vishu and use the samples to prepare for Onam.
 
 - **Exporting:** first ask suppliers and couriers whether they can export under their own export code (IEC).
 - **For Onam:** Kerala asks an accountant about a PAN and business bank account, IEC, Indian GST registration, Letter of Undertaking and bank registration for customs (AD code). These are from secondary sources and still need checking.
-- **Labels:** put care and origin labels on clothing from the first order. See the [festival wear guide](festival-wear-guide.md).
-- **Claims:** follow "Claims to be careful with" in the [jewellery guide](jewellery-guide.md).
+- **Labels:** put care and origin labels on clothing from the first order. See the [festival wear guide](../festival-wear-guide.md).
+- **Claims:** follow "Claims to be careful with" in the [jewellery guide](../jewellery-guide.md).
 
 ## 9. Questions to ask
 
