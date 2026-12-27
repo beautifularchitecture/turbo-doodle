@@ -191,7 +191,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 ### What makes it feel special
 
 1. **White silk:** slow-moving pale folds behind the homepage only. The pointer presses into the cloth.
-2. **Hanging earring:** one cut-out earring swings on a fine thread in front of a pane of frosted glass, which shows its blurred reflection.
+2. **Hanging earring:** one cut-out earring swings on a fine thread. Its reflection hangs behind a pane of frosted glass and copies its movement.
 3. **Staggered collections:** the second and fourth photos sit about 50 px lower than the others. Each photo tilts in 3D and its glass label floats above it.
 4. **Curved row:** new arrivals turn towards the shopper as they scroll sideways.
 5. **Magnifying lens:** on a product page, a round glass lens shows fine detail.
