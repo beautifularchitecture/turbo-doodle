@@ -9,11 +9,11 @@
 | Home | Main message, collections, group orders, new arrivals |
 | Shop | A page for each collection, type and subtype, with filters, sorting and search |
 | Product | Photos with a magnifier, options, materials, measurements and care |
-| Bag | Saves choices in the visitor's own browser |
+| Bag | Saves choices in the visitor's own browser. The order request form is built but closed |
 | Group orders | Explains how to ask for a quote |
 | Care guide, Help, About | Care, delivery, returns, contact and our story |
 
-Products are examples with made-up prices and details. The shop and product pages say so, until "Example" is set to No in the product sheet. **Checkout is switched off**, so nothing can be bought yet.
+Products are examples with made-up prices and details. The shop and product pages say so, until "Example" is set to No in the product sheet. **Orders are closed**, so nothing can be bought yet.
 
 ## How it is built
 
@@ -33,10 +33,19 @@ Products are examples with made-up prices and details. The shop and product page
 - Australian English, prices in A$, sizes in metric.
 - Follows the customer-facing copy rules in `AGENTS.md`.
 
+## Order requests
+
+- The customer sends their bag with a name, email or phone, suburb and an optional note. No payment is taken.
+- The form goes straight from their browser to a form service (Web3Forms), which emails us. We keep no copy on the website.
+- It opens when a form key is added to `web/lib/site.ts`. Products marked as examples can never be ordered.
+- Someone could change the figures in their browser, so check stock and prices before confirming.
+- If sending fails, the bag and details stay, and the customer can try again.
+
 ## Planned
 
 | Part | Needed before it is built |
 |---|---|
+| Open order requests | Form key; real products; privacy notice; delivery and returns policies |
 | Online payment | Payment provider chosen; ABN; returns and delivery policies |
 | Group order form that sends requests | Where requests go, and a privacy notice |
 | Footwear collection | Samples passed, and real photos, sizes in cm and prices |

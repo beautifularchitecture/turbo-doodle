@@ -7,8 +7,11 @@
   --sage: #4f6b5e;
   --sage-deep: #3c5449;
   --brass: #a58a57;
+  --gold-edge: #b08a3e;
+  --gold-ink: #2b2410;
   --hairline: #e3e9e5;
   --field-border: #7f8984;
+  --problem: #9a4a3c;
   --font-name: "Amita", "Cormorant Garamond", Georgia, serif; /* The shop name only */
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Figtree Variable", Arial, sans-serif;
@@ -69,13 +72,26 @@ a { color: var(--sage-deep); text-underline-offset: 4px; }
 /* Buttons */
 .button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 34px;
-  border: 1px solid var(--sage); border-radius: 26px; background: var(--sage); color: var(--white);
-  font: 500 1.0625rem/1 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color 200ms ease;
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid var(--gold-edge); border-radius: 26px; background: linear-gradient(135deg, #e9d08f, #d3ae5c 45%, #c39a45 70%, #e2c57e); color: var(--gold-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 4px 14px rgb(150 112 38 / 0.18);
+  font: 500 1.0625rem/1 var(--font-body); text-decoration: none; cursor: pointer; transition: box-shadow 350ms ease, filter 350ms ease;
 }
-.button:hover, .button:active { background: var(--sage-deep); }
-.button--secondary { background: var(--white); color: var(--sage-deep); }
-.button--secondary:hover, .button--secondary:active { background: var(--mist); }
-.button:disabled { border-color: var(--hairline); background: var(--mist); color: var(--stone); cursor: not-allowed; }
+/* The band of light that crosses on hover */
+.button::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; transform: translateX(-110%);
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.75) 50%, transparent 70%);
+}
+.button--secondary { background: var(--white); color: #6b4e14; box-shadow: none; }
+.button--secondary::after { background: linear-gradient(105deg, transparent 25%, rgb(226 197 126 / 0.6) 50%, transparent 75%); }
+@media (hover: hover) {
+  .button:hover { filter: brightness(1.05); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 0 0 4px rgb(226 197 126 / 0.28), 0 8px 30px rgb(196 154 69 / 0.5); }
+  .button--secondary:hover { background: #fdf8ea; }
+  .button:hover::after { transform: translateX(110%); transition: transform 900ms ease; }
+}
+.button:active { filter: brightness(0.95); }
+.button:disabled { border-color: var(--hairline); background: var(--mist); box-shadow: none; color: var(--stone); filter: none; cursor: not-allowed; }
+.button:disabled::after { display: none; }
 .text-link {
   display: inline-block; padding: 11px 0; border: 0; background: none; color: var(--sage-deep);
   font: 500 1.0625rem/1.4 var(--font-body); text-decoration: underline 1px; text-underline-offset: 6px; cursor: pointer;
@@ -353,6 +369,19 @@ main > .example-note { margin-bottom: 16px; }
 .quantity button:disabled { color: var(--field-border); cursor: not-allowed; }
 .reading .bag-total { display: flex; justify-content: space-between; margin-bottom: 24px; font-size: 1.25rem; font-weight: 500; }
 .bag-total ~ .small { margin-top: 12px; }
+.order-form { padding-top: 12px; border-top: 1px solid var(--hairline); }
+.reading .order-form > p { margin-bottom: 24px; }
+.order-sent h2 { scroll-margin-top: 150px; }
+.order-sent h2:focus { outline: none; }
+.field { margin-bottom: 22px; }
+.field label { display: block; margin-bottom: 8px; font-weight: 500; }
+.field input, .field textarea { display: block; width: 100%; min-height: 50px; padding: 12px 18px; border: 1px solid var(--field-border); border-radius: 14px; background: var(--white); color: var(--ink); font: inherit; }
+.field textarea { resize: vertical; }
+.field [aria-invalid="true"] { border-color: var(--problem); }
+.reading .problem { margin: 8px 0 0; color: var(--problem); font-size: 0.9375rem; }
+.button[aria-disabled="true"] { cursor: progress; opacity: 0.7; }
+.email-preview { margin-top: 32px; padding: 22px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--white); }
+.email-preview pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.9375rem/1.6 var(--font-body); }
 
 @media (max-width: 960px) {
   .stage { --height: 620px; }
@@ -399,6 +428,7 @@ main > .example-note { margin-bottom: 16px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .button::after { display: none; }
 }
 
 @media (prefers-reduced-transparency: reduce) {

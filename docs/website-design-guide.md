@@ -40,14 +40,14 @@ Use the line on the homepage close-up and on product pages. Do not use it as dec
 1. White is the main colour, not an empty space to fill.
 2. Photos are larger than text. Use real photos, never drawings or clip art.
 3. One main action per screen.
-4. Sage means "you can act on this".
+4. Gold buttons and sage links mean "you can act on this".
 5. If an element does not help someone choose or buy, remove it.
 
 ---
 
 ## 2. Colours
 
-Soft sage and warm charcoal on white. Nothing is pure black, and nothing is bright.
+Soft sage and warm charcoal on white, with polished gold kept for buttons. Nothing is pure black.
 
 | Name | Hex | Use | Contrast on white |
 |---|---|---|---|
@@ -56,8 +56,11 @@ Soft sage and warm charcoal on white. Nothing is pure black, and nothing is brig
 | Sage Mist | `#EEF2EF` | Footer, photo spaces, selected background | n/a |
 | Soft Charcoal | `#2B3330` | Headings, body text, prices | 12.9:1 |
 | Stone | `#5E6863` | Secondary text | 5.7:1 |
-| Sage | `#4F6B5E` | Main buttons, links, selected items | 5.8:1 |
-| Deep Sage | `#3C5449` | Button hover and press, outlined button text | 8.2:1 |
+| Sage | `#4F6B5E` | Links, selected items | 5.8:1 |
+| Gold | `#E9D08F` to `#C39A45` | Button fill only, with Gold Ink text | Not for text |
+| Gold Ink | `#2B2410` | Text on gold buttons; at least 5.9:1 on the gold | 15.4:1 |
+| Dark Gold | `#6B4E14` | Text on white buttons | 7.7:1 |
+| Deep Sage | `#3C5449` | Text links | 8.2:1 |
 | Soft Brass | `#A58A57` | Measuring line only, never text | 3.3:1 |
 | Clay | `#9A4A3C` | Errors and sale prices only | 6.1:1 |
 
@@ -76,13 +79,13 @@ All text colours pass the WCAG AA level of 4.5:1 on white, Whisper and Sage Mist
 
 - About 85% white, Whisper and Sage Mist
 - About 12% Soft Charcoal and Stone
-- About 3% Sage, Soft Brass and Clay
+- About 3% Sage, Gold, Soft Brass and Clay
 
 The products bring the strong colour. The page should not compete with them.
 
 ### Avoid
 
-- Pure black, bright green, shiny gold gradients and glitter effects
+- Pure black, bright green, gold gradients anywhere except buttons, and glitter effects
 - Mandala patterns behind text
 - Gold body text
 - More than one strong colour in the same section
@@ -140,8 +143,8 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 | Type | Look | Use |
 |---|---|---|
-| Primary | Sage fill, white text | One main action: "Add to bag" |
-| Secondary | White fill, sage outline, Deep Sage text | Second choice: "Request a group quote" |
+| Primary | Polished gold fill, Gold Ink text | One main action: "Add to bag" |
+| Secondary | White fill, gold outline, Dark Gold text | Second choice: "Request a group quote" |
 | Text link | Deep Sage, thin underline | Low-priority action: "View all" |
 | Disabled | Sage Mist fill, Stone text, clear reason | "Sold out" |
 
@@ -151,16 +154,16 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 - Side padding: 34 px
 - Fully rounded ends (26 px radius)
 - Medium weight text, not bold
-- No shadow, gradient or arrow
+- Soft gold gradient and a light shadow on main buttons; no arrow
 - "Add to bag" is full width on phones
 
 ### States
 
 | State | What changes |
 |---|---|
-| Hover | Sage changes to Deep Sage over 200 ms |
+| Hover | A band of light crosses once in 900 ms, with a soft gold glow. No band for people who ask for less motion |
 | Link hover | Text looks bolder and a thin brass line draws in; nothing beside it moves |
-| Press | Stays Deep Sage |
+| Press | Darkens slightly |
 | Keyboard focus | 2 px Soft Charcoal outline with a 3 px gap |
 | Loading | "Adding..." and button cannot be pressed twice |
 | Done | "Added to bag", then the bag summary opens |
@@ -540,31 +543,7 @@ h2 { font-size: clamp(2.125rem, 4vw, 3.125rem); line-height: 1.1; }
 
 .price, .measure { font-variant-numeric: tabular-nums; }
 
-.button {
-  min-height: 52px;
-  padding: 0 34px;
-  border: 1px solid var(--sage);
-  border-radius: var(--button-radius);
-  background: var(--sage);
-  color: var(--white);
-  font: 500 1rem/1 var(--font-body);
-  cursor: pointer;
-  transition: background-color 200ms ease;
-}
-
-.button:hover { background: var(--sage-deep); }
-.button:active { background: var(--sage-deep); }
-
-.button--secondary { background: var(--white); color: var(--sage-deep); }
-.button--secondary:hover,
-.button--secondary:active { background: var(--mist); }
-
-.button:disabled {
-  border-color: var(--hairline);
-  background: var(--mist);
-  color: var(--stone);
-  cursor: not-allowed;
-}
+/* Gold buttons: see "Buttons" in web/app/globals.css */
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
@@ -622,7 +601,7 @@ Start with the free plan while testing. Upgrade when sales justify it, or when y
 
 - [ ] Is the product the first thing people notice?
 - [ ] Can a visitor tell what you sell within five seconds?
-- [ ] Is there only one sage filled button in each view?
+- [ ] Is there only one gold filled button in each view?
 - [ ] Are size and materials easy to find for every type of product?
 - [ ] Do all product photos share the same light, angle and crop?
 - [ ] Does the page still feel calm on a phone?

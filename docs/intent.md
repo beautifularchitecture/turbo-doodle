@@ -43,7 +43,7 @@ A calm, elegant online shop where people in Australia can see our real products,
 ## To decide
 
 - Final business name and web address
-- When online payment is needed, instead of taking orders by message
+- When online payment is needed, instead of order requests by email
 
 ## New idea
 
@@ -64,6 +64,14 @@ Decision: go ahead / not now / no
 - **Limits:** pre-orders only, with sizes paid for by deposit.
 - **How we will know:** samples pass, and deposits cover every pair.
 - **Decision:** go ahead as a small trial for Navratri and Diwali 2027. Not on the website until samples pass. See the [footwear guide](domain/footwear-guide.md).
+
+### Order requests by email
+
+- **What we want:** a customer fills their bag, sends it with their contact details, and we get an email.
+- **Why:** the owner asked for it. We can take orders before online payment or a backend exists.
+- **Limits:** no payment on the website and no monthly cost. Collect only what is needed to reply. Not open until products are real and there is a privacy notice.
+- **How we will know:** a test order arrives by email with the right items, total and contact details.
+- **Decision:** build a preview first. Opening it is a separate decision.
 
 ### Products from a spreadsheet
 
