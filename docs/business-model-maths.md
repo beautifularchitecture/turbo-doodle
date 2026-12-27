@@ -104,7 +104,50 @@ Before paying a supplier, fill this table for each product/channel:
 
 Proceed only if the owner-set loss limit is not exceeded, the contribution is positive, quality has been checked using a sample, and a credible path to break-even exists. For seasonal stock, set a latest arrival date and a markdown or clearance plan before ordering.
 
-## 7. Sales plan and operating maths
+## 7. Worked example: a small tote and jewellery batch
+
+These are **illustrative planning numbers**, not supplier or carrier quotes. They show the shape of a budget and use the existing business-intent sales estimate (A$2,640 for 100 totes and 100 jewellery pieces). Replace every line with a written quote. The merchandise amounts below assume a rounded planning conversion of ₹100 = A$1.65; the bank's actual exchange rate and fees will differ.
+
+| Example cash cost | Calculation / basis | A$ |
+|---|---|---:|
+| 100 totes from supplier | ₹25,000 ÷ 100 | 413 |
+| 100 jewellery pieces | ₹18,000 ÷ 100 | 297 |
+| Domestic pickup and export packing | Example allowance | 100 |
+| Samples / sample courier | Example allowance | 60 |
+| India-to-Sydney air freight | 20 kg × A$12/kg | 240 |
+| Insurance and FX/payment charges | Example allowance | 50 |
+| Clearance / border-cost allowance | Provisional only; confirm by goods and entry | 120 |
+| Sydney delivery, labels and packing | Example allowance | 80 |
+| Two market days | Existing plan's example allowance | 240 |
+| Public liability allocation | Example allowance | 100 |
+| **Cash cost before sales commissions** |  | **1,700** |
+| Seller commission | Example 10% of revenue if all A$2,640 sells | 264 |
+| Card/payment fees | Example 2% of revenue if all sells | 53 |
+| **Total cost at full sell-through** |  | **2,017** |
+| Revenue if all sells | From existing business intent | **2,640** |
+| **Example result if all sells** | Before income tax and owner/partner wages | **+623** |
+
+At full sell-through, the batch leaves about A$623 before income tax and any unlisted cost. At 70% sell-through, revenue is A$1,848; 10% commission and 2% payment fees are about A$222, so the result is roughly **A$1,848 − A$1,700 − A$222 = −A$74**, with 60 units still in stock. This looks better than the earlier A$2,080 baseline only because this example uses a lower, made-up pre-commission cost; it is not evidence that the batch will make money. If the A$2,080 baseline already includes these costs, use that baseline and don't add them again.
+
+If one seller personally sells 25 of the 200 units, and the mix averages A$13.20 per unit, their example 10% commission is A$33. The business receives A$297 from that seller before payment fees and costs. A 10% commission is only an example: agree the rate and responsibilities with the sellers first.
+
+## 8. Worked example: should someone travel to source?
+
+Suppose a comparable item is quoted at ₹260 each near Kerala and ₹220 each in Delhi. At the rounded planning conversion above, Delhi saves ₹40 or about A$0.66 per item before freight and quality differences.
+
+| Quantity bought in Delhi | Gross saving before travel |
+|---:|---:|
+| 100 | about A$66 |
+| 300 | about A$198 |
+| 1,000 | about A$660 |
+
+If the Kerala person made a dedicated Delhi trip costing an example A$500 (return transport, local travel, accommodation and meals), 100 or 300 units would not justify it. At 1,000 units, the apparent A$660 saving leaves only A$160 before extra freight, time and risk, so even that trip may not pay. Since the other person is already local to Delhi, have them check the Delhi supplier first; pay for a sample to Kerala or Sydney if needed. The Kerala person should focus on nearby Kerala suppliers and travel only when there is a real quality or sourcing reason.
+
+The fair comparison is **landed cost**, not supplier sticker price. If a Delhi supplier adds A$100 more in domestic transport, then the A$66 saving on 100 items becomes a A$34 loss even before anyone travels. Also verify that the lower quote is for the same fabric/material, finish, size, packaging, quantity and defect/replacement terms.
+
+For exchange-rate orientation only, a third-party reference page reported about ₹100 = A$1.6555 on 27 December 2026; use the payment provider's rate and fee for actual decisions. [INR/AUD reference](https://exchangeratetool.com/inr-to-aud).
+
+## 9. Sales plan and operating maths
 
 **Friends-and-family pilot:** Give each of the 3–4 women a small tracked selection or catalogue with real product photos, sizes, prices and stock status. Use unique seller codes. Track enquiries, paid orders, delivery, returns and commission. Take payment into the business account; settle commission from the sales ledger. Offer an agreed commission that leaves positive contribution.
 
@@ -114,7 +157,7 @@ Proceed only if the owner-set loss limit is not exceeded, the contribution is po
 
 Take samples and pre-orders first for higher-priced garments and festival wear; carry a small spread of sizes and low-cost accessories for walk-up sales. For Onam, Diwali and other dates, work backwards from arrival: supplier production + inspection + export pickup + freight + clearance + Sydney handling + buffer. Do not promise a date until the carrier and supplier timings are confirmed.
 
-## 8. Cash planning and targets
+## 10. Cash planning and targets
 
 Keep business cash separate from household funds. Maintain a batch sheet and a 12-month cash view with: opening cash, deposits received, supplier milestones, travel, freight, clearance, sales by channel, seller commission, refunds, taxes, stall expenses and closing cash. Deposits are not profit; reserve enough to fulfil or refund the orders they cover.
 
@@ -126,7 +169,7 @@ The existing intent says “at least A$500 profit” but leaves the period open.
 
 Do not add owner wages or the India partner's pay as an afterthought. Agree whether the India role is paid per trip, per batch, by hours or through a profit share. Put that amount in the cost model before calling the remainder profit. Keep a record of who owns the stock, who is importing it and how the India person is paid; get tax/accounting advice if the arrangement crosses borders.
 
-## 9. Australian import and tax notes
+## 11. Australian import and tax notes
 
 As checked on 27 December 2026:
 
@@ -136,7 +179,7 @@ As checked on 27 December 2026:
 
 In the cost sheet, show import GST as a cash cost unless and until an eligible GST-registered importer can claim a credit and has the required records. Confirm treatment with an accountant or BAS agent. Recheck current rates, tariff classification, origin treatment, biosecurity and carrier charges for the actual order; these can change and product details matter.
 
-## 10. Review after each batch
+## 12. Review after each batch
 
 Within two weeks of the batch or event, record actual versus planned: landed cost, days to arrive, defect rate, sell-through, average price, contribution, cash tied up, refunds, seller performance, stall result and customer requests. Reorder only when the item has positive contribution and evidence of repeat demand. Pause a line if less than half sells by the planned review date or the loss limit is close.
 
