@@ -10,7 +10,7 @@ import skirt from "@/images/embroidered-skirt-6387638.webp";
 import kurta from "@/images/kurta-set-20788490.webp";
 import polos from "@/images/polo-shirts-38928670.webp";
 import silverDrops from "@/images/silver-tone-drops-20850030.webp";
-import { getProduct, sectionsIn } from "@/lib/products";
+import { products, sectionsIn } from "@/lib/products";
 
 const collectionPhotos: Record<string, { src: StaticImageData; alt: string }> = {
   jewellery: { src: silverDrops, alt: "Silver-tone drop earrings with pearl-look beads" },
@@ -19,11 +19,6 @@ const collectionPhotos: Record<string, { src: StaticImageData; alt: string }> = 
   "festival-wear": { src: saree, alt: "Dark floral cloth with a red and green border" },
   bags: { src: baskets, alt: "Two natural woven basket bags" },
 };
-
-const newArrivals = [
-  "gold-tone-jhumkas", "open-weave-tote", "white-t-shirt", "round-pendants", "beaded-potli",
-  "embroidered-kurta-set", "patterned-handbag", "pearl-drop-earrings",
-].flatMap((slug) => getProduct(slug) ?? []);
 
 export default function Home() {
   return (
@@ -67,7 +62,7 @@ export default function Home() {
           <Link href="/shop/" className="text-link">View all</Link>
         </div>
         <ul className="curve" aria-label="New arrivals">
-          {newArrivals.map((p) => <li key={p.slug}><ProductCard product={p} /></li>)}
+          {products.filter((p) => p.isNew).map((p) => <li key={p.slug}><ProductCard product={p} /></li>)}
         </ul>
       </section>
 

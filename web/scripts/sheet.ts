@@ -1,0 +1,174 @@
+import { collections, type Section, tags } from "../lib/taxonomy.ts";
+
+/** One product, checked, with photos still as file names. */
+export type Row = {
+  slug: string;
+  name: string;
+  path: string;
+  colour: string[];
+  style: string[];
+  occasion: string[];
+  material?: string[];
+  detail: string;
+  priceCents: number | null;
+  stock: string;
+  isNew?: boolean;
+  description: string;
+  photo: NamedPhoto;
+  wornPhoto?: NamedPhoto;
+  trueSizePhoto?: NamedPhoto;
+  option?: { name: string; values: string[] };
+  specs: [string, string][];
+  care: string;
+};
+export type NamedPhoto = { file: string; alt: string };
+
+const COLUMNS = [
+  "Code", "Show", "New arrival", "Name", "Collection", "Type", "Subtype", "Price", "Stock", "Colour", "Style", "Occasion", "Materials",
+  "Short detail", "Description", "Photo", "Photo description", "Worn photo", "Worn photo description",
+  "True size photo", "True size photo description", "Choice name", "Choices", "Care",
+];
+const DETAIL = "detail: ";
+const STOCK: Record<string, string> = { ready: "ready", "pre-order": "pre-order", "sold out": "sold-out" };
+const same = (a: string, b: string) => a.toLowerCase().replaceAll("’", "'") === b.toLowerCase().replaceAll("’", "'");
+const list = (text: string) => text.split(/[;,]/).map((s) => s.trim()).filter(Boolean);
+
+/** Splits CSV text into rows of cells. Cells in quotes can hold commas, quotes and new lines. */
+export function parseCsv(text: string): string[][] {
+  const rows: string[][] = [[""]];
+  let quoted = false;
+  text = text.replace(/^\ufeff/, "").replace(/\r\n?/g, "\n");
+  for (let i = 0; i < text.length; i++) {
+    const row = rows.at(-1)!;
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') row[row.length - 1] += c;
+      else if (text[i + 1] === '"') row[row.length - 1] += text[++i];
+      else quoted = false;
+    } else if (c === '"' && row.at(-1) === "") quoted = true;
+    else if (c === ",") row.push("");
+    else if (c === "\n") rows.push([""]);
+    else row[row.length - 1] += c;
+  }
+  return rows.map((row) => row.map((cell) => cell.trim()));
+}
+
+/** Reads and checks the product sheet. Every problem is listed at once, with its row number in the sheet. */
+export function readSheet(text: string) {
+  const problems: string[] = [];
+  const warnings: string[] = [];
+  const products: Row[] = [];
+  if (text.includes("\ufffd")) problems.push('Some letters are damaged. In Excel, save as "CSV UTF-8".');
+
+  const [headings, ...rows] = parseCsv(text);
+  const column = new Map<string, number>();
+  headings.forEach((heading, i) => {
+    const key = heading.toLowerCase();
+    if (!key) return;
+    if (column.has(key)) problems.push(`Two columns are called "${heading}".`);
+    if (!COLUMNS.some((c) => same(c, key)) && !(key.startsWith(DETAIL) && key.length > DETAIL.length)) {
+      problems.push(`Column "${heading}" is not used by the website. Remove it. Costs and suppliers belong in the private sheet.`);
+    }
+    if (/cost|supplier|vendor|margin|profit/.test(key)) problems.push(`Column "${heading}" looks private. Remove it.`);
+    column.set(key, i);
+  });
+  for (const name of COLUMNS) if (!column.has(name.toLowerCase())) problems.push(`Column "${name}" is missing.`);
+  if (problems.length) return { products, problems, warnings };
+
+  const used = new Set<string>();
+  rows.forEach((cells, i) => {
+    if (!cells.some(Boolean)) return;
+    const get = (name: string) => cells[column.get(name.toLowerCase())!] ?? "";
+    const code = get("Code");
+    const problem = (text: string) => problems.push(`Row ${i + 2}${code && ` (${code})`}: ${text}`);
+
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(code)) problem('Code needs small letters, numbers and hyphens only, such as "red-jhumkas".');
+    if (used.has(code)) problem("another row has the same Code.");
+    used.add(code);
+    const show = get("Show").toLowerCase();
+    if (show !== "yes" && show !== "no") problem("Show must be Yes or No.");
+    if (show === "no") return;
+    const isNew = get("New arrival").toLowerCase();
+    if (!["yes", "no", ""].includes(isNew)) problem("New arrival must be Yes, No or empty.");
+
+    const needed = (name: string) => {
+      const value = get(name);
+      if (!value) problem(`${name} is empty.`);
+      return value;
+    };
+    const chosen = (name: string, allowed: readonly string[]) =>
+      list(get(name)).flatMap((value) => {
+        const match = allowed.find((a) => same(a, value));
+        if (!match) problem(`${name} "${value}" is not one of: ${allowed.join(", ")}.`);
+        return match ?? [];
+      });
+    const photo = (name: string): NamedPhoto | undefined => {
+      const file = get(name);
+      if (!file) return undefined;
+      return { file, alt: needed(`${name} description`) };
+    };
+
+    const path: string[] = [];
+    let level: Section[] | undefined = collections;
+    for (const name of ["Collection", "Type", "Subtype"]) {
+      const value = get(name);
+      if (!level) {
+        if (value) problem(`${name} must be empty here, because ${get("Type")} has no smaller groups.`);
+        break;
+      }
+      const section: Section | undefined = level.find((s) => same(s.name, value));
+      if (!section) {
+        problem(`${name} ${value ? `"${value}" is not` : "is empty. Use"} one of: ${level.map((s) => s.name).join(", ")}.`);
+        break;
+      }
+      path.push(section.slug);
+      level = section.children;
+    }
+
+    const priceText = needed("Price").replace(/^(A?\$)\s*/, "").replace(/,(?=\d{3}\b)/g, "");
+    let priceCents: number | null = null;
+    if (/^\d+(\.\d{1,2})?$/.test(priceText) && Number(priceText) > 0) priceCents = Math.round(Number(priceText) * 100);
+    else if (priceText && !same(priceText, "TBC")) problem(`Price "${get("Price")}" must be a number such as 15 or 15.50, or TBC.`);
+
+    const stock = STOCK[get("Stock").toLowerCase().replace(/^ready to ship$/, "ready").replace("sold-out", "sold out")];
+    if (!stock) problem("Stock must be Ready, Pre-order or Sold out.");
+
+    const values = list(get("Choices"));
+    if (Boolean(values.length) !== Boolean(get("Choice name"))) problem("fill in both Choice name and Choices, or neither.");
+    if (new Set(values).size !== values.length) problem("Choices has the same choice twice.");
+
+    const mainPhoto = photo("Photo");
+    if (!mainPhoto) problem("Photo is empty.");
+    const material = chosen("Materials", tags.material);
+
+    const customerText = cells.filter((_, c) => !/photo$/i.test(headings[c])).join(" | ");
+    if (/\bindian?\b/i.test(customerText)) problem('the website does not use the words "India" or "Indian".');
+    const claim = customerText.match(/hypoallergenic|waterproof|tarnish[- ]?(proof|free)|lead[- ]?free|nickel[- ]?free|(real|pure|solid) (gold|silver|kundan)/i);
+    if (claim) warnings.push(`Row ${i + 2} (${code}): "${claim[0]}" needs written proof. Check "Claims to be careful with" in the product guide.`);
+    if (customerText.includes("[") || priceCents === null) warnings.push(`Row ${i + 2} (${code}): has a price or [bracket] still to fill in.`);
+
+    products.push({
+      slug: code,
+      name: needed("Name"),
+      path: path.join("/"),
+      colour: chosen("Colour", tags.colour),
+      style: chosen("Style", tags.style),
+      occasion: chosen("Occasion", tags.occasion),
+      ...(material.length && { material }),
+      detail: needed("Short detail"),
+      priceCents,
+      stock: stock ?? "",
+      ...(isNew === "yes" && { isNew: true }),
+      description: needed("Description"),
+      photo: mainPhoto ?? { file: "", alt: "" },
+      wornPhoto: photo("Worn photo"),
+      trueSizePhoto: photo("True size photo"),
+      ...(values.length && { option: { name: get("Choice name"), values } }),
+      specs: headings.flatMap((h, c): [string, string][] =>
+        h.toLowerCase().startsWith(DETAIL) && cells[c] ? [[h.slice(DETAIL.length).trim(), cells[c]]] : []),
+      care: needed("Care"),
+    });
+  });
+  if (!products.length && !problems.length) problems.push("No product has Show set to Yes.");
+  return { products, problems, warnings };
+}

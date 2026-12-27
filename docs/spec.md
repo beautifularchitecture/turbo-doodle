@@ -21,7 +21,9 @@ Products are examples. **Checkout is switched off**, so nothing can be bought ye
 |---|---|
 | Next.js, saved as plain web pages | Fast, free to host and little to break |
 | Cloudflare hosting | Free for a site like this |
-| Products kept in `web/lib/products.ts` | No database needed for a small range |
+| Products kept in one spreadsheet, `web/data/products.csv` | Anyone can edit it; no database needed for a small range; easy to import into a database later |
+| The build checks the sheet | A mistake stops the build, and the live site stays as it is |
+| Can read a private Google Sheet and Drive folder | Ready to connect; see the [product sheet guide](../web/data/README.md) |
 | No customer accounts or server | Nothing private to protect yet |
 
 ## Rules every page follows
@@ -38,12 +40,13 @@ Products are examples. **Checkout is switched off**, so nothing can be bought ye
 | Online payment | Payment provider chosen; ABN; returns and delivery policies |
 | Group order form that sends requests | Where requests go, and a privacy notice |
 | Footwear collection | Samples passed, and real photos, sizes in cm and prices |
-| Adding products without editing code | Who will add them, and how often |
+| Admin page, live stock and orders | Online payment without checking each order, or more orders than we can track by hand |
 
 A Python backend can be added later for stock, forms and payments.
 
 ## Concerns
 
+- Stock does not change by itself when something sells. Confirm each order before taking money.
 - Two photos have no recorded licence: `kasavu-border.jpg` and `set-mundu.jpg`.
 - The logo's source and permission to use it need confirming.
 - The site has not been tested in Safari or on a real phone.

@@ -14,7 +14,8 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - `footwear-guide.md`: sourcing options in Jaipur, Ambala and Ambur, and the pre-order trial. Not on the website until samples pass.
 - `docs/images/jewellery/`: openly licensed example photos, not our stock. Keep the guide's photo credits in step with them.
 - `docs/shop-structure-plan.md`: collections, types, tags and search for the website shop. The working list is `web/lib/taxonomy.ts`.
-- `web/`: run `npm run lint`, `npm run typecheck` and `npm run build` after changes. Customer-facing copy rules below apply here too.
+- `web/data/products.csv`: the shop's product sheet; see `web/data/README.md`. It is public, so never add costs, suppliers or customer details.
+- `web/`: run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build` after changes. Customer-facing copy rules below apply here too.
 - `docs/images/<product>/<type>/`: Pexels example photos, listed in `docs/images/sources.csv`. Not our stock. Read `docs/images/README.md` before using one.
 - `docs/images/brand/`: the Akriti logo supplied by the owner. The website versions are `web/images/logo*.webp`, `web/app/icon.png` and `web/app/apple-icon.png`.
 - Photos directly inside `docs/images/` product folders, other than jewellery, have no recorded source or licence. Do not publish them until credited.

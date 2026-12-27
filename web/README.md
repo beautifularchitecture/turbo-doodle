@@ -13,11 +13,14 @@ Then open http://localhost:3000.
 |---|---|
 | `npm run build` | Creates the finished site in `out/` |
 | `npm run preview` | Serves `out/` locally |
-| `npm run lint`, `npm run typecheck` | Checks the code |
+| `npm run products` | Checks the product sheet. Also runs before `dev`, `build` and `typecheck` |
+| `npm run lint`, `npm run typecheck`, `npm test` | Checks the code |
 
 ## Where things are
 
-- `lib/products.ts`: products, prices (in cents), tags and stock status
+- `data/products.csv`: every product, price and photo name. **Edit this to change the shop**; see [data/README.md](data/README.md)
+- `scripts/`: checks the product sheet, prepares photos into `generated/`, and can read them from Google
+- `lib/products.ts`: the product type and shop sections
 - `lib/taxonomy.ts`: collections, types, subtypes and the tags products can use, from `../docs/shop-structure-plan.md`
 - `lib/search.ts`, `lib/filters.ts`: search and the filter panel
 - `lib/site.ts`: business name, ABN and contact details
