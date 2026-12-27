@@ -24,7 +24,9 @@ Each product has one collection, one type, at most one subtype, and as many tags
 | Clothing | Kurtis and kurtas | Kurtis, kurtas |
 | | Kurta sets | |
 | | Dresses | |
-| | T-shirts and polos | T-shirts, polos |
+| T-shirts | Plain T-shirts | |
+| | Printed T-shirts | |
+| | Polos | |
 | Festival wear | Sarees | |
 | | Set mundu | |
 | | Mundu | |
@@ -44,7 +46,7 @@ This lists what the site could hold, not what we will stock. Types with no produ
 | Material | Brass, alloy, cotton, linen, silk, jute, cane | All |
 | Style | Oxidised, kundan-style, temple, Kerala, meenakari, AD/CZ, contemporary, block print, chikankari-style, embroidered, mirror work, plain | All |
 | Occasion | Everyday, wedding, Vishu, Onam, Navratri, Diwali | All |
-| Size | [sizes stocked] | Clothing |
+| Size | [sizes stocked] | Clothing and T-shirts |
 | Availability | Ready to ship, pre-order, sold out | All |
 
 - Use only tags on this list. Add a new one here first, so "gold tone" and "golden" never both appear.
@@ -111,8 +113,9 @@ A product's address leaves out its type, so links still work if it moves. Filter
 
 ## 6. How shoppers find things
 
-- **Menu:** Shop opens a panel listing the four collections and the types that have pages.
+- **Menu:** Shop opens a panel listing the five collections and the types that have pages.
 - **Festival edits:** a seasonal page collects everything tagged for one festival, from any collection.
+- **T-shirts:** the collection page also links to Group orders, for clubs, teams and events.
 - **Collection page:** links to its types, then all its products.
 - **Type page:** a short introduction, links to its subtypes, filters, then products.
 - **Product page:** a trail such as Shop / Jewellery / Earrings, and "You may also like" from the same type.
@@ -142,8 +145,8 @@ The limits of 4, 24 and 300 are starting points to adjust, not fixed rules.
 | Round pendants | Necklaces | Pendants |
 | Printed kurti | Kurtis and kurtas | Kurtis |
 | Embroidered kurta set | Kurta sets | |
-| White T-shirt | T-shirts and polos | T-shirts |
-| Polo shirt | T-shirts and polos | Polos |
+| White T-shirt | Plain T-shirts | |
+| Polo shirt | Polos | |
 | Painted kasavu saree | Sarees | |
 | Patterned border saree | Sarees | |
 | Printed set mundu | Set mundu | |
@@ -154,7 +157,7 @@ The limits of 4, 24 and 300 are starting points to adjust, not fixed rules.
 
 ## 9. Build order
 
-1. Add type, subtype and tags to each product, with a check that rejects unknown ones.
+1. Add the T-shirts collection to the shop, homepage, menu and footer. Add type, subtype and tags to each product, with a check that rejects unknown ones.
 2. Type and subtype pages, the product page trail and related pieces.
 3. Shop menu panel.
 4. Filters and sorting that can be shared as a link. Start with type, colour, style, occasion and availability. Add price and size once they are known.
@@ -166,7 +169,6 @@ Steps 1 to 5 can be built with the example products. No type has four examples y
 ## 10. To decide
 
 - Are the type names in section 2 the ones to use?
-- Should T-shirts sit in Clothing, or have their own collection because they are mostly group orders?
 - Which types will be in the first order?
 - What price points suit the quick choices, such as gifts?
 - Who will add products: the owner, the partner or both?

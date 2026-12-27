@@ -204,7 +204,8 @@ If a page feels busy, remove something before making anything smaller.
 Home
 Shop
   Jewellery (earrings, necklaces, bangles, rings)
-  Clothing (kurtis, kurta sets, dresses, T-shirts)
+  Clothing (kurtis, kurta sets, dresses)
+  T-shirts (plain, printed, polos)
   Festival wear (kasavu sarees, set mundu)
   Bags (totes, potlis, jute, slings)
   Festival edit (seasonal: Vishu, Onam, Navratri, Diwali)
