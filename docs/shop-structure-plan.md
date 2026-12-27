@@ -51,10 +51,52 @@ This lists what the site could hold, not what we will stock. Types with no produ
 - A material tag must match the supplier's written details. If unsure, leave it off.
 - "Gold tone" and "silver tone" describe colour. Never shorten them to "gold" or "silver".
 - Jute is a material, so a jute tote sits in Totes with a jute tag.
-- Price can become a filter once prices are set.
-- Fit details such as size in cm, weight, post material and closure stay on the product page. Make one a filter only if shoppers ask for it.
 
-## 4. Web addresses
+## 4. Search and filters
+
+**Search box:** in the menu on every page. It suggests matching types and products while someone types, allows small spelling mistakes, and works together with the filters.
+
+**On every page**
+
+| Filter | Choices |
+|---|---|
+| Type and subtype | From section 2 |
+| Price | Lowest to highest, plus quick choices such as "Under A$[amount]" for gifts |
+| Colour | Colour swatches with names |
+| Style or design | From section 3 |
+| Occasion | From section 3 |
+| Availability | Ready to ship, pre-order. Sold-out items hidden unless chosen |
+
+**Extra filters for each collection**
+
+| Collection | First | Later, if useful |
+|---|---|---|
+| Earrings | Weight (light, medium, heavy), post or hook | Post material, length in cm |
+| Other jewellery | Bangle size, ring size or adjustable | Necklace length, single piece or set |
+| Clothing | Size in stock, fabric, sleeve length | Length, pockets, lined, what is included (pants, dupatta) |
+| T-shirts | Size in stock, fit, fabric | Print method, suits group orders |
+| Festival wear | Border style, blouse piece included | Length in metres, fabric, for women or men |
+| Bags | Size (small, medium, large), closure, material | Strap type, inside pocket, fits a laptop or A4 |
+
+**Sort by:** featured, newest, price low to high, price high to low, name.
+
+**Easy to miss, and worth having**
+
+- **Size means in stock:** choosing M shows only items with an M available now.
+- **Arrives before a festival:** show what can arrive in time for Onam or Diwali. Needs reliable delivery times first.
+- **New in:** items added in the last 30 days.
+- **Numbers beside each choice:** "Red (6)", and no choice that leads to zero results.
+- **Chosen filters shown as small buttons:** each can be removed with one tap.
+- **No results:** suggest the closest items and offer to clear the filters.
+- **Saved searches with no results:** a private list of what people wanted but could not find. It helps decide what to buy next. Do not record who searched.
+
+**Rules**
+
+- Show at most six filters at first, with the rest under "More filters".
+- Price, size, weight and post material filters need real figures for every product. Hide a filter until they are filled in.
+- Post material needs the supplier's written details. Do not label any filter "hypoallergenic" or "for sensitive skin".
+
+## 5. Web addresses
 
 | Page | Address |
 |---|---|
@@ -67,17 +109,17 @@ This lists what the site could hold, not what we will stock. Types with no produ
 
 A product's address leaves out its type, so links still work if it moves. Filtered views can be shared but are not separate pages for Google.
 
-## 5. How shoppers find things
+## 6. How shoppers find things
 
 - **Menu:** Shop opens a panel listing the four collections and the types that have pages.
 - **Festival edits:** a seasonal page collects everything tagged for one festival, from any collection.
 - **Collection page:** links to its types, then all its products.
 - **Type page:** a short introduction, links to its subtypes, filters, then products.
 - **Product page:** a trail such as Shop / Jewellery / Earrings, and "You may also like" from the same type.
-- **Filters:** a panel on phones and a row on computers. Show the number of results and a clear button.
+- **Filters:** a panel that slides up on phones, and a row on computers. See section 4.
 - **Search:** checks name, type, subtype and tags. It also understands other spellings, such as "jhumka", "jhumki" and "sari".
 
-## 6. Rules as the range grows
+## 7. Rules as the range grows
 
 | When | Do this |
 |---|---|
@@ -90,7 +132,7 @@ A product's address leaves out its type, so links still work if it moves. Filter
 
 The limits of 4, 24 and 300 are starting points to adjust, not fixed rules.
 
-## 7. The 15 example products
+## 8. The 15 example products
 
 | Product | Type | Subtype |
 |---|---|---|
@@ -110,20 +152,21 @@ The limits of 4, 24 and 300 are starting points to adjust, not fixed rules.
 | Woven basket bag | Handbags and baskets | |
 | Patterned handbag | Handbags and baskets | |
 
-## 8. Build order
+## 9. Build order
 
 1. Add type, subtype and tags to each product, with a check that rejects unknown ones.
 2. Type and subtype pages, the product page trail and related pieces.
 3. Shop menu panel.
-4. Tag filters that can be shared as a link.
-5. Search.
+4. Filters and sorting that can be shared as a link. Start with type, colour, style, occasion and availability. Add price and size once they are known.
+5. Search box with suggestions.
 6. Festival edits and "Show more", when the range needs them.
 
 Steps 1 to 5 can be built with the example products. No type has four examples yet, so type pages would need a lower limit while testing.
 
-## 9. To decide
+## 10. To decide
 
 - Are the type names in section 2 the ones to use?
 - Should T-shirts sit in Clothing, or have their own collection because they are mostly group orders?
 - Which types will be in the first order?
+- What price points suit the quick choices, such as gifts?
 - Who will add products: the owner, the partner or both?
