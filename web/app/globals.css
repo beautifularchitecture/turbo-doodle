@@ -101,7 +101,7 @@ select.pill:hover { background-color: var(--mist); }
 .header > a:hover, .header > nav > a:hover, .menu-button:hover, .search-button:hover, .header > nav > [aria-current] { text-decoration: underline 1px; text-underline-offset: 6px; }
 .header .logo { margin-right: auto; font-size: 1.75rem; line-height: 1.5; text-decoration: none; }
 .logo, .footer-name { display: flex; align-items: center; gap: 13px; }
-.logo-english { padding-left: 14px; border-left: 1px solid var(--brass); font: 500 0.93em/1.15 var(--font-heading); }
+.logo-english { padding-left: 14px; border-left: 1px solid var(--brass); font: 600 0.93em/1.15 var(--font-heading); }
 .header > nav { display: flex; gap: inherit; }
 .header > nav > a, .bag-link { padding: 10px 0; font-size: 1rem; white-space: nowrap; }
 .footer { padding-block: 64px 44px; background: var(--mist); }

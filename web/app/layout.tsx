@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import "@fontsource/amita/devanagari-400.css";
 import "@fontsource/cormorant-garamond/latin-400.css";
 import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
 import "@fontsource-variable/figtree";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
