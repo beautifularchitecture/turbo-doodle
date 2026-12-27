@@ -1,6 +1,6 @@
 # Jewellery Guide
 
-A general guide to fashion jewellery: types, materials, safety, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](business/business-intent.md).
+A general guide to fashion jewellery: types, materials, safety, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](../business/business-intent.md).
 
 > **How to use this file**
 > - **Part A** is written for customers. Copy it to the website once every [bracket] is filled in and each statement is true for your actual stock.
@@ -110,12 +110,12 @@ Copper and brass can react with sweat, moisture or lotion and leave a green or d
 
 | Type | Example | Special care |
 |---|---|---|
-| Oxidised | <img src="images/jewellery/oxidised.jpg" alt="Oxidised example" width="150"> | Dry cloth only; polish can remove the dark finish |
-| Kundan and stone-set | <img src="images/jewellery/kundan.jpg" alt="Kundan and stone-set example" width="150"> | Keep completely dry; water can loosen glue and dull the foil |
+| Oxidised | <img src="../images/jewellery/oxidised.jpg" alt="Oxidised example" width="150"> | Dry cloth only; polish can remove the dark finish |
+| Kundan and stone-set | <img src="../images/jewellery/kundan.jpg" alt="Kundan and stone-set example" width="150"> | Keep completely dry; water can loosen glue and dull the foil |
 | Temple and matte gold | Photo to come | Dab gently; do not rub or polish |
-| Pearl and beaded | <img src="images/jewellery/pearl.jpg" alt="Pearl and beaded example" width="150"> | Wipe after wear; do not hang heavy strands for long periods |
-| Meenakari | <img src="images/jewellery/meenakari.jpg" alt="Meenakari example" width="150"> | Avoid knocks and pressure |
-| Lac | <img src="images/jewellery/lac.jpg" alt="Lac example" width="150"> | Keep away from heat |
+| Pearl and beaded | <img src="../images/jewellery/pearl.jpg" alt="Pearl and beaded example" width="150"> | Wipe after wear; do not hang heavy strands for long periods |
+| Meenakari | <img src="../images/jewellery/meenakari.jpg" alt="Meenakari example" width="150"> | Avoid knocks and pressure |
+| Lac | <img src="../images/jewellery/lac.jpg" alt="Lac example" width="150"> | Keep away from heat |
 | Terracotta | Photo to come | Keep dry and store in padding |
 | Thread and fabric | Photo to come | Spot clean only; keep dry |
 

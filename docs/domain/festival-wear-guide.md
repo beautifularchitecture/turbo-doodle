@@ -1,6 +1,6 @@
 # Festival Wear Guide
 
-A general guide to Kerala festival wear, mainly kasavu sarees and set mundu: types, materials, sizing, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](business/business-intent.md).
+A general guide to Kerala festival wear, mainly kasavu sarees and set mundu: types, materials, sizing, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](../business/business-intent.md).
 
 > **How to use this file**
 > - **Part A** is written for customers. Copy it to the website once every [bracket] is filled in and each statement is true for your actual stock.
@@ -110,8 +110,8 @@ For Onam 2027, orders close on [date]. For group orders, ask us about matching s
 
 | Type | Example | Special care |
 |---|---|---|
-| Kasavu saree | <img src="images/festival-wear/kasavu.jpg" alt="Cream saree with gold border and mural-style art example" width="150"> | Protect the border; keep painted areas dry |
-| Set mundu | <img src="images/festival-wear/set-mundu.jpg" alt="Cream cloth with printed floral border example" width="150"> | Wash both pieces together so they age evenly |
+| Kasavu saree | <img src="../images/festival-wear/kasavu.jpg" alt="Cream saree with gold border and mural-style art example" width="150"> | Protect the border; keep painted areas dry |
+| Set mundu | <img src="../images/festival-wear/set-mundu.jpg" alt="Cream cloth with printed floral border example" width="150"> | Wash both pieces together so they age evenly |
 | Tissue | Photo to come | Follow the label; do not fold sharply |
 
 *Photos are examples only, not our products. See [photo credits](#photo-credits).*

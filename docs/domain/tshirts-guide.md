@@ -1,6 +1,6 @@
 # T-shirts Guide
 
-A general guide to printed T-shirts: types, materials, sizing, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](business/business-intent.md).
+A general guide to printed T-shirts: types, materials, sizing, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](../business/business-intent.md).
 
 > **How to use this file**
 > - **Part A** is written for customers. Copy it to the website once every [bracket] is filled in and each statement is true for your actual stock.
@@ -113,7 +113,7 @@ Please check spelling, colours and sizes before you approve. Your consumer right
 
 ## 10. Example
 
-<img src="images/tshirts/print.jpg" alt="Green T-shirt with white print example" width="150">
+<img src="../images/tshirts/print.jpg" alt="Green T-shirt with white print example" width="150">
 
 *Photo is an example only, not our product. See [photo credits](#photo-credits).*
 

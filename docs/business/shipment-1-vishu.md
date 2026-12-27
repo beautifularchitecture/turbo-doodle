@@ -101,8 +101,8 @@ If not, skip Vishu and use the samples to prepare for Onam.
 
 - **Exporting:** first ask suppliers and couriers whether they can export under their own export code (IEC).
 - **For Onam:** Kerala asks an accountant about a PAN and business bank account, IEC, Indian GST registration, Letter of Undertaking and bank registration for customs (AD code). These are from secondary sources and still need checking.
-- **Labels:** put care and origin labels on clothing from the first order. See the [festival wear guide](../festival-wear-guide.md).
-- **Claims:** follow "Claims to be careful with" in the [jewellery guide](../jewellery-guide.md).
+- **Labels:** put care and origin labels on clothing from the first order. See the [festival wear guide](../domain/festival-wear-guide.md).
+- **Claims:** follow "Claims to be careful with" in the [jewellery guide](../domain/jewellery-guide.md).
 
 ## 9. Questions to ask
 

@@ -21,10 +21,11 @@ A small Sydney business selling India-made clothing, bags and fashion jewellery,
 | Women's clothing | Kurtis, kurta sets, dresses | Samples, then small stock or pre-order |
 | Festival wear | Kasavu sarees, set mundu | Pre-order |
 | T-shirts | India-inspired original prints | Pre-order |
+| Footwear (trial) | Juttis from Jaipur or Ambala; leather flats from Ambur as a second option | Pre-order only, Navratri and Diwali 2027 |
 
-For general information, see the guides for [bags](../bags-guide.md), [jewellery](../jewellery-guide.md), [women's clothing](../womens-clothing-guide.md), [festival wear](../festival-wear-guide.md) and [T-shirts](../tshirts-guide.md). They are references only; we will not necessarily stock or do everything in them.
+For general information, see the guides for [bags](../domain/bags-guide.md), [jewellery](../domain/jewellery-guide.md), [women's clothing](../domain/womens-clothing-guide.md), [festival wear](../domain/festival-wear-guide.md), [T-shirts](../domain/tshirts-guide.md) and [footwear](../domain/footwear-guide.md). They are references only; we will not necessarily stock or do everything in them.
 
-Not included for now: food and slippers.
+Not included for now: food.
 
 ## 4. Customers and sales channels
 - **Customers:** Indian families and associations, cafés, schools, clubs, event organisers and market shoppers.
@@ -61,6 +62,7 @@ Clothing and paid website features are extra.
 | Kurtis and dresses | Jaipur |
 | Kasavu | Balaramapuram |
 | Jewellery | Jaipur, Mumbai |
+| Footwear (trial) | Jaipur, Ambala; Ambur second |
 
 - Economy air: about 1–3 weeks, roughly A$8–14 per kg.
 - Production: allow 2–4 weeks before shipping.
