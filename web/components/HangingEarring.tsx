@@ -4,6 +4,9 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import earring from "@/images/earring-cutout-13595682.webp";
 
+/** A five-pointed star with rounded points, in a box from 0 to 1. */
+const star = "M0.464 0.033Q0.500 -0.033 0.536 0.033L0.658 0.261Q0.677 0.297 0.715 0.305L0.959 0.357Q1.030 0.372 0.981 0.428L0.813 0.620Q0.786 0.651 0.791 0.691L0.819 0.951Q0.828 1.027 0.762 0.995L0.535 0.886Q0.500 0.869 0.465 0.886L0.238 0.995Q0.172 1.027 0.181 0.951L0.209 0.691Q0.214 0.651 0.187 0.620L0.019 0.428Q-0.030 0.372 0.041 0.357L0.285 0.305Q0.323 0.297 0.342 0.261Z";
+
 /** An earring on a fine thread, and its reflection behind frosted glass. Only the earring reacts to the pointer; the reflection copies it. */
 export function HangingEarring() {
   const ref = useRef<HTMLDivElement>(null);
@@ -79,7 +82,13 @@ export function HangingEarring() {
       <div className="hang hang--back" aria-hidden="true">
         <Image src={earring} alt="" loading="eager" />
       </div>
-      <div className="pane glass" aria-hidden="true" />
+      <svg className="pane-shadow" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d={star} /></svg>
+      <div className="pane glass" aria-hidden="true">
+        <svg viewBox="0 0 1 1" preserveAspectRatio="none">
+          <clipPath id="star" clipPathUnits="objectBoundingBox"><path d={star} /></clipPath>
+          <path d={star} vectorEffect="non-scaling-stroke" />
+        </svg>
+      </div>
       <div className="hang hang--front">
         <Image src={earring} alt="Earring with a clear stone flower, dark red beads and pearl-look drops" preload />
       </div>
