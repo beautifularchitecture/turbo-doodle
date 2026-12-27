@@ -19,7 +19,7 @@ export function HangingEarring() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const earringEl = stage.querySelector<HTMLElement>(".hang--front")!;
     const reflections = stage.querySelectorAll<HTMLElement>(".hang--back");
-    const p = { angle: -3, speed: 0, turn: 0, turnSpeed: 0 };
+    const p = { angle: -3, speed: 0 };
     const lean = { x: 0, y: 0, toX: 0, toY: 0 };
     let frame = 0;
     let last = 0;
@@ -31,12 +31,10 @@ export function HangingEarring() {
       const breeze = Math.sin(ms / 1900) * 5;
       p.speed += (breeze - 17 * p.angle - 0.9 * p.speed) * dt;
       p.angle += p.speed * dt;
-      p.turnSpeed += (breeze * 4 - 9 * p.turn - 0.8 * p.turnSpeed) * dt;
-      p.turn += p.turnSpeed * dt;
-      // A reflection swings to the same side but turns the other way.
-      const pose = (turn: number) => `perspective(1300px) rotateZ(${p.angle.toFixed(2)}deg) rotateY(${turn.toFixed(2)}deg)`;
-      earringEl.style.transform = pose(p.turn);
-      for (const el of reflections) el.style.transform = pose(-p.turn);
+      // Side to side only: turning made the photo look flat.
+      const swing = `rotate(${p.angle.toFixed(2)}deg)`;
+      earringEl.style.transform = swing;
+      for (const el of reflections) el.style.transform = swing;
       lean.x += (lean.toX - lean.x) * 0.06;
       lean.y += (lean.toY - lean.y) * 0.06;
       stage.style.setProperty("--x", lean.x.toFixed(3));
@@ -53,14 +51,12 @@ export function HangingEarring() {
       const push = Math.max(-26, Math.min(26, e.movementX));
       // The pointer moves the lower end sideways, so the angle goes the other way.
       p.speed = Math.max(-42, Math.min(42, p.speed - push * 0.9));
-      p.turnSpeed = Math.max(-130, Math.min(130, p.turnSpeed + push * 5));
     };
     const tap = (e: PointerEvent) => {
       const r = earringEl.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right) return;
       const side = e.clientX < r.left + r.width / 2 ? 1 : -1;
       p.speed -= side * 30;
-      p.turnSpeed += side * 110;
     };
 
     // Only animate while on screen.
