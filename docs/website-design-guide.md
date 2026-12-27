@@ -222,7 +222,7 @@ Help
 **Main menu:** Shop, Group orders, Care guide, About, Bag. On phones, use a menu button and keep Bag visible.
 **Also include:** Search and Account, with text labels for screen readers.
 
-Only show a category once it has at least four products.
+Only show a category once it has at least four products. The [shop structure plan](shop-structure-plan.md) has the full list of types, tags and filters.
 
 ---
 
