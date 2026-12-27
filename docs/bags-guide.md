@@ -1,6 +1,6 @@
 # Bags Guide
 
-A general guide to India-made bags: types, materials, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](business-intent.md).
+A general guide to India-made bags: types, materials, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](business/business-intent.md).
 
 > **How to use this file**
 > - **Part A** is written for customers. Copy it to the website once every [bracket] is filled in and each statement is true for your actual stock.

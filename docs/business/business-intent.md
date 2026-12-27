@@ -3,6 +3,12 @@
 ## 1. What the business is
 A small Sydney business selling India-made clothing, bags and fashion jewellery, run with Person in India.
 
+**Related plans**
+- [Business model and maths](business-model-maths.md): cost, pricing and break-even formulas
+- [Setup](setup-abn-domain.md): ABN, business name and domain
+- [Shipment schedule](shipment-schedule.md): how to plan every shipment
+- [Shipment 1: Vishu](shipment-1-vishu.md): the current plan
+
 ## 2. Why
 - Avoid loss while testing demand.
 - Aim for atleast A$500 profit [per month / per batch].
@@ -16,7 +22,7 @@ A small Sydney business selling India-made clothing, bags and fashion jewellery,
 | Festival wear | Kasavu sarees, set mundu | Pre-order |
 | T-shirts | India-inspired original prints | Pre-order |
 
-For general information, see the guides for [bags](bags-guide.md), [jewellery](jewellery-guide.md), [women's clothing](womens-clothing-guide.md), [festival wear](festival-wear-guide.md) and [T-shirts](tshirts-guide.md). They are references only; we will not necessarily stock or do everything in them.
+For general information, see the guides for [bags](../bags-guide.md), [jewellery](../jewellery-guide.md), [women's clothing](../womens-clothing-guide.md), [festival wear](../festival-wear-guide.md) and [T-shirts](../tshirts-guide.md). They are references only; we will not necessarily stock or do everything in them.
 
 Not included for now: food and slippers.
 
@@ -44,6 +50,8 @@ For sourcing travel, landed-cost, pricing, break-even and seller-channel calcula
 
 Clothing and paid website features are extra.
 
+**Recurring costs:** about A$59–70 a year for the domain and business name; website hosting is free. AI, insurance and accounting are extra. See [Recurring costs](business-model-maths.md#13-recurring-costs).
+
 **Loss limit:** [A$ amount]. Custom orders need a deposit that covers costs.
 
 ## 7. Sourcing and shipping
@@ -59,7 +67,7 @@ Clothing and paid website features are extra.
 - Onam 2027: close orders early enough to have stock by late July.
 
 ## 8. Legal and compliance
-- ABN, and business name registration if trading under a name.
+- ABN, and business name registration if trading under a name. See [Setup](setup-abn-domain.md).
 - GST registration once turnover reaches A$75,000.
 - Public liability insurance and market organiser rules.
 - Goods worth A$1,000 or less generally pay no border duty or tax. Use a customs broker above that.

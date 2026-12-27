@@ -183,8 +183,46 @@ In the cost sheet, show import GST as a cash cost unless and until an eligible G
 
 Within two weeks of the batch or event, record actual versus planned: landed cost, days to arrive, defect rate, sell-through, average price, contribution, cash tied up, refunds, seller performance, stall result and customer requests. Reorder only when the item has positive contribution and evidence of repeat demand. Pause a line if less than half sells by the planned review date or the loss limit is close.
 
+## 13. Recurring costs
+
+Costs that continue whether or not anything sells. Use the total as `monthly fixed costs` in section 10. US$ prices use US$1 = A$1.53 (27 December 2026).
+
+| Cost | Now | Per year A$ | Notes |
+|---|---|---:|---|
+| Cloudflare website hosting | Free | 0 | The site is static files, which Cloudflare serves free without a request limit |
+| GitHub | Free | 0 | Free plan |
+| Domain (`.com.au`) | Not bought | 12–23 | Renewal price; see [Setup](setup-abn-domain.md) |
+| Business name | Not registered | 47 | A$108 for 3 years is cheaper per year |
+| **Known total, without AI** | | **59–70** | About A$5–6 a month |
+| AI assistant (Claude) | [plan in use] | 0–2,040 | See below |
+| Public liability insurance | Not bought | [quote] | Two stall days are already in the Vishu budget |
+| Accountant and tax return | Not booked | [quote] | |
+
+**AI assistant**
+
+| Plan | A$ a month | A$ a year | Year's known total with it |
+|---|---:|---:|---:|
+| Free | 0 | 0 | 59–70 |
+| Claude Pro, paid monthly | 34 | 408 | 467–478 |
+| Claude Max | 170 | 2,040 | 2,099–2,110 |
+
+AI is the largest known recurring cost. At full sale, the Vishu estimate is A$460 profit. Charging it four months (January to April) of Pro would leave A$324, or A$54 for each of six shares. Four months of Max would turn it into a A$220 loss. These costs are not in the [Vishu plan](shipment-1-vishu.md). If the plan is also used for other things, charge the business only its share.
+
+**Costs that may start later**
+
+| Cost | Starts when | Amount |
+|---|---|---|
+| Cloudflare Workers Paid | The site needs server code beyond the free allowance | From US$5 (about A$8) a month |
+| AI inside the website, such as a chat helper | We decide to build one | Pay per use; set a monthly limit. Price not confirmed |
+| Online card payments (Stripe) | Checkout opens | No monthly fee; 1.65% + A$0.30 for each Australian card sale |
+
+The card fee is a cost per sale, not a recurring cost. On a A$15 sale it is about A$0.55, or 3.7%, which is more than the 2% used in the examples here and in the Vishu plan. Small online orders therefore earn a little less than shown.
+
+Sources, checked 27 December 2026 from search results: [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/), [Stripe Australia](https://stripe.com/au/payments/pricing). Claude prices include GST and come from other websites, not Anthropic: [Pro](https://whizi.io/resources/claude-pro-price-australia/), [all plans](https://aivy.com.au/resources/claude-plans-australia/). Check them against your bill.
+
 ## Inputs still to decide or collect
 
+- AI plan in use, and how much of it the business pays: [ ]
 - Owner's available starting cash and maximum acceptable loss: A$[ ]
 - Whether A$500 profit is monthly or per batch: [ ]
 - Quotes and sample costs by product and city: [ ]
