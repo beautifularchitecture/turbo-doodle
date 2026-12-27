@@ -82,6 +82,11 @@ a { color: var(--sage-deep); text-underline-offset: 4px; }
   display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--field-border);
   border-radius: 23px; background: var(--white); color: var(--ink); font: 400 1rem/1 var(--font-body); cursor: pointer;
 }
+select.pill {
+  -webkit-appearance: none; appearance: none; padding-right: 44px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232b3330' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 20px center;
+}
+select.pill:hover { background-color: var(--mist); }
 
 /* Header and footer */
 .header {
@@ -276,8 +281,9 @@ figcaption { margin-top: 12px; }
   .pane { top: 20%; aspect-ratio: 0.62; }
   .curve { --card: 62vw; }
   .collections, .grid.grid--four, .grid:not(.grid--four) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tools { position: sticky; top: 0; z-index: 2; gap: 12px; }
-  .tools .pill { flex: 1 1 0; min-width: 0; padding-inline: 12px; }
+  .tools { position: sticky; top: 0; z-index: 2; flex-wrap: wrap; gap: 8px 12px; padding-block: 12px; }
+  .tools .pill { flex: 1 1 0; min-width: 0; padding-inline: 14px 31px; background-position: right 14px center; }
+  .tools-count { order: 1; width: 100%; font-size: 0.9375rem; }
   .buy-bar {
     position: fixed; z-index: 3; inset: auto 0 0; display: flex; align-items: center; gap: 24px;
     padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hairline); background: rgb(255 255 255 / 0.82);
