@@ -4,15 +4,15 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import earring from "@/images/earring-cutout-13595682.webp";
 
-/** One earring on a fine thread, with a soft reflection in the frosted glass behind it. It swings when the pointer brushes past. */
+/** An earring on a fine thread, and its reflection behind frosted glass. Only the earring reacts to the pointer; the reflection copies it. */
 export function HangingEarring() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const stage = ref.current!;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const earringEl = stage.querySelector<HTMLElement>(":scope > .hang")!;
-    const reflectionEl = stage.querySelector<HTMLElement>(".pane .hang")!;
+    const earringEl = stage.querySelector<HTMLElement>(".hang--front")!;
+    const reflectionEl = stage.querySelector<HTMLElement>(".hang--back")!;
     const p = { angle: -3, speed: 0, turn: 0, turnSpeed: 0 };
     const lean = { x: 0, y: 0, toX: 0, toY: 0 };
     let frame = 0;
@@ -76,12 +76,11 @@ export function HangingEarring() {
 
   return (
     <div className="stage" ref={ref}>
-      <div className="pane glass" aria-hidden="true">
-        <div className="hang">
-          <Image src={earring} alt="" loading="eager" />
-        </div>
+      <div className="hang hang--back" aria-hidden="true">
+        <Image src={earring} alt="" loading="eager" />
       </div>
-      <div className="hang">
+      <div className="pane glass" aria-hidden="true" />
+      <div className="hang hang--front">
         <Image src={earring} alt="Earring with a clear stone flower, dark red beads and pearl-look drops" preload />
       </div>
     </div>
