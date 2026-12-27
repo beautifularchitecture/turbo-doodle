@@ -17,7 +17,10 @@ export function Header() {
   const count = useBag().reduce((total, item) => total + item.quantity, 0);
   return (
     <header className="header glass">
-      <Link href="/" className="logo">{site.name}</Link>
+      <Link href="/" className="logo">
+        <span lang="hi" aria-hidden="true">{site.nameHindi}</span>
+        <span className="logo-english">{site.name}</span>
+      </Link>
       <nav aria-label="Main">
         {links.map(({ href, label }) => (
           <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}>

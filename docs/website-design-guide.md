@@ -94,7 +94,7 @@ The products bring the strong colour. The page should not compete with them.
 
 | Role | Font | Why |
 |---|---|---|
-| Shop name only, in the menu and footer | **Amita** | Brush-like letters with an Indian character |
+| Shop name in Hindi only (आकृति), with "Akriti" beside it in Cormorant Garamond | **Amita** | Brush-like letters with an Indian character |
 | Headings | **Cormorant Garamond** | Light, graceful and calm at large sizes |
 | Everything else | **Figtree** | Clear on phones, friendly, easy to read in forms |
 
