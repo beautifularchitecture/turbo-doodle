@@ -17,7 +17,9 @@ Then open http://localhost:3000.
 
 ## Where things are
 
-- `lib/products.ts`: products, prices (in cents) and stock status
+- `lib/products.ts`: products, prices (in cents), tags and stock status
+- `lib/taxonomy.ts`: collections, types, subtypes and the tags products can use, from `../docs/shop-structure-plan.md`
+- `lib/search.ts`, `lib/filters.ts`: search and the filter panel
 - `lib/site.ts`: business name, ABN and contact details
 - `app/globals.css`: colours and layout, from `../docs/website-design-guide.md`
 - `images/`: example photos. The number in a file name is its Pexels photo number; see `../docs/images/README.md` for the licence
@@ -31,6 +33,7 @@ Cloudflare builds and deploys `main` with these project settings: root directory
 
 ## Before launch
 
+- Set `PAGE_MINIMUM` in `lib/products.ts` to 4, so no type page looks empty.
 - Fill in every [bracket].
 - Replace every photo with our own stock. The current ones are examples, and `kasavu-border.jpg` and `set-mundu.jpg` have no recorded licence.
 - Remove `robots` from `app/layout.tsx` so search engines can list the site.

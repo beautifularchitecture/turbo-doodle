@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { HangingEarrings } from "@/components/HangingEarrings";
 import { ProductCard } from "@/components/ProductCard";
@@ -8,12 +8,14 @@ import saree from "@/images/brocade-saree-5439054.webp";
 import earring from "@/images/earring-cutout-13595682.webp";
 import skirt from "@/images/embroidered-skirt-6387638.webp";
 import kurta from "@/images/kurta-set-20788490.webp";
+import polos from "@/images/polo-shirts-38928670.webp";
 import silverDrops from "@/images/silver-tone-drops-20850030.webp";
-import { categories, getProduct } from "@/lib/products";
+import { getProduct, sectionsIn } from "@/lib/products";
 
-const categoryPhotos = {
+const collectionPhotos: Record<string, { src: StaticImageData; alt: string }> = {
   jewellery: { src: silverDrops, alt: "Silver-tone drop earrings with pearl-look beads" },
   clothing: { src: kurta, alt: "Cream kurta with a floral embroidered trim" },
+  "t-shirts": { src: polos, alt: "Polo shirts in many colours on wooden hangers" },
   "festival-wear": { src: saree, alt: "Dark floral cloth with a red and green border" },
   bags: { src: baskets, alt: "Two natural woven basket bags" },
 };
@@ -29,8 +31,8 @@ export default function Home() {
       <SilkBackground />
       <section className="hero gutter">
         <div className="hero-text">
-          <h1>Beautiful things, quietly made in India</h1>
-          <p>Jewellery, clothing, festival wear and bags, brought to Sydney in small batches.</p>
+          <h1>Beautiful things, quietly made</h1>
+          <p>Jewellery, clothing, T-shirts, festival wear and bags, brought to Sydney in small batches.</p>
           <Link href="/shop/" className="button">Shop the collection</Link>
         </div>
         <HangingEarrings />
@@ -39,10 +41,10 @@ export default function Home() {
       <section className="section gutter">
         <h2>Shop by collection</h2>
         <div className="collections">
-          {categories.map((c) => (
+          {sectionsIn("").map((c) => (
             <Link key={c.slug} href={`/shop/${c.slug}/`} data-tilt className="rise">
               <div className="tilt">
-                <Image src={categoryPhotos[c.slug].src} alt={categoryPhotos[c.slug].alt} className="photo photo--collection" />
+                <Image src={collectionPhotos[c.slug].src} alt={collectionPhotos[c.slug].alt} className="photo photo--collection" />
               </div>
               <h3 className="glass">{c.name}</h3>
             </Link>

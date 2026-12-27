@@ -237,7 +237,7 @@ Only show a category once it has at least four products. The [shop structure pla
 |                                          ..................|
 |  Beautiful things,                +---------------------+..|
 |  quietly made                     |                     |..|
-|  in India                         |    [Main photo]     |..|
+|                                   |    [Main photo]     |..|
 |                            +------+--+                  |..|
 |  [Shop the collection]     | [Detail]|                  |..|
 |                            |         |------------------+  |

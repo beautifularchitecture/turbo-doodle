@@ -1,15 +1,19 @@
 import Link from "next/link";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { ShopView } from "@/components/ShopView";
-import type { CategorySlug } from "@/lib/products";
+import { getTrail } from "@/lib/taxonomy";
 
-export function ShopPage({ title, category }: { title: string; category?: CategorySlug }) {
+export function ShopPage({ path = "" }: { path?: string }) {
+  const section = path ? getTrail(path)?.at(-1) : undefined;
+  const parent = path.slice(0, path.lastIndexOf("/"));
   return (
     <>
-      <section className="page-intro gutter">
-        <h1>{title}</h1>
-        <p>Jewellery, clothing, festival wear and bags from India, for every day and for celebrations.</p>
+      {section && <Breadcrumb path={parent} current={section.name} />}
+      <section className="page-intro gutter" data-section={section ? "" : undefined}>
+        <h1>{section?.name ?? "The collection"}</h1>
+        <p>{section?.intro ?? "Jewellery, clothing, T-shirts, festival wear and bags, for every day and for celebrations."}</p>
       </section>
-      <ShopView category={category} />
+      <ShopView path={path} />
       <section className="group-prompt gutter">
         <div>
           <h2>Need matching pieces for a group?</h2>
