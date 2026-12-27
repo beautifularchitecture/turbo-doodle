@@ -94,10 +94,11 @@ The products bring the strong colour. The page should not compete with them.
 
 | Role | Font | Why |
 |---|---|---|
-| Headings and logo text | **Cormorant Garamond** | Light, graceful and calm at large sizes |
+| Shop name only, in the menu and footer | **Amita** | Brush-like letters with an Indian character |
+| Headings | **Cormorant Garamond** | Light, graceful and calm at large sizes |
 | Everything else | **Figtree** | Clear on phones, friendly, easy to read in forms |
 
-Backup fonts: Georgia for headings and Arial for body text.
+Backup fonts: Georgia for the shop name and headings and Arial for body text.
 
 ### Sizes
 

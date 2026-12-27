@@ -9,6 +9,7 @@
   --brass: #a58a57;
   --hairline: #e3e9e5;
   --field-border: #7f8984;
+  --font-name: "Amita", "Cormorant Garamond", Georgia, serif; /* The shop name only */
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Figtree Variable", Arial, sans-serif;
   --radius: 22px;
@@ -22,7 +23,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 body { margin: 0; overflow-x: clip; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.65 var(--font-body); }
-h1, h2, h3, .logo, .footer-name { margin: 0; font-family: var(--font-heading); font-weight: 400; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-family: var(--font-heading); font-weight: 400; text-wrap: balance; }
+.logo, .footer-name { font-family: var(--font-name); font-weight: 400; }
 h1 { font-size: clamp(2.875rem, 6.6vw, 5.25rem); line-height: 1; letter-spacing: -0.01em; }
 h2 { font-size: clamp(2.125rem, 4vw, 3.125rem); line-height: 1.1; }
 h3 { font-size: 1.875rem; font-weight: 500; line-height: 1.2; }
@@ -95,13 +97,13 @@ select.pill:hover { background-color: var(--mist); }
 }
 .header a { color: var(--ink); text-decoration: none; }
 .header a:hover, .header [aria-current] { text-decoration: underline 1px; text-underline-offset: 6px; }
-.header .logo { margin-right: auto; font-size: 2rem; font-weight: 500; line-height: 1.2; text-decoration: none; }
+.header .logo { margin-right: auto; font-size: 1.75rem; line-height: 1.5; text-decoration: none; }
 .header nav { display: flex; gap: inherit; }
 .header nav a, .bag-link { padding: 10px 0; font-size: 1rem; white-space: nowrap; }
 .footer { padding-block: 64px 44px; background: var(--mist); }
 .footer-top, .footer-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px clamp(48px, 8vw, 100px); }
 .footer-top { margin-bottom: 48px; }
-.footer-name { margin-bottom: 14px; font-size: 2.5rem; line-height: 1.1; }
+.footer-name { margin-bottom: 8px; font-size: 2.25rem; line-height: 1.4; }
 .footer nav { display: flex; flex-direction: column; }
 .footer strong { padding-bottom: 8px; font-weight: 500; }
 .footer nav a { padding: 10px 0; color: var(--ink); font-size: 1rem; line-height: 1.5; text-decoration: none; }
