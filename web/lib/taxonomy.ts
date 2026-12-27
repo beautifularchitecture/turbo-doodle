@@ -106,7 +106,7 @@ export const collections: Section[] = [
     slug: "t-shirts", name: "T-shirts", intro: "Plain, printed and polo styles, for one person or a whole team.", also: ["tshirt", "tee"],
     children: [
       { slug: "plain", name: "Plain T-shirts", intro: "Simple shapes to wear with everything." },
-      { slug: "printed", name: "Printed T-shirts", intro: "Original designs, printed in small batches.", also: ["graphic"] },
+      { slug: "printed", name: "Printed T-shirts", intro: "Original printed designs.", also: ["graphic"] },
       { slug: "polos", name: "Polos", intro: "Collared shirts, handy for teams and events.", also: ["collar"] },
       { slug: "hoodies", name: "Hoodies and sweatshirts", intro: "Warmer layers for cooler days.", also: ["jumper"] },
     ],

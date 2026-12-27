@@ -94,11 +94,20 @@ The products bring the strong colour. The page should not compete with them.
 
 | Role | Font | Why |
 |---|---|---|
-| Shop name in Hindi only (आकृति), with "Akriti" beside it in Cormorant Garamond | **Amita** | Brush-like letters with an Indian character |
+| Shop name in Hindi only (आकृति), with "Akriti" beside it in Cormorant Garamond semi-bold (600) | **Amita** | Brush-like letters with an Indian character |
 | Headings | **Cormorant Garamond** | Light, graceful and calm at large sizes |
 | Everything else | **Figtree** | Clear on phones, friendly, easy to read in forms |
 
 Backup fonts: Georgia for the shop name and headings and Arial for body text.
+
+### Logo
+
+| Version | Where | Size |
+|---|---|---|
+| Feather alone, beside the name | Header, browser tab and phone home screen | 46 px high, less on narrow phones |
+| Full round logo | Footer, labels, packaging and stall signs | 96 px or larger; the border blurs when smaller |
+
+The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a vector file (SVG or PDF) before printing it large. Do not stretch or recolour it.
 
 ### Sizes
 
@@ -150,6 +159,7 @@ Backup fonts: Georgia for the shop name and headings and Arial for body text.
 | State | What changes |
 |---|---|
 | Hover | Sage changes to Deep Sage over 200 ms |
+| Link hover | Text looks bolder and a thin brass line draws in; nothing beside it moves |
 | Press | Stays Deep Sage |
 | Keyboard focus | 2 px Soft Charcoal outline with a 3 px gap |
 | Loading | "Adding..." and button cannot be pressed twice |
@@ -280,7 +290,7 @@ Dotted areas are Sage Mist.
 
 ### Before using this copy
 
-- Say "small batches" only if it is true.
+- Do not mention batch sizes or how stock is bought or brought in. Customers do not need it.
 - Use "Every piece measured. Every material named." only when it is true for every product.
 - Show only the collections you sell at launch.
 - Do not use an automatic slideshow or an opening pop-up.

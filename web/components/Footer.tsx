@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import logo from "@/images/logo.webp";
 import { sectionsIn } from "@/lib/products";
 import { site } from "@/lib/site";
 
@@ -6,12 +8,15 @@ export function Footer() {
   return (
     <footer className="footer gutter">
       <div className="footer-top">
-        <div>
-          <div className="footer-name">
-            <span lang="hi" aria-hidden="true">{site.nameHindi}</span>
-            <span className="logo-english">{site.name}</span>
+        <div className="footer-brand">
+          <Image src={logo} alt="" className="footer-logo" />
+          <div>
+            <div className="footer-name">
+              <span lang="hi" aria-hidden="true">{site.nameHindi}</span>
+              <span className="logo-english">{site.name}</span>
+            </div>
+            <p>Sydney, Australia</p>
           </div>
-          <p>Sydney, Australia</p>
         </div>
         <div className="footer-links">
           <nav aria-label="Shop">

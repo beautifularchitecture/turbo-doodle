@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SearchBox } from "@/components/SearchBox";
 import { ShopMenu } from "@/components/ShopMenu";
+import feather from "@/images/logo-feather.webp";
 import { useBag } from "@/lib/bag";
 import { site } from "@/lib/site";
 
@@ -19,6 +21,7 @@ export function Header() {
   return (
     <header className="header glass">
       <Link href="/" className="logo">
+        <Image src={feather} alt="" className="logo-feather" loading="eager" />
         <span lang="hi" aria-hidden="true">{site.nameHindi}</span>
         <span className="logo-english">{site.name}</span>
       </Link>
