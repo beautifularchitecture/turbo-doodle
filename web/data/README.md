@@ -11,6 +11,7 @@
 | Code | A short name that never changes, such as `red-jhumkas`. It is also the web address |
 | Show | Yes or No. Use No for drafts; they are not checked |
 | New arrival | Yes to show it on the home page |
+| Example | Yes adds a note that the item is not for sale yet. Use No or leave it empty for real products |
 | Name | What shoppers see |
 | Collection, Type, Subtype | Where it sits in the shop. Subtype is empty if the type has none |
 | Price | A number such as 15 or 15.50, in A$. TBC shows [price] |

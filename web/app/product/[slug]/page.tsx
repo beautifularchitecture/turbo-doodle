@@ -42,7 +42,7 @@ export default async function Page({ params }: Props) {
                   <Image src={product.trueSizePhoto.src} alt={product.trueSizePhoto.alt} className="photo" />
                   <div className="measure-line" aria-hidden="true" />
                 </div>
-                <figcaption>True size, [00] mm</figcaption>
+                <figcaption>Length: {product.specs.find(([label]) => label === "Length")?.[1]}</figcaption>
               </figure>
             )}
             <figure>
@@ -57,6 +57,7 @@ export default async function Page({ params }: Props) {
           <h1>{product.name}</h1>
           <p className="product-price price">{formatPrice(product.priceCents)}</p>
           <p className="product-description">{product.description}</p>
+          {product.isExample && <p className="small example-note">Example only, not for sale yet. The price and details will change.</p>}
           <BuyBox slug={product.slug} priceCents={product.priceCents} stock={product.stock} option={product.option} />
           <h2>Size and materials</h2>
           <dl>
