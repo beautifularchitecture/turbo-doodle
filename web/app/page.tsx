@@ -32,7 +32,7 @@ export default function Home() {
       <section className="hero gutter">
         <div className="hero-text">
           <h1>Beautiful things, quietly made</h1>
-          <p>Jewellery, clothing, T-shirts, festival wear and bags, brought to Sydney in small batches.</p>
+          <p>Jewellery, clothing, T-shirts, festival wear and bags for every day and every celebration.</p>
           <Link href="/shop/" className="button">Shop the collection</Link>
         </div>
         <HangingEarrings />

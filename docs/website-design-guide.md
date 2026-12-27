@@ -280,7 +280,7 @@ Dotted areas are Sage Mist.
 
 ### Before using this copy
 
-- Say "small batches" only if it is true.
+- Do not mention batch sizes or how stock is bought or brought in. Customers do not need it.
 - Use "Every piece measured. Every material named." only when it is true for every product.
 - Show only the collections you sell at launch.
 - Do not use an automatic slideshow or an opening pop-up.

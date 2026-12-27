@@ -14,7 +14,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
-  description: "Jewellery, clothing, T-shirts, festival wear and bags, brought to Sydney in small batches.",
+  description: "Jewellery, clothing, T-shirts, festival wear and bags for every day and every celebration.",
   // Keep the unfinished site out of search results. Remove at launch.
   robots: { index: false, follow: false },
 };
