@@ -30,7 +30,7 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - Part A is not ready to publish until brackets are filled and every statement matches actual stock. Its durability ratings are general guidance, not test results.
 - Do not add claims such as hypoallergenic, waterproof, tarnish-proof, lead-free or real gold/silver/kundan. See "Claims to be careful with" in the guide for permitted wording and the evidence it needs.
 - Nothing in returns or refund wording may limit Australian Consumer Law rights.
-- Do not use the words "India" or "Indian" on the website; the owner wants room to add other countries. When publishing guide text, make it generic. This does not change origin labels on the goods, which must state where they were made, the team places (Sydney, Kerala and Delhi, called a "team", not "branches"), or a truthful answer to a customer who asks.
+- Do not use the words "India" or "Indian" on the website, except to say where the team is (footer and About page); the owner wants room to add other countries. When publishing guide text, make it generic. This does not change origin labels on the goods, which must state where they were made, or a truthful answer to a customer who asks.
 - Designs must be original or licensed.
 
 ## Legal and regulatory facts
