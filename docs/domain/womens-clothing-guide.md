@@ -1,6 +1,6 @@
 # Women's Clothing Guide
 
-A general guide to Indian women's clothing: types, materials, sizing, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](business/business-intent.md).
+A general guide to Indian women's clothing: types, materials, sizing, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](../business/business-intent.md).
 
 > **How to use this file**
 > - **Part A** is written for customers. Copy it to the website once every [bracket] is filled in and each statement is true for your actual stock.
@@ -108,9 +108,9 @@ These are **garment** measurements, not body measurements. Allow room to move. F
 
 | Type | Example | Special care |
 |---|---|---|
-| Kurti | <img src="images/womens-clothing/kurti.jpg" alt="Orange printed kurti example" width="150"> | Wash separately at first; dry in shade |
-| Kurta set | <img src="images/womens-clothing/kurta-set.jpg" alt="Kurta with multicolour dupatta example" width="150"> | Wash the dupatta separately if colours differ |
-| Dress | <img src="images/womens-clothing/dress.jpg" alt="Red embroidered dress example" width="150"> | Support the weight when wet; dry flat or over a wide hanger |
+| Kurti | <img src="../images/womens-clothing/kurti.jpg" alt="Orange printed kurti example" width="150"> | Wash separately at first; dry in shade |
+| Kurta set | <img src="../images/womens-clothing/kurta-set.jpg" alt="Kurta with multicolour dupatta example" width="150"> | Wash the dupatta separately if colours differ |
+| Dress | <img src="../images/womens-clothing/dress.jpg" alt="Red embroidered dress example" width="150"> | Support the weight when wet; dry flat or over a wide hanger |
 | Mirror and sequin work | Photo to come | Follow the label; do not iron over trims |
 
 *Photos are examples only, not our products. See [photo credits](#photo-credits).*

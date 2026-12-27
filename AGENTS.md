@@ -2,14 +2,17 @@
 
 Planning documents for a small Sydney business selling India-made clothing, bags and fashion jewellery. The website code is in `web/` (Next.js static export; see `web/README.md`).
 
+- `docs/README.md`: start here. The lifecycle documents are `intent.md` (plan), `spec.md` (design), `plan.md` (build), `review.md` (test), `deploy.md` and `maintain.md`. For large changes, update them in that order; run `review.md` before every merge.
 - `docs/business/`: internal planning documents, not website copy. The next four entries are in it.
 - `business-intent.md`: scope, roles (the owner, "Me", is in Sydney; a partner is in India), costs, plan, open decisions.
 - `business-model-maths.md`: cost, pricing and break-even formulas, and recurring costs.
 - `setup-abn-domain.md`: ABN, business name and domain steps and prices.
 - `shipment-schedule.md`: how to plan first, repeat and customer orders, with the year's shipments. Each shipment has its own plan, such as `shipment-1-vishu.md`. The repository is public: leave out names, family details and personal finances.
+- `docs/domain/`: product knowledge. The next three entries are in it.
 - `jewellery-guide.md`: general jewellery reference, not a commitment to stock or do everything in it. Part A is customer-facing website copy. Part B (from `# PART B`) is private.
 - `bags-guide.md`, `womens-clothing-guide.md`, `festival-wear-guide.md`, `tshirts-guide.md`: the same format for the other products. Part B is private in each.
-- `images/jewellery/`: openly licensed example photos, not our stock. Keep the guide's photo credits in step with them.
+- `footwear-guide.md`: sourcing options in Jaipur, Ambala and Ambur, and the pre-order trial. Not on the website until samples pass.
+- `docs/images/jewellery/`: openly licensed example photos, not our stock. Keep the guide's photo credits in step with them.
 - `docs/shop-structure-plan.md`: collections, types, tags and search for the website shop. The working list is `web/lib/taxonomy.ts`.
 - `web/`: run `npm run lint`, `npm run typecheck` and `npm run build` after changes. Customer-facing copy rules below apply here too.
 - `docs/images/<product>/<type>/`: Pexels example photos, listed in `docs/images/sources.csv`. Not our stock. Read `docs/images/README.md` before using one.
@@ -20,7 +23,7 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 
 - Use Australian English, A$, and metric units.
 - Square-bracket fields and the items under "To decide" are unresolved. Do not invent values for them.
-- Food and slippers are currently out of scope.
+- Food is out of scope. Footwear is only a small pre-order trial for Navratri and Diwali 2027.
 - If costs, quantities or prices change, recalculate the totals and profit/shortfall figures in the Money section.
 - Keep documents concise and in plain language, using the existing short sections and tables.
 

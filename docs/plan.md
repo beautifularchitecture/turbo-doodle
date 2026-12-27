@@ -1,0 +1,36 @@
+# Build plan
+
+**Step 3: Build.** The work, in order. Dates for stock are in the [shipment schedule](business/shipment-schedule.md).
+
+## Now: ready to launch
+
+| Task | Who | Done |
+|---|---|---|
+| Confirm the live Cloudflare address opens on a phone and a computer | Owner | [ ] |
+| Confirm the name, ABN, web address and contact details | Owner | [ ] |
+| Write the story, delivery and change-of-mind policies | Owner | [ ] |
+| Photograph real stock, starting with the Vishu samples | Owner, sellers | [ ] |
+| Send names, prices, sizes and materials for each product | Sellers | [ ] |
+| Replace example products and photos | Claude | [ ] |
+| Raise the smallest type page to 4 products | Claude | [ ] |
+| Test in Safari and on real phones | Owner, sellers | [ ] |
+
+## Next
+
+- Group order form that sends requests
+- Online payment
+- Own web address connected
+
+## Later
+
+- Footwear collection, if the trial works
+- Festival pages and "New in"
+- Python backend for stock and orders
+
+## How each change is built
+
+1. Read the intent and spec, then agree the change in a sentence or two.
+2. Work on a branch, never directly on `main`.
+3. Keep the change small and follow `AGENTS.md`.
+4. Update the preview so the owner can see it.
+5. Go to [review.md](review.md).

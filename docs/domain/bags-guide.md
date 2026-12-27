@@ -1,6 +1,6 @@
 # Bags Guide
 
-A general guide to India-made bags: types, materials, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](business/business-intent.md).
+A general guide to India-made bags: types, materials, care, buying and selling. It does not mean we will stock or do everything in it. What we plan to sell is in [business-intent.md](../business/business-intent.md).
 
 > **How to use this file**
 > - **Part A** is written for customers. Copy it to the website once every [bracket] is filled in and each statement is true for your actual stock.
@@ -102,10 +102,10 @@ Most are natural-fibre or decorated fabric bags. With gentle care they will look
 
 | Type | Example | Special care |
 |---|---|---|
-| Cotton tote | <img src="images/bags/tote.jpg" alt="Printed cotton tote example" width="150"> | Follow the product page; if washable, use cold water, turn inside out and line dry |
-| Potli | <img src="images/bags/potli.jpg" alt="Decorated drawstring pouch example" width="150"> | Spot clean only; open the drawstring gently |
-| Jute | <img src="images/bags/jute.jpg" alt="Woven natural-fibre bag example" width="150"> | Brush when dry; do not soak |
-| Sling | <img src="images/bags/sling.jpg" alt="Woven sling bag example" width="150"> | Do not overload the strap; spot clean |
+| Cotton tote | <img src="../images/bags/tote.jpg" alt="Printed cotton tote example" width="150"> | Follow the product page; if washable, use cold water, turn inside out and line dry |
+| Potli | <img src="../images/bags/potli.jpg" alt="Decorated drawstring pouch example" width="150"> | Spot clean only; open the drawstring gently |
+| Jute | <img src="../images/bags/jute.jpg" alt="Woven natural-fibre bag example" width="150"> | Brush when dry; do not soak |
+| Sling | <img src="../images/bags/sling.jpg" alt="Woven sling bag example" width="150"> | Do not overload the strap; spot clean |
 | Mirror, bead and sequin work | Photo to come | Dab only; store flat or in a soft pouch |
 
 *Photos are examples only, not our products. See [photo credits](#photo-credits).*

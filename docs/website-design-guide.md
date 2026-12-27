@@ -359,7 +359,7 @@ Only show filters that have enough products to be useful.
 | Festival wear | Fabric, border type, length and width, blouse piece included or not |
 | Bags | Material, size, handle drop, closure |
 
-The full lists are in the product guides: [jewellery](jewellery-guide.md), [women's clothing](womens-clothing-guide.md), [festival wear](festival-wear-guide.md), [T-shirts](tshirts-guide.md) and [bags](bags-guide.md). Those guides also hold private information, so do not send them to a designer without removing Part B.
+The full lists are in the product guides: [jewellery](domain/jewellery-guide.md), [women's clothing](domain/womens-clothing-guide.md), [festival wear](domain/festival-wear-guide.md), [T-shirts](domain/tshirts-guide.md) and [bags](domain/bags-guide.md). Those guides also hold private information, so do not send them to a designer without removing Part B.
 
 - Show price, options, stock status and "Add to bag" without a long scroll.
 - Put a size chart link beside the size choice for clothing.

@@ -12,6 +12,8 @@ How to plan every shipment: the first one, repeat orders and customer orders. Ea
 
 Add a top-up shipment between these only when section 4 says to reorder. Onam samples need to be sent by 16 April, to be tested before the review on 17 May.
 
+Shipment 3 can include a small footwear trial, paid for by deposits. Ask for quotes by 14 June; see the [footwear guide](../domain/footwear-guide.md#10-trial-plan).
+
 ## 2. Choose the type
 
 | Type | Use it when | Samples? | Allow, from start to Sydney |
