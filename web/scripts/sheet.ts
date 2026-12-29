@@ -19,6 +19,7 @@ export type Row = {
   photo: NamedPhoto;
   wornPhoto?: NamedPhoto;
   trueSizePhoto?: NamedPhoto;
+  boxPhoto?: NamedPhoto;
   option?: { name: string; values: string[] };
   specs: [string, string][];
   care: string;
@@ -34,6 +35,8 @@ const COLUMNS = [
 /** The write-up on the product page, in the order it is shown. Optional, but a product has all of it or none. */
 const HEADLINE = "Headline";
 const STORY = ["Who it is for", "How it feels", "What makes it special", "How it flatters", "The story behind it", "When and where", "Colours that go with it"];
+/** Columns a sheet can leave out. */
+const OPTIONAL = ["Box photo", "Box photo description", HEADLINE, ...STORY];
 const DETAIL = "detail: ";
 const STOCK: Record<string, string> = { ready: "ready", "pre-order": "pre-order", "sold out": "sold-out" };
 const same = (a: string, b: string) => a.toLowerCase().replaceAll("’", "'") === b.toLowerCase().replaceAll("’", "'");
@@ -72,7 +75,7 @@ export function readSheet(text: string) {
     const key = heading.toLowerCase();
     if (!key) return;
     if (column.has(key)) problems.push(`Two columns are called "${heading}".`);
-    if (![...COLUMNS, HEADLINE, ...STORY].some((c) => same(c, key)) && !(key.startsWith(DETAIL) && key.length > DETAIL.length)) {
+    if (![...COLUMNS, ...OPTIONAL].some((c) => same(c, key)) && !(key.startsWith(DETAIL) && key.length > DETAIL.length)) {
       problems.push(`Column "${heading}" is not used by the website. Remove it. Costs and suppliers belong in the private sheet.`);
     }
     if (/cost|supplier|vendor|margin|profit/.test(key)) problems.push(`Column "${heading}" looks private. Remove it.`);
@@ -161,6 +164,10 @@ export function readSheet(text: string) {
     if (claim) warnings.push(`Row ${i + 2} (${code}): "${claim[0]}" needs written proof. Check "Claims to be careful with" in the product guide.`);
     if (customerText.includes("[") || priceCents === null) warnings.push(`Row ${i + 2} (${code}): has a price or [bracket] still to fill in.`);
 
+    if (example !== "yes" && get("Box photo") === `box-${code}.webp`) {
+      warnings.push(`Row ${i + 2} (${code}): the box is a 3D design. Use a photo of the real box, or leave Box photo empty.`);
+    }
+
     products.push({
       slug: code,
       name: needed("Name"),
@@ -178,6 +185,7 @@ export function readSheet(text: string) {
       photo: mainPhoto ?? { file: "", alt: "" },
       wornPhoto: photo("Worn photo"),
       trueSizePhoto: photo("True size photo"),
+      boxPhoto: photo("Box photo"),
       ...(values.length && { option: { name: get("Choice name"), values } }),
       specs: headings.flatMap((h, c): [string, string][] =>
         h.toLowerCase().startsWith(DETAIL) && cells[c] ? [[h.slice(DETAIL.length).trim(), cells[c]]] : []),

@@ -43,6 +43,7 @@ npm run build
 
 ## Products
 
+- [ ] The item passed both checks promised on the About page: an AI check of its details, and a close look by a person. Keep a note of who checked it and when, outside this public repository
 - [ ] Photos show the real item
 - [ ] "Example" is No for real products only, and nothing marked as an example can be bought
 - [ ] Price, size in cm or mm, materials, care and stock are correct

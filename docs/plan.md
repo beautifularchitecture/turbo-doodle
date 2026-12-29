@@ -17,10 +17,11 @@
 | Check that the name "Akriti" is free to use | Owner | [ ] |
 | Get the ABN, business name and web address, after seeing an accountant; see [setup](business/setup-abn-domain.md) | Owner | [ ] |
 | Confirm contact details | Owner | [ ] |
-| Write the story, delivery and change-of-mind policies | Owner | [ ] |
+| Confirm the About page wording, including who the experts are; write the delivery and change-of-mind policies | Owner | [ ] |
 | Photograph real stock, starting with the Vishu samples | Owner, sellers | [ ] |
 | Fill in the [product sheet](../web/data/README.md): names, prices, sizes and materials | Sellers | [ ] |
 | Rewrite the product stories to match the real items; see [writing the story](../web/data/README.md) | Owner, Claude | [ ] |
+| Get quotes for boxes made to the 3D designs in `web/images/box-*.webp`, add the cost to each item, and photograph the real ones. Replace or remove the designs before selling | Owner, sellers | [ ] |
 | Decide whether to connect Google Sheets and Drive | Owner | [ ] |
 | Get a Web3Forms key for the email address that should receive orders | Owner | [ ] |
 | Write the privacy notice, naming the form service | Owner, Claude | [ ] |

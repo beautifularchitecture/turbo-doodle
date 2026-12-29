@@ -368,7 +368,8 @@ The full lists are in the product guides: [jewellery](domain/jewellery-guide.md)
 - Put a size chart link beside the size choice for clothing.
 - Keep the add button at the bottom of the screen on phones.
 - For a pre-order, show the expected dispatch date **above** the button.
-- Below the photos and details, show the write-up: a centred headline, then seven short titled parts in two columns, or one on phones. The last fills the row.
+- The last small photo is the gift box. Show it only for items that come in that box.
+- Below the photos and details, show the write-up: "Every piece has a story behind it", a centred headline, then seven short titled parts in two columns, or one on phones. The last fills the row.
 - Show no more than four related products.
 - Use only genuine customer reviews. If there are none, show no review section.
 - Only show a "tested" detail if you hold a matching report.

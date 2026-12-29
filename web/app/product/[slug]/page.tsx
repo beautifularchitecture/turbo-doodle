@@ -53,6 +53,12 @@ export default async function Page({ params }: Props) {
                 : <div className="photo-space">Photo to come</div>}
               <figcaption>{collection === "bags" ? "Carried" : "Worn"}</figcaption>
             </figure>
+            {product.boxPhoto && (
+              <figure>
+                <Image src={product.boxPhoto.src} alt={product.boxPhoto.alt} className="photo" />
+                <figcaption>Signature box</figcaption>
+              </figure>
+            )}
           </div>
         </div>
         <div className="product-info">
@@ -86,6 +92,7 @@ export default async function Page({ params }: Props) {
       </div>
       {story && (
         <section className="story gutter">
+          <p className="lead">Every piece has a story behind it</p>
           <h2>{story.headline}</h2>
           <div className="story-parts">
             {story.parts.map(([title, text]) => (
