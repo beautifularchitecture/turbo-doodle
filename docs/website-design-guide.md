@@ -62,7 +62,7 @@ Deep velvet red and soft gold on a light blush. The homepage opens on moving red
 | Stone | `#645E52` | Secondary text | 6.4:1 |
 | Soft Gold | `#A98647` | Fine lines, button edges and large step numbers | 3.4:1 |
 | Light Gold | `#F3DBA4` | Headings on Velvet; at least 5.7:1 | Not for white |
-| Gold fill | `#F0DBA3` to `#C39A4B` | Main buttons, with Dark Velvet text; at least 6.2:1 | Not for text |
+| Gold fill | `#FDF1CB` to `#C2963F` | Main buttons, with Dark Velvet text; at least 5.8:1 | Not for text |
 | Clay | `#9A4A3C` | Errors and sale prices only | 6.1:1 |
 
 **Supporting tints**
@@ -86,7 +86,7 @@ The products bring the strong colour. The page should not compete with them.
 
 ### Avoid
 
-- Pure black, bright green, gold gradients anywhere except main buttons and the homepage name, and glitter effects
+- Pure black, bright green, gold gradients anywhere except main buttons and the shop name, and glitter effects
 - Mandala patterns behind text
 - Gold body text
 - More than one strong colour in the same section
@@ -156,14 +156,14 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 - Side padding: 34 px
 - Fully rounded ends (26 px radius)
 - Medium weight text, not bold
-- A soft gold gradient and a light shadow on main buttons; no arrow
+- Main buttons look like a raised gold bar: bright top, darker lower edge and a shadow. They push in when pressed; no arrow
 - "Add to bag" is full width on phones
 
 ### States
 
 | State | What changes |
 |---|---|
-| Hover | A band of light crosses once in 900 ms, with a soft gold ring. No band for people who ask for less motion |
+| Hover | A band of light crosses once in 900 ms, and the button rises slightly. No band for people who ask for less motion |
 | Link hover | Text looks bolder and a thin gold line draws in; nothing beside it moves |
 | Press | Darkens slightly |
 | Keyboard focus | 2 px Soft Charcoal outline with a 3 px gap |
