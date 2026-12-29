@@ -1,3 +1,4 @@
+import type { Story } from "../lib/story.ts";
 import { collections, type Section, tags } from "../lib/taxonomy.ts";
 
 /** One product, checked, with photos still as file names. */
@@ -21,6 +22,7 @@ export type Row = {
   option?: { name: string; values: string[] };
   specs: [string, string][];
   care: string;
+  story?: Story;
 };
 export type NamedPhoto = { file: string; alt: string };
 
@@ -29,6 +31,9 @@ const COLUMNS = [
   "Short detail", "Description", "Photo", "Photo description", "Worn photo", "Worn photo description",
   "True size photo", "True size photo description", "Choice name", "Choices", "Care",
 ];
+/** The write-up on the product page, in the order it is shown. Optional, but a product has all of it or none. */
+const HEADLINE = "Headline";
+const STORY = ["Who it is for", "How it feels", "What makes it special", "How it flatters", "The story behind it", "When and where", "Colours that go with it"];
 const DETAIL = "detail: ";
 const STOCK: Record<string, string> = { ready: "ready", "pre-order": "pre-order", "sold out": "sold-out" };
 const same = (a: string, b: string) => a.toLowerCase().replaceAll("’", "'") === b.toLowerCase().replaceAll("’", "'");
@@ -67,7 +72,7 @@ export function readSheet(text: string) {
     const key = heading.toLowerCase();
     if (!key) return;
     if (column.has(key)) problems.push(`Two columns are called "${heading}".`);
-    if (!COLUMNS.some((c) => same(c, key)) && !(key.startsWith(DETAIL) && key.length > DETAIL.length)) {
+    if (![...COLUMNS, HEADLINE, ...STORY].some((c) => same(c, key)) && !(key.startsWith(DETAIL) && key.length > DETAIL.length)) {
       problems.push(`Column "${heading}" is not used by the website. Remove it. Costs and suppliers belong in the private sheet.`);
     }
     if (/cost|supplier|vendor|margin|profit/.test(key)) problems.push(`Column "${heading}" looks private. Remove it.`);
@@ -145,6 +150,11 @@ export function readSheet(text: string) {
     if (!mainPhoto) problem("Photo is empty.");
     const material = chosen("Materials", tags.material);
 
+    const storyCells = [HEADLINE, ...STORY].filter(get);
+    if (storyCells.length && storyCells.length <= STORY.length) {
+      problem(`the write-up is only partly filled in. Add ${[HEADLINE, ...STORY].filter((name) => !get(name)).join(", ")}, or empty the rest.`);
+    }
+
     const customerText = cells.filter((_, c) => !/photo$/i.test(headings[c])).join(" | ");
     if (/\bindian?\b/i.test(customerText)) problem('the website does not use the words "India" or "Indian".');
     const claim = customerText.match(/hypoallergenic|waterproof|tarnish[- ]?(proof|free)|lead[- ]?free|nickel[- ]?free|(real|pure|solid) (gold|silver|kundan)/i);
@@ -172,6 +182,7 @@ export function readSheet(text: string) {
       specs: headings.flatMap((h, c): [string, string][] =>
         h.toLowerCase().startsWith(DETAIL) && cells[c] ? [[h.slice(DETAIL.length).trim(), cells[c]]] : []),
       care: needed("Care"),
+      ...(storyCells.length && { story: { headline: get(HEADLINE), parts: STORY.map((name): [string, string] => [name, get(name)]) } }),
     });
   });
   const examples = products.filter((p) => p.isExample).length;

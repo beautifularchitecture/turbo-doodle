@@ -8,7 +8,7 @@
 |---|---|
 | Home | Main message, collections, group orders, new arrivals |
 | Shop | A page for each collection, type and subtype, with filters, sorting and search |
-| Product | Photos with a magnifier, options, materials, measurements and care |
+| Product | Photos with a magnifier, options, materials, measurements and care, then a write-up: who it is for, how it feels, what makes it special, how it flatters, its story, when and where, and matching colours |
 | Bag | Saves choices in the visitor's own browser. The order request form is built but closed |
 | Group orders | Explains how to ask for a quote |
 | Care guide, Help, About | Care, delivery, returns, contact and our story |

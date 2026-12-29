@@ -37,6 +37,16 @@ test("explains common mistakes", () => {
   assert.match(readSheet(csv(headings, row(), row())).problems.join(), /same Code/);
 });
 
+test("reads a write-up, and refuses half of one", () => {
+  const { products: [p] } = readSheet(csv(headings, row({ Headline: "A headline" })));
+  assert.equal(p.story?.headline, "A headline");
+  assert.deepEqual(p.story?.parts.map(([title]) => title).slice(0, 2), ["Who it is for", "How it feels"]);
+  assert.match(problems({ "How it flatters": "" }), /only partly filled in. Add How it flatters/);
+  const kept = headings.flatMap((h, i) => (p.story?.parts.some(([title]) => title === h) || h === "Headline" ? [] : [i]));
+  const without = readSheet(csv(kept.map((i) => headings[i]), kept.map((i) => first[i])));
+  assert.deepEqual([without.problems, without.products[0].story], [[], undefined]);
+});
+
 test("skips products that are not ready to show", () => {
   const { products, problems } = readSheet(csv(headings, row(), row({ Code: "draft", Show: "No", Price: "" })));
   assert.deepEqual([products.length, problems.length], [1, 0]);

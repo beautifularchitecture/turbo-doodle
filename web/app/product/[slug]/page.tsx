@@ -6,6 +6,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { BuyBox } from "@/components/BuyBox";
 import { PhotoLens } from "@/components/PhotoLens";
 import { ProductCard } from "@/components/ProductCard";
+import { stories } from "@/generated/stories";
 import { collectionOf, formatPrice, getProduct, products } from "@/lib/products";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,6 +23,7 @@ export default async function Page({ params }: Props) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
   const collection = collectionOf(product);
+  const story = stories[product.slug];
   // Closest first: the number of matching levels in the path, such as jewellery, then earrings.
   const closeness = (path: string) => path.split("/").filter((slug, i) => slug === product.path.split("/")[i]).length;
   const related = products
@@ -82,6 +84,16 @@ export default async function Page({ params }: Props) {
           </details>
         </div>
       </div>
+      {story && (
+        <section className="story gutter">
+          <h2>{story.headline}</h2>
+          <div className="story-parts">
+            {story.parts.map(([title, text]) => (
+              <div key={title}><h3>{title}</h3><p>{text}</p></div>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="section section--last gutter">
         <h2>You may also like</h2>
         <div className="grid grid--four">{related.map((p) => <ProductCard key={p.slug} product={p} />)}</div>

@@ -20,6 +20,7 @@
 | Write the story, delivery and change-of-mind policies | Owner | [ ] |
 | Photograph real stock, starting with the Vishu samples | Owner, sellers | [ ] |
 | Fill in the [product sheet](../web/data/README.md): names, prices, sizes and materials | Sellers | [ ] |
+| Rewrite the product stories to match the real items; see [writing the story](../web/data/README.md) | Owner, Claude | [ ] |
 | Decide whether to connect Google Sheets and Drive | Owner | [ ] |
 | Get a Web3Forms key for the email address that should receive orders | Owner | [ ] |
 | Write the privacy notice, naming the form service | Owner, Claude | [ ] |
