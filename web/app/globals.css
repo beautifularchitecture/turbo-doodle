@@ -12,7 +12,6 @@
   --brass: #a98647;
   --gold-light: #f3dba4;
   --gold: linear-gradient(135deg, #f0dba3, #d8b66a 55%, #c39a4b);
-  --velvet-sheen: radial-gradient(120% 160% at 25% -30%, #9a2540, transparent 62%);
   --hairline: #ebe4d6;
   --field-border: #857d6d;
   --problem: #9a4a3c;
@@ -77,19 +76,19 @@ a { color: var(--velvet); text-underline-offset: 4px; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 34px;
   position: relative; isolation: isolate; overflow: hidden;
-  border: 1px solid var(--brass); border-radius: 26px; background: var(--velvet) var(--velvet-sheen); color: var(--gold-light);
-  box-shadow: 0 6px 18px -6px rgb(92 15 32 / 0.45);
+  border: 1px solid var(--brass); border-radius: 26px; background: var(--gold); color: var(--velvet-dark);
+  box-shadow: inset 0 1px 0 rgb(255 250 230 / 0.6), 0 6px 18px -6px rgb(120 80 20 / 0.5);
   font: 500 1.0625rem/1 var(--font-body); text-decoration: none; cursor: pointer; transition: box-shadow 350ms ease, background-color 350ms ease;
 }
 /* The band of light that crosses on hover */
 .button::after {
   content: ""; position: absolute; z-index: -1; inset: 0; transform: translateX(-110%);
-  background: linear-gradient(105deg, transparent 30%, rgb(220 193 136 / 0.5) 50%, transparent 70%);
+  background: linear-gradient(105deg, transparent 30%, rgb(255 250 232 / 0.8) 50%, transparent 70%);
 }
 .button--secondary, .button--secondary:hover { background: var(--white); color: var(--velvet); box-shadow: none; }
 .button--secondary::after { background: linear-gradient(105deg, transparent 25%, rgb(220 193 136 / 0.5) 50%, transparent 75%); }
 @media (hover: hover) {
-  .button:hover { background-color: var(--velvet-light); box-shadow: 0 0 0 4px rgb(220 193 136 / 0.35), 0 12px 30px -8px rgb(92 15 32 / 0.5); }
+  .button:hover { box-shadow: inset 0 1px 0 rgb(255 250 230 / 0.7), 0 0 0 4px rgb(216 182 106 / 0.35), 0 12px 30px -8px rgb(150 105 30 / 0.65); }
   .button--secondary:hover { background: var(--mist); }
   .button:hover::after { transform: translateX(110%); transition: transform 900ms ease; }
 }
@@ -223,7 +222,6 @@ body:has(.home, .page-top) .header { background: rgb(255 252 245 / 0.94); }
 .hero-text { padding-block: 120px 60px; }
 .hero h1 { color: var(--gold-light); }
 .hero-text p { max-width: 400px; margin: 28px 0 38px; color: var(--cream); font-size: 1.1875rem; }
-.hero .button { background: var(--gold); color: var(--velvet-dark); }
 .hero :focus-visible { outline-color: var(--cream); }
 .stage { --x: 0; --y: 0; --height: clamp(620px, 100svh, 880px); position: relative; height: var(--height); touch-action: pan-y; }
 /* A warm light behind the earring, so its red beads stand out from the velvet */

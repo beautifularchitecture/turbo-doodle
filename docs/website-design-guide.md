@@ -40,7 +40,7 @@ Use the line on the homepage close-up and on product pages. Do not use it as dec
 1. White is the main colour, not an empty space to fill.
 2. Photos are larger than text. Use real photos, never drawings or clip art.
 3. One main action per screen.
-4. Velvet red or gold buttons, and red links, mean "you can act on this".
+4. Gold buttons and red links mean "you can act on this".
 5. If an element does not help someone choose or buy, remove it.
 
 ---
@@ -54,15 +54,15 @@ Deep velvet red and soft gold on a light blush. The homepage opens on moving red
 | Pure White | `#FFFFFF` | Page background, cards, checkout | n/a |
 | Blush | `#FBF1EA` | Page background | n/a |
 | Deep Blush | `#F6E8DF` | Photo spaces, notes, type buttons, selected background | n/a |
-| Velvet | `#5A0E1F` | Main buttons, text links | 13.8:1 |
-| Light Velvet | `#7A1A2E` | Selected items, button hover | 10.4:1 |
+| Velvet | `#5A0E1F` | Text links, secondary button text | 13.8:1 |
+| Light Velvet | `#7A1A2E` | Selected items | 10.4:1 |
 | Dark Velvet | `#430A17` | Footer, text on gold buttons | 16.4:1 |
 | Cream | `#FBEED3` | Small text on Velvet; at least 7.5:1 | Not for white |
 | Warm Charcoal | `#23211C` | Headings, body text, prices | 16.1:1 |
 | Stone | `#645E52` | Secondary text | 6.4:1 |
 | Soft Gold | `#A98647` | Fine lines, button edges and large step numbers | 3.4:1 |
-| Light Gold | `#F3DBA4` | Headings and button text on Velvet; at least 5.7:1 | Not for white |
-| Gold fill | `#F0DBA3` to `#C39A4B` | The one button on the homepage velvet | Not for text |
+| Light Gold | `#F3DBA4` | Headings on Velvet; at least 5.7:1 | Not for white |
+| Gold fill | `#F0DBA3` to `#C39A4B` | Main buttons, with Dark Velvet text; at least 6.2:1 | Not for text |
 | Clay | `#9A4A3C` | Errors and sale prices only | 6.1:1 |
 
 **Supporting tints**
@@ -86,7 +86,7 @@ The products bring the strong colour. The page should not compete with them.
 
 ### Avoid
 
-- Pure black, bright green, gold gradients anywhere except the homepage button and name, and glitter effects
+- Pure black, bright green, gold gradients anywhere except main buttons and the homepage name, and glitter effects
 - Mandala patterns behind text
 - Gold body text
 - More than one strong colour in the same section
@@ -145,7 +145,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 | Type | Look | Use |
 |---|---|---|
-| Primary | Velvet fill, fine gold edge, Light Gold text. On the homepage velvet: gold fill, Dark Velvet text | One main action: "Add to bag" |
+| Primary | Gold fill, Dark Velvet text | One main action: "Add to bag" |
 | Secondary | White fill, gold outline, Velvet text | Second choice: "Request a group quote" |
 | Text link | Velvet, thin underline | Low-priority action: "View all" |
 | Disabled | Deep Blush fill, Stone text, clear reason | "Sold out" |
@@ -156,7 +156,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 - Side padding: 34 px
 - Fully rounded ends (26 px radius)
 - Medium weight text, not bold
-- A soft velvet sheen and a light shadow on main buttons; no arrow
+- A soft gold gradient and a light shadow on main buttons; no arrow
 - "Add to bag" is full width on phones
 
 ### States
