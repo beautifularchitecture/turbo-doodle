@@ -2,7 +2,7 @@
 
 **Live sample website: [akriti.thebeautifularchitecture.workers.dev](https://akriti.thebeautifularchitecture.workers.dev/)**
 
-This is my start-up business idea for a group of elders in my circle in Sydney: a small shop for jewellery, clothing, festival wear, T-shirts and bags, chosen piece by piece. Akriti means "form".
+This is a start-up business idea for a group of elders in Sydney: a small shop for jewellery, clothing, festival wear, T-shirts and bags, chosen piece by piece. Akriti means "form".
 
 [![The homepage: gold lettering and a swinging earring on red velvet](docs/images/website/home.webp)](https://akriti.thebeautifularchitecture.workers.dev/)
 
