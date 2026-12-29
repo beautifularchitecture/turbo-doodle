@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageTop } from "@/components/PageTop";
 
 export const metadata: Metadata = {
   title: "About",
@@ -15,33 +16,39 @@ const checks: [title: string, text: string][] = [
 
 export default function Page() {
   return (
-    <div className="reading gutter">
-      <h1>About us</h1>
-      <p className="lead">
-        We are a small Sydney business with one goal: to offer premium, one-off pieces that you will be proud to wear, carry and give.
-      </p>
-      <p className="name-note">Akriti (<span lang="sa-Latn">Ākṛti</span>, say AA-kri-ti) means “form”.</p>
-      <p>
-        We are a group of deeply passionate people. We love the curve of an earring, the fall of a saree and the story behind a
-        pattern, and we can talk about them for hours. That love makes us hard to please.
-      </p>
-      <p>
-        So we choose jewellery, clothing, festival wear and bags one piece at a time. We would rather offer you a few things we
-        believe in than many that we do not.
-      </p>
-      <h2>How a piece earns its place</h2>
-      <p>Beautiful is only the beginning. Every piece must pass each of these steps before we consider it worth selling.</p>
-      <ol className="checks">
-        {checks.map(([title, text]) => (
-          <li key={title}><h3>{title}</h3><p>{text}</p></li>
-        ))}
-      </ol>
-      <h2>Our promise</h2>
-      <p>
-        We tell you what a piece is made of, how big it is and how to care for it, in plain words. If we have not tested
-        something, we say so.
-      </p>
-      <p><Link href="/shop/" className="button">Shop the collection</Link></p>
-    </div>
+    <>
+      <PageTop>
+        <div className="page-title gutter">
+          <h1>About us</h1>
+          <p className="lead">
+            We are a small Sydney business with one goal: to offer premium, one-off pieces that you will be proud to wear, carry and give.
+          </p>
+        </div>
+      </PageTop>
+      <div className="reading gutter">
+        <p className="name-note">Akriti (<span lang="sa-Latn">Ākṛti</span>, say AA-kri-ti) means “form”.</p>
+        <p>
+          We are a group of deeply passionate people. We love the curve of an earring, the fall of a saree and the story behind a
+          pattern, and we can talk about them for hours. That love makes us hard to please.
+        </p>
+        <p>
+          So we choose jewellery, clothing, festival wear and bags one piece at a time. We would rather offer you a few things we
+          believe in than many that we do not.
+        </p>
+        <h2>How a piece earns its place</h2>
+        <p>Beautiful is only the beginning. Every piece must pass each of these steps before we consider it worth selling.</p>
+        <ol className="checks">
+          {checks.map(([title, text]) => (
+            <li key={title}><h3>{title}</h3><p>{text}</p></li>
+          ))}
+        </ol>
+        <h2>Our promise</h2>
+        <p>
+          We tell you what a piece is made of, how big it is and how to care for it, in plain words. If we have not tested
+          something, we say so.
+        </p>
+        <p><Link href="/shop/" className="button">Shop the collection</Link></p>
+      </div>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 /* Values come from docs/website-design-guide.md */
 :root {
   --white: #ffffff;
-  --mist: #f8f3e9;
+  --mist: #f6e8df;
   --ink: #23211c;
   --stone: #645e52;
   --velvet: #5a0e1f;
@@ -29,7 +29,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
-body { margin: 0; overflow-x: clip; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.65 var(--font-body); }
+body { margin: 0; overflow-x: clip; background: var(--blush); color: var(--ink); font: 400 1.0625rem/1.65 var(--font-body); }
 h1, h2, h3 { margin: 0; font-family: var(--font-heading); font-weight: 400; text-wrap: balance; }
 .logo, .footer-name { font-family: var(--font-name); font-weight: 400; }
 h1 { font-size: clamp(2.875rem, 6.6vw, 5.25rem); line-height: 1; letter-spacing: -0.01em; }
@@ -203,7 +203,21 @@ select.pill:hover { background-color: var(--mist); }
 .home-collections h2 { color: var(--gold-light); }
 .home-collections :focus-visible { outline-color: var(--cream); }
 .home-light { background: var(--blush); }
-body:has(.home) .header { background: rgb(255 252 245 / 0.94); }
+
+/* Red velvet behind the menu and heading of every other page. It reaches up behind the menu bar. */
+.page-top { position: relative; margin-bottom: clamp(28px, 4vw, 48px); color: var(--cream); }
+.page-top::before {
+  content: ""; position: absolute; z-index: -1; inset: -160px 0 0; border-bottom: 2px solid var(--brass);
+  background: linear-gradient(104deg, rgb(48 3 12 / 0.75) 4%, transparent 17%, transparent 27%, rgb(48 3 12 / 0.7) 39%, transparent 53%, transparent 64%, rgb(48 3 12 / 0.65) 77%, transparent 92%), #86172c;
+}
+.page-top h1 { color: var(--gold-light); }
+.page-top .breadcrumb, .page-top .page-intro p { color: var(--cream); }
+.page-top :focus-visible { outline-color: var(--cream); }
+.page-title { padding-block: clamp(36px, 5vw, 68px) clamp(32px, 4vw, 52px); }
+.page-title > * { max-width: 720px; }
+.page-title h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; }
+.page-title .lead { margin-top: 20px; color: var(--cream); }
+body:has(.home, .page-top) .header { background: rgb(255 252 245 / 0.94); }
 .silk { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; background: #86172c url("../images/silk-29415954.webp") center / cover; background-blend-mode: multiply; }
 .hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 4vw; margin-top: -76px; }
 .hero-text { padding-block: 120px 60px; }
@@ -284,7 +298,7 @@ body:has(.home) .header { background: rgb(255 252 245 / 0.94); }
 .tabs a { padding: 12px 0; border-bottom: 2px solid transparent; color: var(--stone); text-decoration: none; white-space: nowrap; }
 .tabs a:focus-visible { outline-offset: -2px; }
 .tabs [aria-current] { border-color: var(--velvet-light); color: var(--ink); font-weight: 500; }
-.tools { display: flex; align-items: center; gap: 12px 24px; padding-block: 18px; background: var(--white); }
+.tools { display: flex; align-items: center; gap: 12px 24px; padding-block: 18px; background: var(--blush); }
 .tools-count { margin-inline: auto 0; white-space: nowrap; color: var(--stone); font-size: 1rem; }
 .types { display: flex; gap: 10px; padding-top: 18px; overflow-x: auto; scrollbar-width: none; }
 .types a { flex: none; padding: 9px 16px; border-radius: 20px; background: var(--mist); color: var(--ink); font-size: 1rem; line-height: 1.4; text-decoration: none; }
@@ -388,9 +402,9 @@ main > .example-note { margin-bottom: 16px; }
 .story-parts h3 { margin-bottom: 10px; font: 500 1.625rem/1.2 var(--font-heading); }
 
 /* Reading pages and bag */
-.reading { padding-block: clamp(36px, 5vw, 68px) var(--section); }
+.reading { padding-bottom: var(--section); }
+.reading > :first-child { margin-top: 0; }
 .reading > * { max-width: 680px; }
-.reading h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; margin-bottom: 24px; }
 .reading h2 { margin: 48px 0 12px; font-size: 1.875rem; }
 .reading p + p { margin-top: 14px; }
 .reading .name-note { margin-block: 32px; padding-left: 20px; border-left: 1px solid var(--brass); font: 500 1.75rem/1.35 var(--font-heading); }

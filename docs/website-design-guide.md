@@ -47,12 +47,13 @@ Use the line on the homepage close-up and on product pages. Do not use it as dec
 
 ## 2. Colours
 
-Deep velvet red and soft gold on white. The homepage opens on red velvet; shop and product pages stay light so products show their true colours. Nothing is pure black.
+Deep velvet red and soft gold on a light blush. The homepage opens on moving red velvet. Every other page has a still velvet band behind the menu and heading, with a fine gold line under it. Products always sit on the light part, so they show their true colours. Nothing is pure black.
 
 | Name | Hex | Use | Contrast on white |
 |---|---|---|---|
 | Pure White | `#FFFFFF` | Page background, cards, checkout | n/a |
-| Ivory | `#F8F3E9` | Photo spaces, notes, selected background | n/a |
+| Blush | `#FBF1EA` | Page background | n/a |
+| Deep Blush | `#F6E8DF` | Photo spaces, notes, type buttons, selected background | n/a |
 | Velvet | `#5A0E1F` | Main buttons, text links | 13.8:1 |
 | Light Velvet | `#7A1A2E` | Selected items, button hover | 10.4:1 |
 | Dark Velvet | `#430A17` | Footer, text on gold buttons | 16.4:1 |
@@ -73,12 +74,12 @@ Deep velvet red and soft gold on white. The homepage opens on red velvet; shop a
 | Pearl | `#F3F1EC` | Photo space while a picture loads |
 | Blush | `#F1EEEC` | Photo space while a picture loads |
 
-All text colours pass the WCAG AA level of 4.5:1 on white and Ivory. Soft Gold does not, so the measurements beside the line use Stone.
+All text colours pass the WCAG AA level of 4.5:1 on white, Blush and Deep Blush. Soft Gold does not, so the measurements beside the line use Stone.
 
 ### Balance
 
-- Shop and product pages: about 80% white and Ivory
-- About 17% Velvet, Warm Charcoal and Stone
+- Shop and product pages: about 70% Blush and white
+- About 27% Velvet, Warm Charcoal and Stone
 - About 3% gold and Clay
 
 The products bring the strong colour. The page should not compete with them.
@@ -147,7 +148,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 | Primary | Velvet fill, fine gold edge, Light Gold text. On the homepage velvet: gold fill, Dark Velvet text | One main action: "Add to bag" |
 | Secondary | White fill, gold outline, Velvet text | Second choice: "Request a group quote" |
 | Text link | Velvet, thin underline | Low-priority action: "View all" |
-| Disabled | Ivory fill, Stone text, clear reason | "Sold out" |
+| Disabled | Deep Blush fill, Stone text, clear reason | "Sold out" |
 
 ### Exact style
 
@@ -279,7 +280,7 @@ Only show a category once it has at least four products. The [shop structure pla
 +------------------------------------------------------------+
 ```
 
-Dotted areas are Ivory. The top of the homepage and the footer are Velvet with gold and Cream text.
+Dotted areas are Deep Blush. The top of every page and the footer are Velvet with gold and Cream text.
 
 ### Order on phones
 
@@ -498,7 +499,8 @@ Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof", "eco-friendly" a
 ```css
 :root {
   --white: #FFFFFF;
-  --mist: #F8F3E9;
+  --blush: #FBF1EA;
+  --mist: #F6E8DF;
   --ink: #23211C;
   --stone: #645E52;
   --velvet: #5A0E1F;

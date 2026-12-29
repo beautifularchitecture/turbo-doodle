@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { PageTop } from "@/components/PageTop";
 import { ShopView } from "@/components/ShopView";
 import { hasExamples } from "@/lib/products";
 import { getTrail } from "@/lib/taxonomy";
@@ -9,11 +10,13 @@ export function ShopPage({ path = "" }: { path?: string }) {
   const parent = path.slice(0, path.lastIndexOf("/"));
   return (
     <>
-      {section && <Breadcrumb path={parent} current={section.name} />}
-      <section className="page-intro gutter" data-section={section ? "" : undefined}>
-        <h1>{section?.name ?? "The collection"}</h1>
-        <p>{section?.intro ?? "A considered edit of jewellery, clothing, festival wear and bags. Take your time."}</p>
-      </section>
+      <PageTop>
+        {section && <Breadcrumb path={parent} current={section.name} />}
+        <section className="page-intro gutter" data-section={section ? "" : undefined}>
+          <h1>{section?.name ?? "The collection"}</h1>
+          <p>{section?.intro ?? "A considered edit of jewellery, clothing, festival wear and bags. Take your time."}</p>
+        </section>
+      </PageTop>
       {hasExamples && <p className="small example-note gutter">We are getting the shop ready. These are examples, not for sale yet, and prices will change.</p>}
       <ShopView path={path} />
       <section className="group-prompt gutter">
