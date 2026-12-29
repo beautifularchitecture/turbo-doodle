@@ -194,7 +194,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 ### What makes it feel special
 
-1. **Red velvet:** slow-moving folds behind the top of the homepage only. A white sheet with a gold edge slides over it. The pointer presses into the cloth.
+1. **Red velvet:** slow-moving folds behind the top of the homepage and the collections. It fades to a light blush (`#FBF1EA`) beside the festival photo. The pointer presses into the cloth.
 2. **Hanging earring:** one cut-out earring swings side to side, without turning, on a fine thread in front of a frosted glass panel holding the name आकृति. Its reflection copies its movement: soft in the panel, clear in the letters.
 3. **Staggered collections:** the second and fourth photos sit about 50 px lower than the others. Each photo tilts in 3D and its glass label floats above it.
 4. **Curved row:** new arrivals turn towards the shopper as they scroll sideways.
