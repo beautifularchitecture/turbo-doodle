@@ -27,13 +27,17 @@ export function readChat(body: unknown): Line[] | null {
 }
 
 const NOT_CONFIRMED = /hypoallergenic|water ?-?proof|tarnish[- ]?(proof|free)|lead[- ]?free|nickel[- ]?free|(real|pure|solid|genuine) (gold|silver|kundan)|\bluxur|\bauthentic|hand-?made|one of a kind/i;
+/** Where goods come from must match their labels, so the model may never state it. */
+const ORIGIN = /\bmade in\b|\bimported\b|\blocally (made|sourced)|\bdesigners?\b|\bartisans?\b|\binternational (label|brand)|\baustralian[- ](made|owned|label|brand)|\b(come|comes|sourced|sourcing) from\b/i;
+const ASKS_ORIGIN = /\bwhere\b.*\b(made|from|come|produced|sourced?|manufactured)\b|\bmade in\b|\bcountry\b|\bimported\b|\bsuppliers?\b|\bmanufacturers?\b|\bwho (makes|made)\b|\b(is|are|was|were) (it|this|that|these|those|they|your|the)\b.*\b(indian?|australian?|chinese|china|locally|local)\b/i;
+const ORIGIN_ANSWER = "I do not have that detail here. The label on each item states where it was made, and you can ask us before you buy.";
 const SAYS_NO = /\b(not|no|cannot|never|unable|without)\b|n[’']t\b/i;
 
 /** Takes out sentences that break the shop's wording rules, in case the model forgets its instructions. */
 export const checkWords = (text: string) =>
   text
     .split(/(?<=[.!?])\s+|\n+/)
-    .filter((s) => !/\bindian?s?\b/i.test(s) && (!NOT_CONFIRMED.test(s) || SAYS_NO.test(s)))
+    .filter((s) => !/\bindian?s?\b/i.test(s) && (!(NOT_CONFIRMED.test(s) || ORIGIN.test(s)) || SAYS_NO.test(s)))
     .join(" ")
     .trim();
 
@@ -82,6 +86,8 @@ export function plainReply(chat: Line[], catalogue: Piece[]): Reply {
 }
 
 export async function answer(chat: Line[], { model, instructions, catalogue, patience = PATIENCE }: { model: Model; instructions: string; catalogue: Piece[]; patience?: number }): Promise<Reply> {
+  // Answered by us, not the model, because a wrong answer would mislead a customer.
+  if (ASKS_ORIGIN.test(chat.at(-1)!.text)) return { text: ORIGIN_ANSWER, pieces: [], ai: false };
   const messages: Message[] = [
     { role: "system", text: instructions },
     ...chat.map((l): Message => ({ role: l.from === "visitor" ? "user" : "assistant", text: l.text })),

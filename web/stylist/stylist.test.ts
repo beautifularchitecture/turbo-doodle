@@ -89,6 +89,22 @@ test("removes wording the shop does not allow", () => {
   assert.equal(checkWords("I cannot confirm that it is waterproof."), "I cannot confirm that it is waterproof.");
 });
 
+test("answers questions about origin itself, and removes invented origins", async () => {
+  const model = says({ text: "From Australian designers." });
+  for (const q of ["Is your jewellery Indian?", "Where is it made?", "Who makes these?", "Are these imported?"]) {
+    const reply = await answer(visitor(q), { model, instructions, catalogue });
+    assert.match(reply.text, /label on each item states/);
+  }
+  assert.equal(model.seen.length, 0);
+  assert.equal(checkWords("Our pieces are from Australian designers and other international labels. It suits work."), "It suits work.");
+  assert.equal((await answer(visitor("Where can I wear a saree?"), { model: says({ text: "To a wedding." }), instructions, catalogue })).ai, true);
+});
+
+test("words for a mood do not narrow the type", () => {
+  assert.ok(find("bridal earrings for a wedding").every((p) => p.path.includes("earrings")));
+  assert.ok(new Set(find("something to wear to a festive evening").map((p) => p.path.split("/")[0])).size > 1);
+});
+
 test("tells the model nothing private or against the rules", () => {
   const told = catalogue.map(describe).join("\n") + readFileSync(new URL("./instructions.txt", import.meta.url), "utf8");
   assert.doesNotMatch(told, /supplier|landed cost|margin|\bbatch\b/i);

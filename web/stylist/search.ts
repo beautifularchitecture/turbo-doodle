@@ -42,7 +42,10 @@ function asksFor(text: string, phrase: string) {
 
 const wantedTags = (text: string, list: readonly string[]) =>
   list.filter((tag) => asksFor(text, tag.replace(/-style$| tone$/, "")));
-const sectionWords = (section: Section) => [section.name, section.slug, ...section.name.split(/,| and /), ...(section.also ?? [])];
+/** Search words that describe a mood or a use more than a type. "Bridal earrings" should not find only jewellery sets. */
+const NOT_A_TYPE = new Set(["wear", "neck", "wrist", "body", "foot", "matching", "bridal", "festive", "traditional", "ethnic", "evening", "shopping", "material"]);
+const sectionWords = (section: Section) =>
+  [section.name, section.slug, ...section.name.split(/,| and /), ...(section.also ?? [])].filter((w) => !NOT_A_TYPE.has(w));
 
 function trail(path: string) {
   const found: Section[] = [];
