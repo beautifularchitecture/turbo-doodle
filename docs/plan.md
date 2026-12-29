@@ -34,6 +34,7 @@
 | Add the key, send a test order, then open order requests | Claude, owner | [ ] |
 | Replace example products and photos in the sheet | Owner, sellers | [ ] |
 | Raise the smallest type page to 4 products | Claude | [ ] |
+| Ask a fluent reader to check the shop name in each language on the homepage panel | Owner | [ ] |
 | Test in Safari and on real phones | Owner, sellers | [ ] |
 
 ## Next

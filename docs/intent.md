@@ -97,6 +97,14 @@ Decision: go ahead / not now / no
 - **How we will know:** a visitor can still say what we sell within five seconds.
 - **Decision:** go ahead. Live since 29 December 2026. See the [website design guide](website-design-guide.md).
 
+### Shop name in many languages
+
+- **What we want:** the homepage panel shows the shop name in one language after another, with the same gold letters and reflection.
+- **Why:** the owner wants everyone in Sydney to feel considered, not only people who read Hindi.
+- **Limits:** calm fades, free fonts, and no movement for people who ask for less.
+- **How we will know:** a fluent reader confirms each spelling, and visitors notice their own language.
+- **Decision:** built. It goes live when its pull request is merged. The menu bar and footer still show the Hindi and English names.
+
 ### Products from a spreadsheet
 
 - **What we want:** add a product or change a price without a developer.

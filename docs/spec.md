@@ -7,7 +7,7 @@
 | Part | What it does |
 |---|---|
 | Menu bar | Links to every main part, a Shop panel listing collections and types, and search with suggestions |
-| Home | Main message on moving red velvet with a swinging earring, five collections, group orders, new arrivals, and a close-up with real measurements |
+| Home | Main message on moving red velvet with a swinging earring and the shop name shown in one language after another, five collections, group orders, new arrivals, and a close-up with real measurements |
 | Shop | A page for each collection, type and subtype, with filters, sorting and search |
 | Product | Photos with a magnifier, the gift box, options, materials, measurements and care, then a write-up: who it is for, how it feels, what makes it special, signs of fine work, how it is made, types to know, how it flatters, its story, when and where, matching colours and, for some items, the tradition it belongs to |
 | Bag | Saves choices in the visitor's own browser. The order request form is built but closed |

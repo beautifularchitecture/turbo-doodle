@@ -23,6 +23,7 @@ On a phone:
 
 - 35 example products, each with its own story, sizes and materials
 - Search, filters and a shopping bag
+- The shop name on the homepage in 12 spellings, from English and Hindi to Chinese, Arabic and Tamil
 - A care guide and a page for group orders
 
 ## What is in this repository

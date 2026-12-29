@@ -98,6 +98,7 @@ The products bring the strong colour. The page should not compete with them.
 | Role | Font | Why |
 |---|---|---|
 | Shop name in Hindi only (आकृति), with "Akriti" beside it in Cormorant Garamond semi-bold (600) | **Amita** | Brush-like letters with an Indian character |
+| Shop name in other languages, homepage panel only | **Noto Serif**, **Noto Naskh Arabic** and **Noto Nastaliq Urdu**, saved as shapes; Cormorant Garamond for English | Free to use, and one suits each script |
 | Headings | **Cormorant Garamond** | Light, graceful and calm at large sizes |
 | Everything else | **Figtree** | Clear on phones, friendly, easy to read in forms |
 
@@ -196,11 +197,13 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 ### What makes it feel special
 
 1. **Red velvet:** slow-moving folds behind the top of the homepage and the collections. It fades to a light blush (`#FBF1EA`) beside the festival photo. The pointer presses into the cloth.
-2. **Hanging earring:** one cut-out earring swings side to side, without turning, on a fine thread in front of a frosted glass panel holding the name आकृति. Its reflection copies its movement: soft in the panel, clear in the letters.
+2. **Hanging earring:** one cut-out earring swings side to side, without turning, on a fine thread in front of a frosted glass panel holding the shop name. The name changes language every 4 seconds with a one-second fade, so more of Sydney feels welcome. Every name has the same gold letters and starts at the same left edge. Its reflection copies its movement: soft in the panel, clear in the letters.
 3. **Staggered collections:** the second and fourth photos sit up to 52 px lower than the others. Each photo tilts in 3D and its glass label floats above it.
 4. **Curved row:** new arrivals turn towards the shopper as they scroll sideways.
 5. **Magnifying lens:** on a product page, a round glass lens shows fine detail.
 6. **Signature box:** each example product shows a 3D design of a gift box in matching colours.
+
+**Order of names:** English, Hindi (also Nepali), Chinese, Punjabi, Arabic, Tamil, Bengali, Urdu, Gujarati, Telugu, Malayalam, Sinhala, then English again. For people who ask for less motion, the English name stays still. A fluent reader should check each spelling before launch.
 
 ### Frosted glass rules
 
@@ -255,7 +258,7 @@ A type shows once it has a product. Before launch, raise this to four products. 
 |:( Logo    Shop  Group orders  Care  About  Search  Bag   ):|
 |::::::::::::::::::::::::::::::::::::::::::::::::|:::::::::::|
 |:: Beautiful things,          +-----------------|--------+::|
-|:: quietly made               |  आकृति       [ear-       |::|
+|:: quietly made               |  Akriti       [ear-      |::|
 |::                            |  on glass     ring]      |::|
 |:: [Shop the collection]      +--------------------------+::|
 |::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|
