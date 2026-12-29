@@ -1,8 +1,8 @@
-# Akriti (आकृति)
+# Akriti
 
 **Live sample website: [akriti.thebeautifularchitecture.workers.dev](https://akriti.thebeautifularchitecture.workers.dev/)**
 
-This is my start-up business idea for a group of elders in my circle in Sydney: a small shop for jewellery, clothing, festival wear, T-shirts and bags, chosen piece by piece. Akriti means "form".
+This is a start-up business idea for a group of elders in Sydney: a small shop for jewellery, clothing, festival wear, T-shirts and bags, chosen piece by piece. Akriti means "form".
 
 [![The homepage: gold lettering and a swinging earring on red velvet](docs/images/website/home.webp)](https://akriti.thebeautifularchitecture.workers.dev/)
 
@@ -23,6 +23,7 @@ On a phone:
 
 - 35 example products, each with its own story, sizes and materials
 - Search, filters and a shopping bag
+- The shop name on the homepage in 12 spellings, from English and Hindi to Chinese, Arabic and Tamil
 - A care guide and a page for group orders
 
 ## What is in this repository

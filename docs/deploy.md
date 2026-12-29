@@ -16,6 +16,7 @@ Merging to `main` changes the live site, so merge only what is ready.
 
 | Setting | Value |
 |---|---|
+| Live address | https://akriti.thebeautifularchitecture.workers.dev/ |
 | Project | `akriti` |
 | Branch | `main` |
 | Root directory | `web` |

@@ -1,7 +1,7 @@
 # Business intent: 
 
 ## 1. What the business is
-A small Sydney business selling India-made clothing, bags and fashion jewellery, run with Person in India.
+A small Sydney business selling India-made clothing, bags and fashion jewellery, run by a Sydney coordinator and an India coordinator.
 
 **Related plans**
 - [Business model and maths](business-model-maths.md): cost, pricing and break-even formulas
@@ -29,10 +29,10 @@ Not included for now: food.
 
 ## 4. Customers and sales channels
 - **Customers:** Indian families and associations, cafés, schools, clubs, event organisers and market shoppers.
-- **Channels:** Instagram, Facebook, WhatsApp, weekend markets and a free online store (Square Online to start). Amazon later for proven items.
+- **Channels:** Instagram, Facebook, WhatsApp, weekend markets and our own online store ([sample website](https://akriti.thebeautifularchitecture.workers.dev/); orders not open yet). Amazon later for proven items.
 
 ## 5. Roles
-| Me (Sydney) | Person (India) |
+| Sydney coordinator | India coordinator |
 |---|---|
 | Customers and marketing | Find and check suppliers |
 | Payments and accounts | Quotes and samples |
@@ -100,4 +100,4 @@ Clothing and paid website features are extra.
 After three months, check profit, faults, delivery times and repeat buyers. Keep what sells. Pause if less than half the stock has sold or the loss limit is near.
 
 ## 12. To decide
-Business name, budget, loss limit, profit period, suppliers, prices and how my Person is paid.
+Business name, budget, loss limit, profit period, suppliers, prices and how the India coordinator is paid.

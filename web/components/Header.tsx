@@ -22,8 +22,7 @@ export function Header() {
     <header className="header glass">
       <Link href="/" className="logo">
         <Image src={feather} alt="" className="logo-feather" loading="eager" />
-        <span lang="hi" aria-hidden="true">{site.nameHindi}</span>
-        <span className="logo-english">{site.name}</span>
+        <span>{site.name}</span>
       </Link>
       <nav aria-label="Main">
         <ShopMenu />

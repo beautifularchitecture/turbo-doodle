@@ -5,7 +5,7 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - `README.md`: the public front page, with the live link and screenshots in `docs/images/website/`. Retake them after a visible design change.
 - `docs/README.md`: start here. The lifecycle documents are `intent.md` (plan), `spec.md` (design), `plan.md` (build), `review.md` (test), `deploy.md` and `maintain.md`. For large changes, update them in that order; run `review.md` before every merge.
 - `docs/business/`: internal planning documents, not website copy. The next four entries are in it.
-- `business-intent.md`: scope, roles (the owner, "Me", is in Sydney; a partner is in India), costs, plan, open decisions.
+- `business-intent.md`: scope, roles (a Sydney coordinator and an India coordinator), costs, plan, open decisions.
 - `business-model-maths.md`: cost, pricing and break-even formulas, and recurring costs.
 - `setup-abn-domain.md`: ABN, business name and domain steps and prices.
 - `shipment-schedule.md`: how to plan first, repeat and customer orders, with the year's shipments. Each shipment has its own plan, such as `shipment-1-vishu.md`. The repository is public: leave out names, family details and personal finances.

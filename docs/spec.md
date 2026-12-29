@@ -1,16 +1,17 @@
 # Specification
 
-**Step 2: Design.** What the website does. The look is in the [website design guide](website-design-guide.md); collections, types and filters are in the [shop structure plan](shop-structure-plan.md).
+**Step 2: Design.** What the [live sample website](https://akriti.thebeautifularchitecture.workers.dev/) does. Checked against it on 29 December 2026. The look is in the [website design guide](website-design-guide.md); collections, types and filters are in the [shop structure plan](shop-structure-plan.md).
 
 ## What it does now
 
 | Part | What it does |
 |---|---|
-| Home | Main message, collections, group orders, new arrivals |
+| Menu bar | Links to every main part, a Shop panel listing collections and types, and search with suggestions |
+| Home | Main message on moving red velvet with a swinging earring and the shop name shown in one language after another, five collections, group orders, new arrivals, and a close-up with real measurements |
 | Shop | A page for each collection, type and subtype, with filters, sorting and search |
 | Product | Photos with a magnifier, the gift box, options, materials, measurements and care, then a write-up: who it is for, how it feels, what makes it special, signs of fine work, how it is made, types to know, how it flatters, its story, when and where, matching colours and, for some items, the tradition it belongs to |
 | Bag | Saves choices in the visitor's own browser. The order request form is built but closed |
-| Group orders | Explains how to ask for a quote |
+| Group orders | Explains the steps and what to send us. It has no form yet, and the contact details are still in [brackets] |
 | Care guide, Help, About | Care, delivery, returns, contact, who we are and how we check each piece |
 
 Products are examples with made-up prices and details. The shop and product pages say so, until "Example" is set to No in the product sheet. **Orders are closed**, so nothing can be bought yet.
@@ -55,6 +56,8 @@ A Python backend can be added later for stock, forms and payments.
 
 ## Concerns
 
+- The delivery, change-of-mind, size chart, ABN and contact details still show as [brackets] on the live site.
+- The About page says "one-off pieces". Change it if we stock several of the same item, as the [shipment plan](business/shipment-1-vishu.md) expects.
 - Stock does not change by itself when something sells. Confirm each order before taking money.
 - Two photos have no recorded licence: `kasavu-border.jpg` and `set-mundu.jpg`.
 - The logo's source and permission to use it need confirming.

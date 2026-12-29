@@ -11,10 +11,7 @@ export function Footer() {
         <div className="footer-brand">
           <Image src={logo} alt="" className="footer-logo" />
           <div>
-            <div className="footer-name">
-              <span lang="hi" aria-hidden="true">{site.nameHindi}</span>
-              <span className="logo-english">{site.name}</span>
-            </div>
+            <div className="footer-name"><span>{site.name}</span></div>
             <p>Sydney, Australia</p>
           </div>
         </div>

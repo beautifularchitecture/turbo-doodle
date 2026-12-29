@@ -7,7 +7,13 @@
 | Task | Finished |
 |---|---|
 | Products read from a checked spreadsheet | 27 December 2026 |
+| Shop organised by type, with filters and search | 27 December 2026 |
 | Realistic example prices and sizes, marked as examples | 27 December 2026 |
+| Hanging earring and glass name panel on the homepage | 27 December 2026 |
+| Order request form, built but closed | 27 December 2026 |
+| Product stories, gift box designs and a new About page | 29 December 2026 |
+| Red velvet and gold design on every page | 29 December 2026 |
+| Front page for the repository, with the live link and screenshots | 29 December 2026 |
 
 ## Now: ready to launch
 
@@ -28,6 +34,7 @@
 | Add the key, send a test order, then open order requests | Claude, owner | [ ] |
 | Replace example products and photos in the sheet | Owner, sellers | [ ] |
 | Raise the smallest type page to 4 products | Claude | [ ] |
+| Ask a fluent reader to check the shop name in each language on the homepage panel | Owner | [ ] |
 | Test in Safari and on real phones | Owner, sellers | [ ] |
 
 ## Next
