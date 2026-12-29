@@ -8,6 +8,7 @@ import { PhotoLens } from "@/components/PhotoLens";
 import { ProductCard } from "@/components/ProductCard";
 import { stories } from "@/generated/stories";
 import { collectionOf, formatPrice, getProduct, products } from "@/lib/products";
+import { storyTitles } from "@/lib/story";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -96,13 +97,13 @@ export default async function Page({ params }: Props) {
           <h2>{story.headline}</h2>
           <div className="story-parts">
             {story.parts.map(([title, text]) => (
-              <div key={title}><h3>{title}</h3><p>{text}</p></div>
+              <div key={title}><h3>{storyTitles[title] ?? title}</h3><p>{text}</p></div>
             ))}
           </div>
         </section>
       )}
       <section className="section section--last gutter">
-        <h2>You may also like</h2>
+        <h2>Beautiful together</h2>
         <div className="grid grid--four">{related.map((p) => <ProductCard key={p.slug} product={p} />)}</div>
       </section>
     </>

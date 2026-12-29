@@ -11,42 +11,42 @@ export type Section = {
 
 export const collections: Section[] = [
   {
-    slug: "jewellery", name: "Jewellery", intro: "Earrings, necklaces, bangles and more, for every day and for celebrations.", also: ["jewelry"],
+    slug: "jewellery", name: "Jewellery", intro: "Pieces that catch the light, hold a memory and make an ordinary day feel considered.", also: ["jewelry"],
     children: [
       {
-        slug: "earrings", name: "Earrings", intro: "From small studs to long festive drops.",
+        slug: "earrings", name: "Earrings", intro: "The first thing they notice, from a single point of light to a sweeping festive drop.",
         children: [
-          { slug: "jhumkas", name: "Jhumkas", intro: "Bell-shaped earrings that move as you do.", also: ["jhumki", "jhumka", "bell"] },
-          { slug: "chandbalis", name: "Chandbalis", intro: "Crescent-shaped earrings, often finished with beads.", also: ["chandbali", "crescent"] },
-          { slug: "hoops", name: "Hoops", intro: "Round earrings, from fine to bold.", also: ["bali"] },
-          { slug: "studs", name: "Studs", intro: "Small earrings that sit close to the ear.", also: ["tops"] },
-          { slug: "drops", name: "Drops", intro: "Earrings that hang below the ear.", also: ["dangle", "danglers"] },
+          { slug: "jhumkas", name: "Jhumkas", intro: "Bell-shaped domes with centuries of dance in them. They move as you do.", also: ["jhumki", "jhumka", "bell"] },
+          { slug: "chandbalis", name: "Chandbalis", intro: "The new moon, worn at the ear and often finished with beads.", also: ["chandbali", "crescent"] },
+          { slug: "hoops", name: "Hoops", intro: "The perfect circle, from barely there to beautifully bold.", also: ["bali"] },
+          { slug: "studs", name: "Studs", intro: "One small point of light, close to the face.", also: ["tops"] },
+          { slug: "drops", name: "Drops", intro: "Length, movement and a little drama below the ear.", also: ["dangle", "danglers"] },
           { slug: "ear-chains", name: "Ear chains and cuffs", intro: "Chains and cuffs that follow the ear.", also: ["kaan chain"] },
         ],
       },
       {
-        slug: "necklaces", name: "Necklaces", intro: "Fine chains, pendants and statement pieces.", also: ["neck"],
+        slug: "necklaces", name: "Necklaces", intro: "From a fine line of light to a piece that speaks for the whole outfit.", also: ["neck"],
         children: [
-          { slug: "pendants", name: "Pendants", intro: "A single charm or motif on a chain.", also: ["locket"] },
-          { slug: "chains", name: "Chains", intro: "Simple chains to wear alone or layered." },
+          { slug: "pendants", name: "Pendants", intro: "One beautiful idea on a fine chain.", also: ["locket"] },
+          { slug: "chains", name: "Chains", intro: "Fluid, delicate lines to wear alone or layer as you please." },
           { slug: "chokers", name: "Chokers", intro: "Necklaces that sit high on the neck." },
           { slug: "long-necklaces", name: "Long necklaces", intro: "Long and layered pieces for festive wear.", also: ["haram", "layered", "mala"] },
         ],
       },
       {
-        slug: "bangles-and-bracelets", name: "Bangles and bracelets", intro: "Pieces for the wrist, to stack or wear alone.", also: ["wrist"],
+        slug: "bangles-and-bracelets", name: "Bangles and bracelets", intro: "Colour, chime and shimmer for the wrist. Stack them, or let one speak.", also: ["wrist"],
         children: [
-          { slug: "bangles", name: "Bangles", intro: "Round bangles, single or in sets.", also: ["chudi", "churi"] },
+          { slug: "bangles", name: "Bangles", intro: "Circles of colour and light, singly or in singing sets.", also: ["chudi", "churi"] },
           { slug: "kada", name: "Kada", intro: "Broad, solid bangles.", also: ["cuff"] },
-          { slug: "bracelets", name: "Bracelets", intro: "Beads, chains and charms for the wrist." },
+          { slug: "bracelets", name: "Bracelets", intro: "Beads, chains and charms that turn every gesture into something graceful." },
           { slug: "hand-chains", name: "Hand chains", intro: "A bracelet and ring joined by fine chains.", also: ["hathphool"] },
         ],
       },
-      { slug: "rings", name: "Rings", intro: "Simple bands and statement rings." },
+      { slug: "rings", name: "Rings", intro: "Sculpture for the hand, from the purest band to the boldest curve." },
       {
-        slug: "feet", name: "Anklets and toe rings", intro: "Pieces for the feet.", also: ["payal"],
+        slug: "feet", name: "Anklets and toe rings", intro: "Quiet luxuries for the ankle and the toes.", also: ["payal"],
         children: [
-          { slug: "anklets", name: "Anklets", intro: "Fine or beaded chains for the ankle.", also: ["payal", "foot"] },
+          { slug: "anklets", name: "Anklets", intro: "A delicate line at the ankle, seen only when you move.", also: ["payal", "foot"] },
           { slug: "toe-rings", name: "Toe rings", intro: "Small rings, often sold in pairs.", also: ["bichiya"] },
         ],
       },
@@ -65,21 +65,21 @@ export const collections: Section[] = [
           { slug: "armlets", name: "Armlets", intro: "Bands worn on the upper arm.", also: ["bajuband", "vanki"] },
         ],
       },
-      { slug: "sets", name: "Jewellery sets", intro: "Pieces designed to be worn together.", also: ["bridal", "matching"] },
+      { slug: "sets", name: "Jewellery sets", intro: "Necklace and earrings, composed as one. Everything matched, nothing left to chance.", also: ["bridal", "matching"] },
       { slug: "brooches", name: "Brooches and saree pins", intro: "Pins to fasten or decorate a drape." },
     ],
   },
   {
-    slug: "clothing", name: "Clothing", intro: "Easy, well-made pieces for every day and for occasions.", also: ["clothes", "wear"],
+    slug: "clothing", name: "Clothing", intro: "Clean lines, graceful drape and detail that rewards a second look.", also: ["clothes", "wear"],
     children: [
       {
-        slug: "kurtis-and-kurtas", name: "Kurtis and kurtas", intro: "Tunics to wear with leggings, jeans or trousers.", also: ["tunic", "top"],
+        slug: "kurtis-and-kurtas", name: "Kurtis and kurtas", intro: "Flowing tunics to dress up, dress down and live in.", also: ["tunic", "top"],
         children: [
-          { slug: "kurtis", name: "Kurtis", intro: "Short to knee-length tunics." },
+          { slug: "kurtis", name: "Kurtis", intro: "Short to knee-length tunics, full of colour and ease." },
           { slug: "kurtas", name: "Kurtas", intro: "Longer tunics, usually to the knee or below." },
         ],
       },
-      { slug: "kurta-sets", name: "Kurta sets", intro: "A kurta with matching trousers, and sometimes a dupatta.", also: ["salwar", "churidar", "suit"] },
+      { slug: "kurta-sets", name: "Kurta sets", intro: "A kurta and trousers in perfect agreement, sometimes with a dupatta to finish.", also: ["salwar", "churidar", "suit"] },
       {
         slug: "dresses", name: "Dresses", intro: "One-piece styles for warm days and special ones.",
         children: [
@@ -92,9 +92,9 @@ export const collections: Section[] = [
       { slug: "tops-and-shirts", name: "Tops and shirts", intro: "Light layers for every day.", also: ["blouse"] },
       { slug: "pants-and-skirts", name: "Pants and skirts", intro: "Pieces to pair with a kurti or top.", also: ["palazzo", "leggings", "trousers"] },
       {
-        slug: "dupattas-and-scarves", name: "Dupattas and scarves", intro: "Soft layers to drape and wrap.",
+        slug: "dupattas-and-scarves", name: "Dupattas and scarves", intro: "One soft layer, and the whole outfit changes.",
         children: [
-          { slug: "dupattas", name: "Dupattas", intro: "Long scarves to wear with a kurta or lehenga.", also: ["chunni"] },
+          { slug: "dupattas", name: "Dupattas", intro: "Long, flowing scarves that bring movement to a kurta or lehenga.", also: ["chunni"] },
           { slug: "scarves", name: "Scarves and stoles", intro: "Lighter pieces for every day." },
           { slug: "shawls", name: "Shawls", intro: "Larger, warmer wraps." },
         ],
@@ -103,47 +103,47 @@ export const collections: Section[] = [
     ],
   },
   {
-    slug: "t-shirts", name: "T-shirts", intro: "Plain, printed and polo styles, for one person or a whole team.", also: ["tshirt", "tee"],
+    slug: "t-shirts", name: "T-shirts", intro: "The essentials, refined: good cotton, clean shapes and nothing out of place.", also: ["tshirt", "tee"],
     children: [
-      { slug: "plain", name: "Plain T-shirts", intro: "Simple shapes to wear with everything." },
+      { slug: "plain", name: "Plain T-shirts", intro: "The quiet foundation of a beautiful wardrobe." },
       { slug: "printed", name: "Printed T-shirts", intro: "Original printed designs.", also: ["graphic"] },
-      { slug: "polos", name: "Polos", intro: "Collared shirts, handy for teams and events.", also: ["collar"] },
+      { slug: "polos", name: "Polos", intro: "A crisp collar and confident colour, for one person or a whole team.", also: ["collar"] },
       { slug: "hoodies", name: "Hoodies and sweatshirts", intro: "Warmer layers for cooler days.", also: ["jumper"] },
     ],
   },
   {
-    slug: "festival-wear", name: "Festival wear", intro: "Sarees, set mundu and more, ready for celebrations.", also: ["festive", "traditional", "ethnic"],
+    slug: "festival-wear", name: "Festival wear", intro: "For the days you will talk about for years: sarees, set mundu and lehengas with ceremony in every fold.", also: ["festive", "traditional", "ethnic"],
     children: [
       {
-        slug: "sarees", name: "Sarees", intro: "One long cloth, draped your way.", also: ["sari"],
+        slug: "sarees", name: "Sarees", intro: "One unbroken length of cloth, and endless ways to make it yours.", also: ["sari"],
         children: [
-          { slug: "kasavu", name: "Kasavu sarees", intro: "Cream cloth with a gold-coloured border.", also: ["kerala", "settu"] },
-          { slug: "woven", name: "Woven sarees", intro: "Patterns and borders woven into the cloth.", also: ["brocade", "handloom"] },
+          { slug: "kasavu", name: "Kasavu sarees", intro: "Calm cream cloth and a gleaming, gold-coloured border: the grace of Onam and Vishu.", also: ["kerala", "settu"] },
+          { slug: "woven", name: "Woven sarees", intro: "Colour and pattern built thread by thread, as part of the cloth itself.", also: ["brocade", "handloom"] },
           { slug: "printed", name: "Printed sarees", intro: "Printed flowers, borders and motifs." },
           { slug: "embroidered", name: "Embroidered sarees", intro: "Raised thread and sparkle for occasions." },
         ],
       },
-      { slug: "set-mundu", name: "Set mundu", intro: "A two-piece set: a lower cloth and an upper cloth.", also: ["mundum neriyathum", "neriyathu", "settu"] },
+      { slug: "set-mundu", name: "Set mundu", intro: "Two cloths, one graceful line. The timeless festival dress of cream and colour.", also: ["mundum neriyathum", "neriyathu", "settu"] },
       { slug: "mundu", name: "Mundu", intro: "A single lower cloth, often worn by men.", also: ["dhoti", "veshti", "lungi"] },
-      { slug: "lehengas", name: "Lehengas", intro: "Full skirts and sets for weddings and dancing.", also: ["chaniya choli", "ghagra", "skirt"] },
+      { slug: "lehengas", name: "Lehengas", intro: "Sweeping skirts for weddings, dancing and unforgettable entrances.", also: ["chaniya choli", "ghagra", "skirt"] },
       {
-        slug: "blouses", name: "Blouses and fabric", intro: "Pieces to complete a saree.",
+        slug: "blouses", name: "Blouses and fabric", intro: "The finishing note that makes a saree entirely yours.",
         children: [
-          { slug: "blouse-fabric", name: "Blouse fabric", intro: "Unstitched cloth for a matching blouse.", also: ["material"] },
+          { slug: "blouse-fabric", name: "Blouse fabric", intro: "Beautiful unstitched cloth, ready for your tailor and your imagination.", also: ["material"] },
           { slug: "ready-made-blouses", name: "Ready-made blouses", intro: "Stitched blouses, ready to wear.", also: ["choli"] },
         ],
       },
     ],
   },
   {
-    slug: "bags", name: "Bags", intro: "Everyday totes, small slings and pouches for festive evenings.",
+    slug: "bags", name: "Bags", intro: "Companions with character, from morning markets to festive evenings.",
     children: [
-      { slug: "totes", name: "Totes", intro: "Open bags with two shoulder handles.", also: ["shopping", "shopper"] },
-      { slug: "slings", name: "Slings", intro: "Small bags to wear across the body.", also: ["crossbody", "shoulder"] },
-      { slug: "potlis", name: "Potlis and pouches", intro: "Drawstring pouches for celebrations and gifts.", also: ["potli", "drawstring"] },
+      { slug: "totes", name: "Totes", intro: "Generous, easy and always at your shoulder.", also: ["shopping", "shopper"] },
+      { slug: "slings", name: "Slings", intro: "Small, polished and hands-free.", also: ["crossbody", "shoulder"] },
+      { slug: "potlis", name: "Potlis and pouches", intro: "Gathered pouches that hold a little and say a great deal.", also: ["potli", "drawstring"] },
       { slug: "clutches", name: "Clutches", intro: "Small bags to hold in the hand.", also: ["purse", "evening"] },
-      { slug: "handbags", name: "Handbags", intro: "Structured bags with short handles.", also: ["purse"] },
-      { slug: "baskets", name: "Baskets", intro: "Woven bags for markets and warm days.", also: ["straw", "cane"] },
+      { slug: "handbags", name: "Handbags", intro: "Structured shapes with presence, made to be carried in the hand.", also: ["purse"] },
+      { slug: "baskets", name: "Baskets", intro: "Natural weaves with sunlight in them, for slow mornings and warm days.", also: ["straw", "cane"] },
       { slug: "small-purses", name: "Purses and small cases", intro: "Coin purses, make-up bags and small cases.", also: ["wallet"] },
       { slug: "backpacks", name: "Backpacks", intro: "Hands-free bags for work and travel." },
     ],

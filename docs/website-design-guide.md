@@ -14,7 +14,7 @@ For an online store in Sydney selling India-made jewellery, clothing, festival w
 
 The page is white, soft and unhurried. Large photos do the work. Everything else stays out of the way.
 
-The feeling should be **clean, elegant, peaceful and calm**. That comes from four things: generous white space, muted sage instead of strong colour, light serif headings, and photos taken in soft daylight.
+The feeling should be **clean, elegant, peaceful and calm**. That comes from four things: generous white space, ivory and deep peacock green instead of bright colour, light serif headings, and photos taken in soft daylight.
 
 One feature makes the site memorable: a **fine measuring line beside the product**, showing its real size. It answers a real question: *how big is this on me?*
 
@@ -40,52 +40,50 @@ Use the line on the homepage close-up and on product pages. Do not use it as dec
 1. White is the main colour, not an empty space to fill.
 2. Photos are larger than text. Use real photos, never drawings or clip art.
 3. One main action per screen.
-4. Gold buttons and sage links mean "you can act on this".
+4. Peacock green buttons and links mean "you can act on this".
 5. If an element does not help someone choose or buy, remove it.
 
 ---
 
 ## 2. Colours
 
-Soft sage and warm charcoal on white, with polished gold kept for buttons. Nothing is pure black.
+Ivory, white and the deep peacock green of the logo, with thin lines of soft gold. Nothing is pure black.
 
 | Name | Hex | Use | Contrast on white |
 |---|---|---|---|
 | Pure White | `#FFFFFF` | Page background, cards, checkout | n/a |
-| Whisper | `#F7F9F7` | Quiet sections, such as group orders | n/a |
-| Sage Mist | `#EEF2EF` | Footer, photo spaces, selected background | n/a |
-| Soft Charcoal | `#2B3330` | Headings, body text, prices | 12.9:1 |
-| Stone | `#5E6863` | Secondary text | 5.7:1 |
-| Sage | `#4F6B5E` | Links, selected items | 5.8:1 |
-| Gold | `#E9D08F` to `#C39A45` | Button fill only, with Gold Ink text | Not for text |
-| Gold Ink | `#2B2410` | Text on gold buttons; at least 5.9:1 on the gold | 15.4:1 |
-| Dark Gold | `#6B4E14` | Text on white buttons | 7.7:1 |
-| Deep Sage | `#3C5449` | Text links | 8.2:1 |
-| Soft Brass | `#A58A57` | Measuring line only, never text | 3.3:1 |
+| Ivory | `#F8F3E9` | Photo spaces, notes, selected background | n/a |
+| Peacock | `#12362D` | Main buttons, footer, text links | 13.2:1 |
+| Light Peacock | `#1D4A3E` | Selected items, button hover | 10.0:1 |
+| Cream | `#F6ECD8` | Text on Peacock; 11.3:1 | Not for white |
+| Warm Charcoal | `#23211C` | Headings, body text, prices | 16.1:1 |
+| Stone | `#645E52` | Secondary text | 6.4:1 |
+| Soft Gold | `#A98647` | Fine lines, button edges and large step numbers | 3.4:1 |
+| Light Gold | `#DCC188` | Small headings on Peacock | Not for white |
 | Clay | `#9A4A3C` | Errors and sale prices only | 6.1:1 |
 
 **Supporting tints**
 
 | Name | Hex | Use |
 |---|---|---|
-| Hairline | `#E3E9E5` | Decorative dividers |
-| Field Border | `#7F8984` | Input borders; 3.6:1 on white |
+| Hairline | `#EBE4D6` | Decorative dividers |
+| Field Border | `#857D6D` | Input borders; 4.1:1 on white |
 | Pearl | `#F3F1EC` | Photo space while a picture loads |
 | Blush | `#F1EEEC` | Photo space while a picture loads |
 
-All text colours pass the WCAG AA level of 4.5:1 on white, Whisper and Sage Mist. Soft Brass does not, so the measurements beside the line use Stone.
+All text colours pass the WCAG AA level of 4.5:1 on white and Ivory. Soft Gold does not, so the measurements beside the line use Stone.
 
 ### Balance
 
-- About 85% white, Whisper and Sage Mist
-- About 12% Soft Charcoal and Stone
-- About 3% Sage, Gold, Soft Brass and Clay
+- About 80% white and Ivory
+- About 17% Peacock, Warm Charcoal and Stone
+- About 3% gold and Clay
 
 The products bring the strong colour. The page should not compete with them.
 
 ### Avoid
 
-- Pure black, bright green, gold gradients anywhere except buttons, and glitter effects
+- Pure black, bright green, shiny gold gradients, and glitter effects
 - Mandala patterns behind text
 - Gold body text
 - More than one strong colour in the same section
@@ -130,6 +128,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 ### Rules
 
+- Sound assured and unhurried. Start from a real detail, such as a colour, a shape or a movement, and let it do the work. Avoid plain labels such as "simple" or "handy", and avoid empty ones such as "luxury" or "exclusive".
 - Use sentence case: "Shop the collection", not "SHOP THE COLLECTION".
 - Use Cormorant Garamond only at 26 px or larger. Its thin strokes are hard to read when small.
 - Never use it for prices, buttons, forms or care instructions.
@@ -143,10 +142,10 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 | Type | Look | Use |
 |---|---|---|
-| Primary | Polished gold fill, Gold Ink text | One main action: "Add to bag" |
-| Secondary | White fill, gold outline, Dark Gold text | Second choice: "Request a group quote" |
-| Text link | Deep Sage, thin underline | Low-priority action: "View all" |
-| Disabled | Sage Mist fill, Stone text, clear reason | "Sold out" |
+| Primary | Peacock fill, fine gold edge, Cream text | One main action: "Add to bag" |
+| Secondary | White fill, gold outline, Peacock text | Second choice: "Request a group quote" |
+| Text link | Peacock, thin underline | Low-priority action: "View all" |
+| Disabled | Ivory fill, Stone text, clear reason | "Sold out" |
 
 ### Exact style
 
@@ -154,15 +153,15 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 - Side padding: 34 px
 - Fully rounded ends (26 px radius)
 - Medium weight text, not bold
-- Soft gold gradient and a light shadow on main buttons; no arrow
+- A flat colour and a light shadow on main buttons; no arrow
 - "Add to bag" is full width on phones
 
 ### States
 
 | State | What changes |
 |---|---|
-| Hover | A band of light crosses once in 900 ms, with a soft gold glow. No band for people who ask for less motion |
-| Link hover | Text looks bolder and a thin brass line draws in; nothing beside it moves |
+| Hover | A band of light crosses once in 900 ms, with a soft gold ring. No band for people who ask for less motion |
+| Link hover | Text looks bolder and a thin gold line draws in; nothing beside it moves |
 | Press | Darkens slightly |
 | Keyboard focus | 2 px Soft Charcoal outline with a 3 px gap |
 | Loading | "Adding..." and button cannot be pressed twice |
@@ -255,17 +254,17 @@ Only show a category once it has at least four products. The [shop structure pla
 |  [Shop the collection]     | [Detail]|                  |..|
 |                            |         |------------------+  |
 |                            +---------+                     |
-|  Shop by collection                                        |
+|  Our collections                                           |
 |  [photo]                     [photo]                       |
 |  Jewellery     [photo]       Festival wear   [photo]       |
 |                Clothing                      Bags          |
 +--------------------------------+                           |
 |       [Festival photo]         |                           |
 |                         +------+                           |
-|                         |  Celebrating together?           |
+|                         |  Celebrate as one                |
 |                         |  [Request a group quote]         |
 +-------------------------+                                  |
-|  New arrivals                                    View all  |
+|  Newly chosen                                    View all  |
 |  [photo]       [photo]       [photo]         [photo]       |
 |  Name          Name          Name            Name          |
 |  $00           $00           $00             $00           |
@@ -278,7 +277,7 @@ Only show a category once it has at least four products. The [shop structure pla
 +------------------------------------------------------------+
 ```
 
-Dotted areas are Sage Mist.
+Dotted areas are Ivory. The footer is Peacock with Cream text.
 
 ### Order on phones
 
@@ -369,7 +368,7 @@ The full lists are in the product guides: [jewellery](domain/jewellery-guide.md)
 - Keep the add button at the bottom of the screen on phones.
 - For a pre-order, show the expected dispatch date **above** the button.
 - The last small photo is the gift box. Show it only for items that come in that box.
-- Below the photos and details, show the write-up: "Every piece has a story behind it", a centred headline, then seven short titled parts in two columns, or one on phones. The last fills the row.
+- Below the photos and details, show the write-up: "Every piece has a story behind it", a centred headline, then ten short titled parts in two columns, or one on phones. Some items have an eleventh, the tradition, which fills the last row.
 - Show no more than four related products.
 - Use only genuine customer reviews. If there are none, show no review section.
 - Only show a "tested" detail if you hold a matching report.
@@ -393,7 +392,7 @@ Do not use fake countdowns, false low-stock messages, pre-ticked extras or hidde
 
 This page could be your strongest difference from other stores. It covers matching jewellery, festival wear, T-shirts and custom bags.
 
-**Headline:** Celebrating together?
+**Headline:** Celebrate as one
 
 **Steps**
 1. Tell us the event, quantity and date.
@@ -497,16 +496,16 @@ Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof", "eco-friendly" a
 ```css
 :root {
   --white: #FFFFFF;
-  --whisper: #F7F9F7;
-  --mist: #EEF2EF;
-  --ink: #2B3330;
-  --stone: #5E6863;
-  --sage: #4F6B5E;
-  --sage-deep: #3C5449;
-  --brass: #A58A57;
+  --mist: #F8F3E9;
+  --ink: #23211C;
+  --stone: #645E52;
+  --peacock: #12362D;
+  --peacock-light: #1D4A3E;
+  --cream: #F6ECD8;
+  --brass: #A98647;
   --clay: #9A4A3C;
-  --hairline: #E3E9E5;
-  --field-border: #7F8984;
+  --hairline: #EBE4D6;
+  --field-border: #857D6D;
 
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Figtree", Arial, sans-serif;
@@ -545,7 +544,7 @@ h2 { font-size: clamp(2.125rem, 4vw, 3.125rem); line-height: 1.1; }
 
 .price, .measure { font-variant-numeric: tabular-nums; }
 
-/* Gold buttons: see "Buttons" in web/app/globals.css */
+/* Buttons: see "Buttons" in web/app/globals.css */
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
@@ -603,7 +602,7 @@ Start with the free plan while testing. Upgrade when sales justify it, or when y
 
 - [ ] Is the product the first thing people notice?
 - [ ] Can a visitor tell what you sell within five seconds?
-- [ ] Is there only one gold filled button in each view?
+- [ ] Is there only one filled button in each view?
 - [ ] Are size and materials easy to find for every type of product?
 - [ ] Do all product photos share the same light, angle and crop?
 - [ ] Does the page still feel calm on a phone?

@@ -75,7 +75,7 @@ Decision: go ahead / not now / no
 
 ### Product stories
 
-- **What we want:** each product page says who the item is for, how it feels, what makes it special, how it flatters, the history of the style, when and where to use it, and which colours go with it.
+- **What we want:** each product page says who the item is for, how it feels, what makes it special, how it is made, how to recognise fine work, the types to know, how it flatters, the history of the style, when and where to use it, which colours go with it, and the festival customs it belongs to.
 - **Why:** the owner wants every item to feel special, and to give shoppers reasons to choose it.
 - **Limits:** true statements only. No "one of a kind", "handmade" or promised effects without proof.
 - **How we will know:** every product has its own write-up, and the claims match the item.

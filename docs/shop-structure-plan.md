@@ -130,7 +130,7 @@ A product's address leaves out its type, so links still work if it moves. Filter
 - **T-shirts:** the collection page also links to Group orders, for clubs, teams and events.
 - **Collection page:** links to its types, then all its products.
 - **Type page:** a short introduction, links to its subtypes, filters, then products.
-- **Product page:** a trail such as Shop / Jewellery / Earrings, and "You may also like" from the same type.
+- **Product page:** a trail such as Shop / Jewellery / Earrings, and "Beautiful together" from the same type.
 - **Filters:** a panel that slides up on phones and in from the side on computers. See section 4.
 - **Search:** checks name, type, subtype and tags. It also understands other spellings, such as "jhumka", "jhumki" and "sari".
 

@@ -6,9 +6,9 @@ export const metadata: Metadata = { title: "Group orders" };
 export default function Page() {
   return (
     <div className="reading gutter">
-      <h1>Celebrating together?</h1>
+      <h1>Celebrate as one</h1>
       <p className="lead">
-        Matching jewellery, festival wear, T-shirts and custom bags for families, clubs and associations.
+        Matching jewellery, festival wear, T-shirts and custom bags for families, clubs and associations, arranged with care from first idea to the day itself.
       </p>
       <h2>How it works</h2>
       <ol>
