@@ -29,7 +29,7 @@ Not included for now: food.
 
 ## 4. Customers and sales channels
 - **Customers:** Indian families and associations, cafés, schools, clubs, event organisers and market shoppers.
-- **Channels:** Instagram, Facebook, WhatsApp, weekend markets and a free online store (Square Online to start). Amazon later for proven items.
+- **Channels:** Instagram, Facebook, WhatsApp, weekend markets and our own online store ([sample website](https://akriti.thebeautifularchitecture.workers.dev/); orders not open yet). Amazon later for proven items.
 
 ## 5. Roles
 | Me (Sydney) | Person (India) |

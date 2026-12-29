@@ -1,5 +1,7 @@
 # Website
 
+Live sample: https://akriti.thebeautifularchitecture.workers.dev/
+
 Static shop front built with Next.js. It has no server, payments or database yet.
 
 ```bash
@@ -23,10 +25,12 @@ Then open http://localhost:3000.
 - `lib/products.ts`: the product type and shop sections
 - `lib/taxonomy.ts`: collections, types, subtypes and the tags products can use, from `../docs/shop-structure-plan.md`
 - `lib/search.ts`, `lib/filters.ts`: search and the filter panel
+- `lib/story.ts`: the titles shown above each part of a product's story
+- `lib/bag.ts`, `lib/order.ts`: the shopping bag and the order request
 - `lib/site.ts`: business name, ABN and contact details
 - `app/globals.css`: colours and layout, from `../docs/website-design-guide.md`
 - `images/`: example photos. The number in a file name is its Pexels photo number; see `../docs/images/README.md` for the licence
-- `components/SilkBackground.tsx`, `HangingEarrings.tsx`, `Tilt.tsx`, `PhotoLens.tsx`: the moving velvet, swinging earrings, 3D tilt and magnifying lens. They stop for visitors who ask for reduced motion, except the lens
+- `components/SilkBackground.tsx`, `HangingEarring.tsx`, `Tilt.tsx`, `PhotoLens.tsx`: the moving velvet, swinging earrings, 3D tilt and magnifying lens. They stop for visitors who ask for reduced motion, except the lens
 
 The bag is saved in the visitor's browser. Its order request form is closed until `orderFormKey` is set in `lib/site.ts`. To try the form without sending anything, run `NEXT_PUBLIC_ORDER_PREVIEW=1 npm run dev`.
 

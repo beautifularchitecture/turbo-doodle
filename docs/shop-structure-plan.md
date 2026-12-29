@@ -1,6 +1,6 @@
 # Shop structure plan
 
-How products are organised on the website, from the first 15 to several hundred. **Status: built with example products**, except the items marked "later" in section 9. The working list is `web/lib/taxonomy.ts`; keep section 2 in step with it.
+How products are organised on the website, from the 35 examples to several hundred. **Status: built with example products**, except the items marked "later" in section 9. The working list is `web/lib/taxonomy.ts`; keep section 2 in step with it.
 
 ## 1. The idea
 
@@ -75,13 +75,15 @@ This lists what the site could hold, not what we will stock. Types with no produ
 | Filter | Choices |
 |---|---|
 | Type and subtype | From section 2 |
-| Price | Lowest to highest, plus quick choices such as "Under A$[amount]" for gifts |
+| Price | From and to, in A$. Later: quick choices such as "Under A$[amount]" for gifts |
 | Colour | Colour swatches with names |
 | Style or design | From section 3 |
 | Occasion | From section 3 |
-| Availability | Ready to ship, pre-order. Sold-out items show with a label |
+| Material | From section 3 |
+| Size | Sizes of items that are not sold out |
+| Availability | Ready to ship, pre-order, sold out. Sold-out items also show with a label |
 
-**Extra filters for each collection**
+**Extra filters for each collection** (later, except size and material, which are built)
 
 | Collection | First | Later, if useful |
 |---|---|---|
@@ -92,11 +94,11 @@ This lists what the site could hold, not what we will stock. Types with no produ
 | Festival wear | Border style, blouse piece included | Length in metres, fabric, for women or men |
 | Bags | Size (small, medium, large), closure, material | Strap type, inside pocket, fits a laptop or A4 |
 
-**Sort by:** featured, newest, price low to high, price high to low, name.
+**Sort by:** featured (best match when searching), name, price low to high, price high to low. Later: newest.
 
 **Easy to miss, and worth having**
 
-- **Size means in stock:** choosing M shows only items with an M available now.
+- **Size means in stock:** choosing M should show only items with an M available now. For now it leaves out only items that are fully sold out, because the sheet has one stock setting for each item.
 - **Arrives before a festival:** show what can arrive in time for Onam or Diwali. Needs reliable delivery times first.
 - **New in:** items added in the last 30 days.
 - **Numbers beside each choice:** "Red (6)", and no choice that leads to zero results.
@@ -106,7 +108,7 @@ This lists what the site could hold, not what we will stock. Types with no produ
 
 **Rules**
 
-- Show at most six filters at first, with the rest under "More filters".
+- Show at most six filters at first, with the rest under "More filters". Later: the panel now shows every filter that has a choice to make.
 - Price, size, weight and post material filters need real figures for every product. Hide a filter until they are filled in.
 - Post material needs the supplier's written details. Do not label any filter "hypoallergenic" or "for sensitive skin".
 
@@ -119,7 +121,7 @@ This lists what the site could hold, not what we will stock. Types with no produ
 | Subtype | `/shop/jewellery/earrings/jhumkas/` |
 | Festival edit, in season | `/shop/onam/` |
 | Product | `/product/gold-tone-jhumkas/` |
-| Filtered view | `/shop/jewellery/earrings/?style=oxidised` |
+| Filtered view | `/shop/jewellery/earrings/?style=Oxidised` |
 
 A product's address leaves out its type, so links still work if it moves. Filtered views can be shared but are not separate pages for Google.
 
@@ -127,10 +129,10 @@ A product's address leaves out its type, so links still work if it moves. Filter
 
 - **Menu:** Shop opens a panel listing the five collections and the types that have pages.
 - **Festival edits:** a seasonal page collects everything tagged for one festival, from any collection.
-- **T-shirts:** the collection page also links to Group orders, for clubs, teams and events.
+- **Group orders:** every shop page ends with a link, for families, clubs, teams and events.
 - **Collection page:** links to its types, then all its products.
 - **Type page:** a short introduction, links to its subtypes, filters, then products.
-- **Product page:** a trail such as Shop / Jewellery / Earrings, and "Beautiful together" from the same type.
+- **Product page:** a trail such as Shop / Jewellery / Earrings, and "Beautiful together": four items, closest type first.
 - **Filters:** a panel that slides up on phones and in from the side on computers. See section 4.
 - **Search:** checks name, type, subtype and tags. It also understands other spellings, such as "jhumka", "jhumki" and "sari".
 
@@ -157,7 +159,7 @@ The site has 35 example products, listed with their types and tags in `web/data/
 
 **Built:** all types and tags, a page for each type and subtype, the Shop menu, filters, sorting, "Show more" and search with suggestions. Price and size filters appear by themselves once products have real prices and sizes.
 
-**Later:** quick price choices, festival edits, extra filters for each collection, "New in", "Arrives before a festival", and the private list of searches with no results. The last one needs a backend.
+**Later:** quick price choices, sorting by newest, "More filters", festival edits, extra filters for each collection, "New in", "Arrives before a festival", and the private list of searches with no results. The last one needs a backend.
 
 ## 10. To decide
 

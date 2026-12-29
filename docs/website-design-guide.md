@@ -2,7 +2,7 @@
 
 For an online store in Sydney selling India-made jewellery, clothing, festival wear and bags. Give this file to a web designer, or use it as a brief for building the site.
 
-**Preview:** [Calm white store design](https://claude.ai/artifact/YELENyFNpNWbSCUiV1K6rP) (private; the owner must share it before others can open it). If the preview and this guide differ, follow this guide.
+**See it live:** [sample website](https://akriti.thebeautifularchitecture.workers.dev/). This guide was checked against it on 29 December 2026. The working values are in `web/app/globals.css`. Parts marked **Not built yet** are plans.
 
 > Text in [brackets] still needs your decision. Example products and prices are placeholders.
 
@@ -10,11 +10,11 @@ For an online store in Sydney selling India-made jewellery, clothing, festival w
 
 ## 1. The idea
 
-**White, quiet and true to size.**
+**Red velvet, soft gold and true to size.**
 
-The page is white, soft and unhurried. Large photos do the work. Everything else stays out of the way.
+The site opens on red velvet, then settles into a light, unhurried blush page. Large photos do the work. Everything else stays out of the way.
 
-The feeling should be **clean, elegant, peaceful and calm**. That comes from four things: generous white space, one deep velvet red with soft gold instead of many bright colours, light serif headings, and photos taken in soft daylight.
+The feeling should be **clean, elegant, peaceful and calm**. That comes from four things: generous empty space, one deep velvet red with soft gold instead of many bright colours, light serif headings, and photos taken in soft daylight.
 
 One feature makes the site memorable: a **fine measuring line beside the product**, showing its real size. It answers a real question: *how big is this on me?*
 
@@ -37,7 +37,7 @@ Use the line on the homepage close-up and on product pages. Do not use it as dec
 
 ### Design rules
 
-1. White is the main colour, not an empty space to fill.
+1. Velvet frames the page; products sit on the light part. Leave empty space empty.
 2. Photos are larger than text. Use real photos, never drawings or clip art.
 3. One main action per screen.
 4. Gold buttons and red links mean "you can act on this".
@@ -51,7 +51,7 @@ Deep velvet red and soft gold on a light blush. The homepage opens on moving red
 
 | Name | Hex | Use | Contrast on white |
 |---|---|---|---|
-| Pure White | `#FFFFFF` | Page background, cards, checkout | n/a |
+| Pure White | `#FFFFFF` | Input fields, choice buttons, secondary buttons and the filter panel | n/a |
 | Blush | `#FBF1EA` | Page background | n/a |
 | Deep Blush | `#F6E8DF` | Photo spaces, notes, type buttons, selected background | n/a |
 | Velvet | `#5A0E1F` | Text links, secondary button text | 13.8:1 |
@@ -63,7 +63,7 @@ Deep velvet red and soft gold on a light blush. The homepage opens on moving red
 | Soft Gold | `#A98647` | Fine lines, button edges and large step numbers | 3.4:1 |
 | Light Gold | `#F3DBA4` | Headings on Velvet; at least 5.7:1 | Not for white |
 | Gold fill | `#F0DBA3` to `#C39A4B` | Main buttons, with Dark Velvet text; at least 6.2:1 | Not for text |
-| Clay | `#9A4A3C` | Errors and sale prices only | 6.1:1 |
+| Clay | `#9A4A3C` | Error messages only | 6.1:1 |
 
 **Supporting tints**
 
@@ -71,8 +71,7 @@ Deep velvet red and soft gold on a light blush. The homepage opens on moving red
 |---|---|---|
 | Hairline | `#EBE4D6` | Decorative dividers |
 | Field Border | `#857D6D` | Input borders; 4.1:1 on white |
-| Pearl | `#F3F1EC` | Photo space while a picture loads |
-| Blush | `#F1EEEC` | Photo space while a picture loads |
+| Velvet folds | `#86172C` | Base colour of the velvet band at the top of pages |
 
 All text colours pass the WCAG AA level of 4.5:1 on white, Blush and Deep Blush. Soft Gold does not, so the measurements beside the line use Stone.
 
@@ -108,8 +107,8 @@ Backup fonts: Georgia for the shop name and headings and Arial for body text.
 
 | Version | Where | Size |
 |---|---|---|
-| Feather alone, beside the name | Header, browser tab and phone home screen | 46 px high, less on narrow phones |
-| Full round logo | Footer, labels, packaging and stall signs | 96 px or larger; the border blurs when smaller |
+| Feather alone, beside the name | Header, browser tab and phone home screen | 46 px high; 38 px on phones up to 430 px wide and 34 px up to 374 px |
+| Full round logo | Footer (148 px), labels, packaging and stall signs | 96 px or larger; the border blurs when smaller |
 
 The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a vector file (SVG or PDF) before printing it large. Do not stretch or recolour it.
 
@@ -117,23 +116,25 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 | Element | Phone | Desktop | Weight | Line height |
 |---|---|---|---|---|
-| Homepage headline | 46 px | 84 px | 400 | 1.0 |
-| Page title | 36 px | 52 px | 400 | 1.1 |
+| Homepage headline and shop page titles | 46 px | 84 px | 400 | 1.0 |
+| Other page titles, such as About us | 40 px | 64 px | 400 | 1.05 |
 | Section heading | 34 px | 50 px | 400 | 1.1 |
-| Large statement, once per page | 40 px | 66 px | 400 | 1.04 |
-| Collection name | 30 px | 30 px | 500 | 1.2 |
-| Product name on its page | 32 px | 40 px | 500 | 1.15 |
-| Product name in a grid (Figtree) | 16 px | 17 px | 500 | 1.5 |
-| Body text | 16 px | 17 px | 400 | 1.65 |
-| Price on product page | 20 px | 22 px | 500 | 1.3 |
-| Button | 16 px | 17 px | 500 | 1 |
+| Large statement, once per page | 40 px | 64 px | 400 | 1.04 |
+| Collection name on its photo | 21 px | 26 px | 500 | 1.2 |
+| Product name on its page | 38 px | 54 px | 400 | 1.06 |
+| Story headline on a product page | 34 px | 56 px | 400 | 1.1 |
+| Story part title | 26 px | 26 px | 500 | 1.2 |
+| Product name in a grid (Figtree) | 17 px | 17 px | 500 | 1.4 |
+| Body text | 17 px | 17 px | 400 | 1.65 |
+| Price on product page | 22 px | 22 px | 500 | 1.65 |
+| Button | 17 px | 17 px | 500 | 1 |
 | Small text | 15 px | 15 px | 400 | 1.5 |
 
 ### Rules
 
 - Sound assured and unhurried. Start from a real detail, such as a colour, a shape or a movement, and let it do the work. Avoid plain labels such as "simple" or "handy", and avoid empty ones such as "luxury" or "exclusive".
 - Use sentence case: "Shop the collection", not "SHOP THE COLLECTION".
-- Use Cormorant Garamond only at 26 px or larger. Its thin strokes are hard to read when small.
+- Use Cormorant Garamond at 26 px or larger. Its thin strokes are hard to read when small. The only exceptions are the shop name and the collection names on photos, which are heavier.
 - Never use it for prices, buttons, forms or care instructions.
 - Keep paragraphs under about 65 characters wide.
 - Align prices and measurements using equal-width numbers.
@@ -157,7 +158,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 - Fully rounded ends (26 px radius)
 - Medium weight text, not bold
 - A soft gold gradient and a light shadow on main buttons; no arrow
-- "Add to bag" is full width on phones
+- "Add to bag" fills its column. On phones it stays in a bar at the bottom of the screen, beside the price
 
 ### States
 
@@ -165,10 +166,10 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 |---|---|
 | Hover | A band of light crosses once in 900 ms, with a soft gold ring. No band for people who ask for less motion |
 | Link hover | Text looks bolder and a thin gold line draws in; nothing beside it moves |
-| Press | Darkens slightly |
-| Keyboard focus | 2 px Soft Charcoal outline with a 3 px gap |
-| Loading | "Adding..." and button cannot be pressed twice |
-| Done | "Added to bag", then the bag summary opens |
+| Press | The shadow disappears |
+| Keyboard focus | 2 px Warm Charcoal outline with a 3 px gap |
+| Done | "Added to bag. View bag" appears under the button |
+| Sending an order request | The button fades and cannot send twice |
 
 ### Button words
 
@@ -177,37 +178,37 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 | Shop the collection | Discover more |
 | Add to bag | Buy now! Limited time! |
 | Request a group quote | Submit |
-| Join the waitlist | Click here |
+| Send order request | Click here |
 
 ---
 
 ## 5. Layout and spacing
 
-- The festival photo runs to the left edge of the screen
-- Maximum width for other content: 1280 px
+- Maximum width for content: 1280 px. The velvet and the new arrivals row run the full width of the screen
 - Side margin: 20 px on phones, about 5% of the screen on larger sizes
 - Grid gaps: 14 px on phones, 28 px on desktop
 - Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64, 96, 150 px
-- Space between sections: about 90 px on phones, 150 px on desktop
+- Space between sections: 88 px on phones, 150 px on desktop
 - Text is left-aligned; centre only very short messages
-- Photos have 22 px rounded corners and a faint shadow
+- Photos have 22 px rounded corners; those that tilt have a faint shadow
 - Separate content with space first, then a soft tint, then a hairline if still needed
 
 ### What makes it feel special
 
 1. **Red velvet:** slow-moving folds behind the top of the homepage and the collections. It fades to a light blush (`#FBF1EA`) beside the festival photo. The pointer presses into the cloth.
 2. **Hanging earring:** one cut-out earring swings side to side, without turning, on a fine thread in front of a frosted glass panel holding the name आकृति. Its reflection copies its movement: soft in the panel, clear in the letters.
-3. **Staggered collections:** the second and fourth photos sit about 50 px lower than the others. Each photo tilts in 3D and its glass label floats above it.
+3. **Staggered collections:** the second and fourth photos sit up to 52 px lower than the others. Each photo tilts in 3D and its glass label floats above it.
 4. **Curved row:** new arrivals turn towards the shopper as they scroll sideways.
 5. **Magnifying lens:** on a product page, a round glass lens shows fine detail.
+6. **Signature box:** each example product shows a 3D design of a gift box in matching colours.
 
 ### Frosted glass rules
 
-- Use glass only over a photo or the velvet, where there is something to blur: menu bar, collection labels, festival panel, stock labels.
-- Text on glass is Soft Charcoal. Check it is easy to read over the darkest part of the photo.
-- Keep long text, prices and forms on plain white.
+- Use glass only over a photo or the velvet, where there is something to blur: menu bar (nearly solid, so the links stay readable), Shop and Search panels, name panel, collection labels, festival panel, stock labels. The closing statement on the homepage also uses it.
+- Text on glass is Warm Charcoal. Check it is easy to read over the darkest part of the photo.
+- Keep long text, prices and forms on Blush or white.
 
-The wireframes below show the order of content. The finished look is in `web/`.
+The wireframes below show the order of content. The finished look is on the live site.
 
 If a page feels busy, remove something before making anything smaller.
 
@@ -218,27 +219,30 @@ If a page feels busy, remove something before making anything smaller.
 ```text
 Home
 Shop
-  Jewellery (earrings, necklaces, bangles, rings)
-  Clothing (kurtis, kurta sets, dresses)
-  T-shirts (plain, printed, polos)
-  Festival wear (kasavu sarees, set mundu)
-  Bags (totes, potlis, jute, slings)
-  Festival edit (seasonal: Vishu, Onam, Navratri, Diwali)
+  Jewellery (earrings, necklaces, bangles and bracelets, rings, anklets, sets)
+  Clothing (kurtis and kurtas, kurta sets, dupattas and scarves)
+  T-shirts (plain, polos)
+  Festival wear (sarees, set mundu, lehengas, blouses and fabric)
+  Bags (totes, slings, potlis and pouches, handbags, baskets)
+Product (one page for each item)
 Group orders
-Care guide
-  One page for each product type
-About us
+Care guide (one page for everything)
+About
 Help
   Size guide
   Delivery
   Returns
   Contact
+Bag
 ```
 
-**Main menu:** Shop, Group orders, Care guide, About, Bag. On phones, use a menu button and keep Bag visible.
-**Also include:** Search and Account, with text labels for screen readers.
+**Menu bar:** Shop, Group orders, Care guide, About, Search, Bag. Shop opens a panel of collections and types; Search opens a panel with suggestions. On phones the four page links sit on a second line, so no menu button is needed, and Search shows as an icon.
 
-Only show a category once it has at least four products. The [shop structure plan](shop-structure-plan.md) has the full list of types, tags and filters.
+**Footer:** full logo, collections, delivery, returns, care guide, contact and ABN.
+
+**Not built yet:** festival edits (Vishu, Onam, Navratri, Diwali) and a care page for each product type. The site has no customer accounts.
+
+A type shows once it has a product. Before launch, raise this to four products. The [shop structure plan](shop-structure-plan.md) has the full list of types, tags and filters.
 
 ---
 
@@ -248,48 +252,50 @@ Only show a category once it has at least four products. The [shop structure pla
 
 ```text
 +------------------------------------------------------------+
-| [Logo]          Shop  Group orders  Care guide  About  Bag |
-|                                          ..................|
-|  Beautiful things,                +---------------------+..|
-|  quietly made                     |                     |..|
-|                                   |    [Main photo]     |..|
-|                            +------+--+                  |..|
-|  [Shop the collection]     | [Detail]|                  |..|
-|                            |         |------------------+  |
-|                            +---------+                     |
-|  Our collections                                           |
-|  [photo]                     [photo]                       |
-|  Jewellery     [photo]       Festival wear   [photo]       |
-|                Clothing                      Bags          |
-+--------------------------------+                           |
-|       [Festival photo]         |                           |
-|                         +------+                           |
-|                         |  Celebrate as one                |
-|                         |  [Request a group quote]         |
-+-------------------------+                                  |
+|:( Logo    Shop  Group orders  Care  About  Search  Bag   ):|
+|::::::::::::::::::::::::::::::::::::::::::::::::|:::::::::::|
+|:: Beautiful things,          +-----------------|--------+::|
+|:: quietly made               |  आकृति       [ear-       |::|
+|::                            |  on glass     ring]      |::|
+|:: [Shop the collection]      +--------------------------+::|
+|::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|
+|:: Our collections                                        ::|
+|:: [photo]             [photo]             [photo]        ::|
+|:: Jewellery  [photo]  T-shirts   [photo]  Bags           ::|
+|::            Clothing            Festival wear           ::|
+|::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|
+|:: [ Festival photo                                     ] ::|
+|.. [ +------------------------+                         ] ..|
+|.. [ | Celebrate as one       |                         ] ..|
+|.. [ | [Request a group quote]|                         ] ..|
+|.. [ +------------------------+                         ] ..|
+|                                                            |
 |  Newly chosen                                    View all  |
-|  [photo]       [photo]       [photo]         [photo]       |
-|  Name          Name          Name            Name          |
-|  $00           $00           $00             $00           |
-|............................................................|
-|.. Every piece measured.          [Close-up] |            ..|
-|.. Every material named.          [ photo  ] | 00 mm      ..|
-|............................................................|
-|  Business name          Shop links          Help links     |
-|  ABN                                                       |
+|  [photo]     [photo]     [photo]     [photo]   (scrolls) > |
+|  Name, detail and price under each photo                   |
+|                                                            |
+|  +------------------------------------------------------+  |
+|  | Beauty with nothing to hide        [earring] |       |  |
+|  | Every piece measured.              [       ] | 68 mm |  |
+|  | Every material named.              [       ] | 14 g  |  |
+|  | Read the care guide                [       ] | each  |  |
+|  +------------------------------------------------------+  |
+|::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::|
+|:: Logo and name           Shop links          Help links ::|
+|:: ABN                                                    ::|
 +------------------------------------------------------------+
 ```
 
-Dotted areas are Deep Blush. The top of every page and the footer are Velvet with gold and Cream text.
+Areas marked `:` are Velvet with gold and Cream text. Areas marked `.` fade from Velvet to Blush. The rest is Blush.
 
 ### Order on phones
 
-1. Logo, menu, search and bag
+1. Logo, search and bag, then the four page links
 2. Headline and "Shop the collection"
-3. Main photo with the detail photo overlapping it
-4. Four collections in two columns
+3. Hanging earring in front of the glass name panel
+4. Five collections in two columns; the fifth, Bags, is full width
 5. Festival photo and group orders
-6. Four new arrivals in two columns
+6. New arrivals in a row that scrolls sideways
 7. Close-up with measuring line
 8. Footer
 
@@ -307,29 +313,25 @@ Dotted areas are Deep Blush. The top of every page and the footer are Velvet wit
 - 2 products per row on phones, 3 on tablets and 4 on desktop
 - Photos in the same upright 4:5 shape
 - Show photo, name, one useful detail and price
-- Show a second photo of the item being worn or carried on desktop hover
-- Keep Filter and Sort visible while scrolling on phones
-- Show the number of results and an easy "Clear filters" option
-- Use "Show more products", not endless scrolling
+- Tabs for the collections, then small buttons for the types, each with its number of pieces
+- Keep Filters and Sort visible while scrolling on phones
+- Show the number of results, each chosen filter as a button that removes it, and "Clear all"
+- Use "Show more" after 24 products, not endless scrolling
+- End with a link to group orders
+- **Not built yet:** a second photo, worn or carried, when pointing at a product
 
 **Detail to show under the name**
 
 | Product | Detail |
 |---|---|
-| Jewellery | Finish and weight |
-| Clothing | Fabric and sizes in stock |
+| Jewellery | Finish and length |
+| Clothing | Fabric and sizes |
 | Festival wear | Fabric and length |
 | Bags | Material and size |
 
 **Filters**
 
-| Collection | Filters |
-|---|---|
-| All | Price, occasion, ready to ship or pre-order |
-| Jewellery | Type, finish, post material, weight per earring |
-| Clothing | Type, size, fabric, colour |
-| Festival wear | Type, border style, blouse piece included |
-| Bags | Type, material, closure |
+Price, type, colour, style, occasion, material, size and availability, on every shop page. Filters for one collection only, such as weight or closure, are **not built yet**; see the [shop structure plan](shop-structure-plan.md).
 
 Only show filters that have enough products to be useful.
 
@@ -338,21 +340,30 @@ Only show filters that have enough products to be useful.
 ## 9. Product page
 
 ```text
++------------------------------------------------------------+
+|:: Shop / Jewellery / Earrings / Drops / Product name     ::|
 +-------------------------------+----------------------------+
 |                               | Product name               |
-|  [ Large photo ]              | $00                        |
+|  [ Large photo with lens ]    | $00.00                     |
 |                               | Short plain description    |
-|                               |                            |
-|  [Worn] [Detail] [True size]  | Colour or size             |
-|                               | (       Add to bag       ) |
-|                               | Ready to ship from Sydney  |
+|                               | (note, if only an example) |
+|                               | Colour or size             |
+|                               | Ready to ship, or date     |
+|  [True size] |  [Worn] [Box]  | (       Add to bag       ) |
 |                               |                            |
 |                               | Size and materials         |
 |                               | (open, see table below)    |
-|                               |                            |
 |                               | + Care                     |
-|                               | + Delivery and returns     |
+|                               | + Delivery                 |
+|                               | + Returns                  |
 +-------------------------------+----------------------------+
+|             Every piece has a story behind it              |
+|                      Story headline                        |
+|  Part one                     Part two                     |
+|  (ten or eleven parts)                                     |
++------------------------------------------------------------+
+|  Beautiful together: [photo] [photo] [photo] [photo]       |
++------------------------------------------------------------+
 ```
 
 **Always show, without a click**
@@ -367,12 +378,13 @@ Only show filters that have enough products to be useful.
 The full lists are in the product guides: [jewellery](domain/jewellery-guide.md), [women's clothing](domain/womens-clothing-guide.md), [festival wear](domain/festival-wear-guide.md), [T-shirts](domain/tshirts-guide.md) and [bags](domain/bags-guide.md). Those guides also hold private information, so do not send them to a designer without removing Part B.
 
 - Show price, options, stock status and "Add to bag" without a long scroll.
-- Put a size chart link beside the size choice for clothing.
+- Put a size chart link beside the size choice for clothing. **Not built yet.**
+- Show the true size photo only when there is one. The worn photo says "Photo to come" until it is added.
 - Keep the add button at the bottom of the screen on phones.
 - For a pre-order, show the expected dispatch date **above** the button.
-- The last small photo is the gift box. Show it only for items that come in that box.
+- The last small photo is the gift box, labelled "Signature box". Show it only for items that come in that box.
 - Below the photos and details, show the write-up: "Every piece has a story behind it", a centred headline, then ten short titled parts in two columns, or one on phones. Some items have an eleventh, the tradition, which fills the last row.
-- Show no more than four related products.
+- Show no more than four related products, closest type first and never sold out.
 - Use only genuine customer reviews. If there are none, show no review section.
 - Only show a "tested" detail if you hold a matching report.
 
@@ -380,7 +392,11 @@ The full lists are in the product guides: [jewellery](domain/jewellery-guide.md)
 
 ## 10. Bag and checkout
 
-1. Bag shows photo, option, quantity, price and delivery estimate.
+**Built now:** the bag shows each item's photo, option, price and quantity, then the total before delivery. The "Send order request" button is switched off, with the words "Orders are not open yet." When orders open, a short form asks for a name, email or phone, suburb and an optional note. No payment is taken on the site. See [order requests](spec.md#order-requests).
+
+**Not built yet: online checkout.** When it is added:
+
+1. Bag shows a delivery estimate.
 2. Guest checkout is available.
 3. Full costs appear before the final step.
 4. Ask only for details needed to deliver the order.
@@ -402,6 +418,10 @@ This page could be your strongest difference from other stores. It covers matchi
 2. Approve a sample and quote.
 3. Pay the deposit, then we order.
 
+**Built now:** the steps above, then contact details and a list of what to send us.
+
+**Not built yet: the form.**
+
 **Form fields:** name, email or phone, group type, product, quantity, date needed, budget and optional photo.
 
 **Button:** Request a group quote
@@ -417,14 +437,13 @@ Photos decide whether this site looks professional. Spend time here before anyth
 
 | Photo | Shape | Requirement |
 |---|---|---|
-| Main homepage photo | Tall, about 3:5 | One striking piece, shown whole, on a plain background |
-| Homepage detail photo | Square | Fabric, border or texture that contrasts with the main photo |
-| Festival photo | Landscape, about 5:4 | Festival fabric close up, or people wearing matching pieces |
+| Hanging piece on the homepage | Tall cut-out with a clear background | One striking piece, shown whole. The close-up with the measuring line uses it too |
+| Festival photo | Landscape; cropped to fit the screen | Festival fabric close up, or people wearing matching pieces |
 | Collection photo | Upright 3:4 | One typical item for each collection |
-| Product photo | Upright 4:5 | One item on white with a soft natural shadow |
-| True size | Upright 4:5 | Item fills the full height, with the measuring line beside it |
-| Worn or carried | Upright 4:5 | On an adult, close enough to judge scale |
-| Detail | Upright 4:5 | Clasp, fabric, print, border or stitching |
+| Product photo | Upright 4:5 | One item on white or a very pale surface with a soft natural shadow |
+| True size | Upright, about 3:5 | Item fills the full height, with the measuring line beside it |
+| Worn or carried | Upright, about 3:5 | On an adult, close enough to judge scale |
+| Signature box | Upright, about 3:5 | The real box the item comes in |
 
 - Take photos at least 2000 px on the longest side.
 - Keep the camera angle, light, distance and crop the same for every product.
@@ -433,7 +452,7 @@ Photos decide whether this site looks professional. Spend time here before anyth
 - Show accurate colours. Do not hide marks through editing.
 - Use models with a range of ages and skin tones, with written consent.
 - Do not copy photos from suppliers unless you have permission.
-- The example photos in this project's `images/` folders are not our stock. The preview uses some of them, with colours softened, to show the layout. Replace them all before launch.
+- The example photos in this project's `images/` folders are not our stock. The website uses some of them to show the layout. Replace them all before launch.
 - Compress images for the web, ideally below about 250 KB each, or 400 KB for the main photo.
 
 ### Using AI images
@@ -451,11 +470,12 @@ Check the AI tool's terms allow business use. Do not make an image of a real per
 
 ## 13. Icons and movement
 
-**Icons:** simple 1.5 px outlines, 24 px size, Soft Charcoal. Use them for search, bag, menu and close only. Avoid emoji and decorative icons.
+**Icons:** simple 1.5 px outlines, 24 px size, Warm Charcoal. The site uses one, for Search. Bag, Close and the menu links are words. Avoid emoji and decorative icons.
 
 **Movement**
-- The bag slides open in 250 ms.
-- Buttons change colour in 200 ms.
+- The Shop and Search panels drop down in 220 ms.
+- The filter panel slides in from the side in 260 ms, or up from the bottom on phones.
+- The hover shadow on buttons fades in over 350 ms.
 - Tilt, swing and lens follow the shopper's pointer or finger. The velvet and earring also drift gently.
 - Nothing flashes, bounces or gets in the way of buying.
 - Turn movement off for people who choose reduced motion on their device.
@@ -469,10 +489,12 @@ Clear, warm and unhurried. Sound like a helpful person at a market stall. Use sh
 | Moment | Write |
 |---|---|
 | Empty bag | "Your bag is empty. Shop the collection" |
-| No results | "No pieces match these filters. Clear filters" |
-| Sold out | "Sold out. Join the waitlist" |
-| Wrong email | "Enter an email address like name@example.com" |
-| Payment fails | "Payment did not go through. Check your card details or try another method." |
+| No results in the shop | "No pieces match. Try fewer filters or a simpler word, such as “earrings” or “saree”." |
+| Nothing found in search | "Nothing found yet. Try a simpler word, such as “earrings”." |
+| Sold out | "This piece is sold out." |
+| Wrong email or phone | "Enter an email like name@example.com, or a phone number with its area code." |
+| Order request not sent | "We could not confirm that your request was sent. Your bag and details are still here. Please try again." |
+| Payment fails (not built yet) | "Payment did not go through. Check your card details or try another method." |
 
 Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof", "eco-friendly" and "handmade" unless you can support them.
 
@@ -496,6 +518,8 @@ Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof", "eco-friendly" a
 
 ## 16. Code for a designer or developer
 
+The main values, copied from `web/app/globals.css`. If they differ, that file is right.
+
 ```css
 :root {
   --white: #FFFFFF;
@@ -509,21 +533,25 @@ Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof", "eco-friendly" a
   --cream: #FBEED3;
   --gold-light: #F3DBA4;
   --brass: #A98647;
-  --clay: #9A4A3C;
+  --problem: #9A4A3C;
   --hairline: #EBE4D6;
   --field-border: #857D6D;
 
-  --font-heading: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Figtree", Arial, sans-serif;
+  --gold: linear-gradient(135deg, #F0DBA3, #D8B66A 55%, #C39A4B);
 
-  --page-width: 1280px;
-  --button-radius: 26px;
-  --field-radius: 6px;
+  --font-name: "Amita", "Cormorant Garamond", Georgia, serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Figtree Variable", Arial, sans-serif;
+
+  --radius: 22px;
+  --gutter: max(5vw, 20px);
+  --gap: clamp(14px, 2.2vw, 28px);
+  --section: clamp(88px, 11vw, 150px);
 }
 
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--blush);
   color: var(--ink);
   font: 400 1.0625rem/1.65 var(--font-body);
 }
@@ -534,7 +562,7 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-h1 { font-size: clamp(2.875rem, 6.6vw, 5.5rem); line-height: 1; }
+h1 { font-size: clamp(2.875rem, 6.6vw, 5.25rem); line-height: 1; }
 h2 { font-size: clamp(2.125rem, 4vw, 3.125rem); line-height: 1.1; }
 
 .photo { display: block; width: 100%; object-fit: cover; background: var(--mist); }
@@ -554,17 +582,15 @@ h2 { font-size: clamp(2.125rem, 4vw, 3.125rem); line-height: 1.1; }
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-input, select, textarea {
-  min-height: 48px;
-  padding: 0 14px;
+.field input, .field textarea {
+  min-height: 50px;
+  padding: 12px 18px;
   border: 1px solid var(--field-border);
-  border-radius: var(--field-radius);
+  border-radius: 14px;
   background: var(--white);
   color: var(--ink);
   font: inherit;
 }
-
-textarea { padding-block: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -576,33 +602,17 @@ textarea { padding-block: 12px; }
 
 ---
 
-## 17. Building it in Square Online
+## 17. How it is built
 
-| Design item | How to do it |
-|---|---|
-| Colours | Set them in Site design; if a colour is unavailable, use the closest one |
-| Fonts | Look for Cormorant Garamond and Figtree. If unavailable, choose another light serif for headings and a simple sans serif for text; custom font uploads need a paid plan |
-| Buttons | Choose filled primary, outlined secondary and fully rounded corners |
-| Large photos | Crop to the shapes in the photography section before uploading |
-| Measuring line | Add it to the product photo, so no custom code is needed |
-| Material details | Put them at the top of each product description |
-| Filters | Check what your plan supports; use categories if filters are unavailable |
-| Custom web address | Needs a paid plan |
-
-Start with the free plan while testing. Upgrade when sales justify it, or when you need your own web address. Check current plan features before paying.
+The site is our own code in `web/`, saved as plain web pages and hosted free on Cloudflare. See the [specification](spec.md) for why and the [website README](../web/README.md) for how to run it.
 
 ---
 
 ## 18. Build order
 
-1. Choose the business name and logo.
-2. Photograph 8 to 12 products in one consistent style, plus the main and festival photos.
-3. Build Home, Shop, Product, Group orders, Care, About and Help.
-4. Add the filled-in delivery, returns and privacy information.
-5. Place test orders on a phone and laptop.
-6. Ask five people to find a gift under [A$ amount], check its size and buy it.
-7. Fix anything that makes them stop or ask for help.
-8. Launch.
+**Done:** Home, Shop, Product, Bag, Group orders, Care guide, About and Help, all with example content.
+
+**Before launch:** follow "Now: ready to launch" in the [build plan](plan.md). Also ask five people to find a gift under [A$ amount], check its size and add it to the bag. Fix anything that makes them stop or ask for help.
 
 ## 19. Final check
 

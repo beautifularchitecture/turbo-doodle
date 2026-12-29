@@ -1,6 +1,6 @@
 # Intent
 
-**Step 1: Plan.** What we want from the website and why. Business goals and money are in [business-intent.md](business/business-intent.md).
+**Step 1: Plan.** What we want from the [website](https://akriti.thebeautifularchitecture.workers.dev/) and why. Business goals and money are in [business-intent.md](business/business-intent.md).
 
 ## Goal
 
@@ -71,7 +71,7 @@ Decision: go ahead / not now / no
 - **Why:** the owner asked for it. We can take orders before online payment or a backend exists.
 - **Limits:** no payment on the website and no monthly cost. Collect only what is needed to reply. Not open until products are real and there is a privacy notice.
 - **How we will know:** a test order arrives by email with the right items, total and contact details.
-- **Decision:** build a preview first. Opening it is a separate decision.
+- **Decision:** built, and closed on the live site. Opening it is a separate decision.
 
 ### Product stories
 
@@ -79,7 +79,7 @@ Decision: go ahead / not now / no
 - **Why:** the owner wants every item to feel special, and to give shoppers reasons to choose it.
 - **Limits:** true statements only. No "one of a kind", "handmade" or promised effects without proof.
 - **How we will know:** every product has its own write-up, and the claims match the item.
-- **Decision:** preview first. Written for the 35 example products; real products need their own.
+- **Decision:** go ahead. Live on the 35 example products since 29 December 2026; real products need their own.
 
 ### Gift boxes
 
@@ -87,7 +87,15 @@ Decision: go ahead / not now / no
 - **Why:** the owner wants the range to feel premium and ready to give.
 - **Limits:** [box cost for each item] must be added to the prices. Customers must receive the box they are shown.
 - **How we will know:** real boxes are chosen, costed and photographed before anything is sold.
-- **Decision:** designs shown on the example products only. Each matches its product's colours.
+- **Decision:** designs shown on the example products only, live since 29 December 2026. Each matches its product's colours.
+
+### Red velvet and gold
+
+- **What we want:** deep red velvet, gold buttons and a gold shop name on every page, in place of the plain white design.
+- **Why:** [owner's reason].
+- **Limits:** products stay on a light background so their colours look true. Text stays easy to read. Moving effects stop for people who ask for less motion.
+- **How we will know:** a visitor can still say what we sell within five seconds.
+- **Decision:** go ahead. Live since 29 December 2026. See the [website design guide](website-design-guide.md).
 
 ### Products from a spreadsheet
 
