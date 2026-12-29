@@ -1,0 +1,37 @@
+# Akriti (आकृति)
+
+**Live sample website: [akriti.thebeautifularchitecture.workers.dev](https://akriti.thebeautifularchitecture.workers.dev/)**
+
+This is my start-up business idea for a group of elders in my circle in Sydney: a small shop for jewellery, clothing, festival wear, T-shirts and bags, chosen piece by piece. Akriti means "form".
+
+[![The homepage: gold lettering and a swinging earring on red velvet](docs/images/website/home.webp)](https://akriti.thebeautifularchitecture.workers.dev/)
+
+> **This is a sample.** The business is not registered yet and orders are not open. The products, prices and photos are examples, not real stock.
+
+## Have a look
+
+| | |
+|---|---|
+| [![Five collections on red velvet](docs/images/website/collections.webp)](https://akriti.thebeautifularchitecture.workers.dev/)<br>**[Collections](https://akriti.thebeautifularchitecture.workers.dev/)** on the homepage | [![The shop page with filters and products](docs/images/website/shop.webp)](https://akriti.thebeautifularchitecture.workers.dev/shop/)<br>**[Shop](https://akriti.thebeautifularchitecture.workers.dev/shop/)**, with filters and search |
+| [![A product page for pearl-drop earrings](docs/images/website/product.webp)](https://akriti.thebeautifularchitecture.workers.dev/product/pearl-drop-earrings/)<br>**[A product](https://akriti.thebeautifularchitecture.workers.dev/product/pearl-drop-earrings/)** and the story behind it | [![The About us page](docs/images/website/about.webp)](https://akriti.thebeautifularchitecture.workers.dev/about/)<br>**[About us](https://akriti.thebeautifularchitecture.workers.dev/about/)** and how pieces are checked |
+
+On a phone:
+
+<img src="docs/images/website/phone.webp" alt="The homepage on a phone" width="260">
+
+## What works now
+
+- 35 example products, each with its own story, sizes and materials
+- Search, filters and a shopping bag
+- A care guide and a page for group orders
+
+## What is in this repository
+
+| Folder | What is in it |
+|---|---|
+| [web/](web/README.md) | The website (Next.js), and how to run it on your computer |
+| [docs/](docs/README.md) | The plan, design and business notes |
+| [docs/website-design-guide.md](docs/website-design-guide.md) | Colours, lettering and layout |
+| [docs/images/](docs/images/README.md) | Example photos and where they came from |
+
+The website updates by itself on Cloudflare when a change is merged into `main`.
