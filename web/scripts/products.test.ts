@@ -47,6 +47,12 @@ test("reads a write-up, and refuses half of one", () => {
   assert.deepEqual([without.problems, without.products[0].story], [[], undefined]);
 });
 
+test("reads the box photo, which needs a description", () => {
+  assert.ok(readSheet(csv(headings, row())).products[0].boxPhoto?.alt);
+  assert.match(problems({ "Box photo description": "" }), /Box photo description is empty/);
+  assert.match(readSheet(csv(headings, row({ Example: "No" }))).warnings.join(), /the box is a 3D design/);
+});
+
 test("skips products that are not ready to show", () => {
   const { products, problems } = readSheet(csv(headings, row(), row({ Code: "draft", Show: "No", Price: "" })));
   assert.deepEqual([products.length, problems.length], [1, 0]);

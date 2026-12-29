@@ -81,6 +81,14 @@ Decision: go ahead / not now / no
 - **How we will know:** every product has its own write-up, and the claims match the item.
 - **Decision:** preview first. Written for the 35 example products; real products need their own.
 
+### Gift boxes
+
+- **What we want:** every item comes in a premium box, shown with its photos.
+- **Why:** the owner wants the range to feel premium and ready to give.
+- **Limits:** [box cost for each item] must be added to the prices. Customers must receive the box they are shown.
+- **How we will know:** real boxes are chosen, costed and photographed before anything is sold.
+- **Decision:** designs shown on the example products only. Each matches its product's colours.
+
 ### Products from a spreadsheet
 
 - **What we want:** add a product or change a price without a developer.

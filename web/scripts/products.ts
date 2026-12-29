@@ -77,13 +77,20 @@ async function main() {
     }
   }
 
+  /** Many products share a box, so each box picture is saved once. */
+  const boxes = new Map<string, string>();
   const lines: string[] = [];
   const stories: Record<string, Story> = {};
-  for (const { photo, wornPhoto, trueSizePhoto, story, ...rest } of products) {
+  for (const { photo, wornPhoto, trueSizePhoto, boxPhoto, story, ...rest } of products) {
     if (story) stories[rest.slug] = story;
     const parts = [`photo: ${await prepare(rest.slug, "Photo", photo, true)}`];
     if (wornPhoto) parts.push(`wornPhoto: ${await prepare(rest.slug, "Worn photo", wornPhoto, false)}`);
     if (trueSizePhoto) parts.push(`trueSizePhoto: ${await prepare(rest.slug, "True size photo", trueSizePhoto, false)}`);
+    if (boxPhoto) {
+      const key = JSON.stringify(boxPhoto);
+      if (!boxes.has(key)) boxes.set(key, await prepare(`box-${boxes.size + 1}`, "Box photo", boxPhoto, false));
+      parts.push(`boxPhoto: ${boxes.get(key)}`);
+    }
     lines.push(`  { ...${JSON.stringify(rest)}, ${parts.join(", ")} },`);
   }
   if (problems.length) stop(problems);

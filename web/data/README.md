@@ -22,6 +22,7 @@
 | Headline, Who it is for, How it feels, What makes it special, How it flatters, The story behind it, When and where, Colours that go with it | The write-up on the product page. Optional, but fill in all eight or none. See "Writing the story" |
 | Photo, Photo description | The file name, and what the photo shows, for people who cannot see it |
 | Worn photo, True size photo | Optional, each with a description |
+| Box photo | Optional, with a description. Only for items that really come in the box shown. The example boxes are 3D designs, not real boxes, so replace them with photos of your own |
 | Choice name, Choices | Such as Size and `S; M; L`. Leave both empty if there is no choice |
 | Care | How to look after it |
 | Detail: … | One line each in the "Size and materials" table. Add a new column starting with `Detail: ` if you need another |

@@ -32,6 +32,8 @@ export type Product = {
   wornPhoto?: Photo;
   /** Photo cropped to the item, shown beside the measuring line. */
   trueSizePhoto?: Photo;
+  /** The box the item comes in. */
+  boxPhoto?: Photo;
   option?: { name: string; values: string[] };
   specs: [label: string, value: string][];
   care: string;
