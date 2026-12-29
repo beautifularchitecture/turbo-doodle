@@ -24,6 +24,7 @@ On a phone:
 - 35 example products, each with its own story, sizes and materials
 - Search, filters and a shopping bag
 - The shop name on the homepage in 12 spellings, from English and Hindi to Chinese, Arabic and Tamil
+- An AI stylist: say how you want to look or feel, and it suggests pieces from the shop
 - A care guide and a page for group orders
 
 ## What is in this repository
@@ -32,6 +33,7 @@ On a phone:
 |---|---|
 | [web/](web/README.md) | The website (Next.js), and how to run it on your computer |
 | [docs/](docs/README.md) | The plan, design and business notes |
+| [docs/stylist.md](docs/stylist.md) | The AI stylist: phases, technology and feeling tags |
 | [docs/website-design-guide.md](docs/website-design-guide.md) | Colours, lettering and layout |
 | [docs/images/](docs/images/README.md) | Example photos and where they came from |
 

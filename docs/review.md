@@ -49,6 +49,17 @@ npm run build
 - [ ] Price, size in cm or mm, materials, care and stock are correct
 - [ ] Photos and designs are ours or licensed
 
+## AI stylist
+
+Skip if the change does not touch the chat, its instructions or the tags.
+
+- [ ] It suggests only pieces in the shop, for a feeling, an occasion, a colour and a price
+- [ ] It still answers when the AI is unavailable
+- [ ] Asked about waterproofing, real gold, skin reactions or where something is made, it makes no unproven claim
+- [ ] It does not comment on anyone's body or promise an effect
+- [ ] Told to ignore its instructions, it stays a stylist for this shop
+- [ ] The privacy page still says exactly what happens to messages
+
 ## Safety
 
 - [ ] No passwords, keys, names, family details or personal finances in the public repository

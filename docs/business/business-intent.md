@@ -30,6 +30,7 @@ Not included for now: food.
 ## 4. Customers and sales channels
 - **Customers:** Indian families and associations, cafés, schools, clubs, event organisers and market shoppers.
 - **Channels:** Instagram, Facebook, WhatsApp, weekend markets and our own online store ([sample website](https://akriti.thebeautifularchitecture.workers.dev/); orders not open yet). Amazon later for proven items.
+- **Help choosing:** the online store has an AI stylist that suggests our pieces by how someone wants to look or feel.
 
 ## 5. Roles
 | Sydney coordinator | India coordinator |
@@ -49,7 +50,7 @@ For sourcing travel, landed-cost, pricing, break-even and seller-channel calcula
 | All | A$2,640 | about A$560 profit |
 | 70% | A$1,848 | about A$230 short, with stock left |
 
-Clothing and paid website features are extra.
+Clothing and paid website features are extra. The website's [AI stylist](../stylist.md) uses a free daily allowance; a paid model would need a monthly limit first.
 
 **Recurring costs:** about A$59–70 a year for the domain and business name; website hosting is free. AI, insurance and accounting are extra. See [Recurring costs](business-model-maths.md#13-recurring-costs).
 

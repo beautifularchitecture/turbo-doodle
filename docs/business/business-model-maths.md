@@ -213,7 +213,7 @@ AI is the largest known recurring cost. At full sale, the Vishu estimate is A$46
 | Cost | Starts when | Amount |
 |---|---|---|
 | Cloudflare Workers Paid | The site needs server code beyond the free allowance | From US$5 (about A$8) a month |
-| AI inside the website, such as a chat helper | We decide to build one | Pay per use; set a monthly limit. Price not confirmed |
+| AI stylist on the website | It passes the free allowance of 10,000 neurons a day, on the paid Workers plan above | US$0.011 for each extra 1,000 neurons, or about 25 replies by our estimate; set a monthly limit. See [stylist](../stylist.md) |
 | Online card payments (Stripe) | Checkout opens | No monthly fee; 1.65% + A$0.30 for each Australian card sale |
 
 The card fee is a cost per sale, not a recurring cost. On a A$15 sale it is about A$0.55, or 3.7%, which is more than the 2% used in the examples here and in the Vishu plan. Small online orders therefore earn a little less than shown.

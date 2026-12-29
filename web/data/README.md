@@ -17,6 +17,7 @@
 | Price | A number such as 15 or 15.50, in A$. TBC shows [price] |
 | Stock | Ready, Pre-order or Sold out |
 | Colour, Style, Occasion, Materials | From the lists in `lib/taxonomy.ts`. Put ; between two or more |
+| Feeling | What the piece can help someone feel or achieve, from the list in `../../docs/stylist.md`. Put ; between them. The stylist chat uses it; shoppers do not see it. Choose about 5 to 11, and only what the product page supports |
 | Short detail | One useful fact shown under the name |
 | Description | One or two sentences |
 | Headline, Who it is for, How it feels, What makes it special, Signs of fine work, How it is made, Types to know, How it flatters, The story behind it, When and where, Colours that go with it | The write-up on the product page. Optional, but fill in all eleven or none. See "Writing the story" |

@@ -2,7 +2,7 @@
 
 Live sample: https://akriti.thebeautifularchitecture.workers.dev/
 
-Static shop front built with Next.js. It has no server, payments or database yet.
+Static shop front built with Next.js, with one small piece of server code for the stylist chat. It has no payments or database yet.
 
 ```bash
 npm install
@@ -14,7 +14,7 @@ Then open http://localhost:3000.
 | Command | Does |
 |---|---|
 | `npm run build` | Creates the finished site in `out/` |
-| `npm run preview` | Serves `out/` locally |
+| `npm run preview` | Serves `out/` locally, without the chat's server code |
 | `npm run products` | Checks the product sheet. Also runs before `dev`, `build` and `typecheck` |
 | `npm run lint`, `npm run typecheck`, `npm test` | Checks the code |
 
@@ -24,6 +24,9 @@ Then open http://localhost:3000.
 - `scripts/`: checks the product sheet, prepares photos into `generated/`, and can read them from Google
 - `lib/products.ts`: the product type and shop sections
 - `lib/taxonomy.ts`: collections, types, subtypes and the tags products can use, from `../docs/shop-structure-plan.md`
+- `lib/feelings.ts`: the feeling tags and the everyday words that match them, from `../docs/stylist.md`
+- `stylist/`: the chat's server code. **Edit `instructions.txt` to change how it speaks.** `chat.ts` checks each message and reply, `agent.ts` is the model-and-tools loop, `model.ts` connects to the AI model, `search.ts` is its catalogue search
+- `components/Stylist.tsx`: the chat button and panel
 - `lib/search.ts`, `lib/filters.ts`: search and the filter panel
 - `lib/shopNames.ts`: the shop name in each language for the homepage panel, made by `scripts/shop-names.py`
 - `lib/story.ts`: the titles shown above each part of a product's story
@@ -37,7 +40,7 @@ The bag is saved in the visitor's browser. Its order request form is closed unti
 
 ## Hosting
 
-Cloudflare builds and deploys `main` with these project settings: root directory `web`, build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to serve `out/`. Its `name` must match the Cloudflare project name.
+Cloudflare builds and deploys `main` with these project settings: root directory `web`, build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to serve `out/`, to send `/api/` requests to `stylist/worker.ts`, and which AI model to use (`STYLIST_MODEL`). Its `name` must match the Cloudflare project name.
 
 ## Before launch
 

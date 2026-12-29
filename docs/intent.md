@@ -105,6 +105,14 @@ Decision: go ahead / not now / no
 - **How we will know:** a fluent reader confirms each spelling, and visitors notice their own language.
 - **Decision:** go ahead. The menu bar and footer show only "Akriti", so no one language stands out on every page.
 
+### AI stylist
+
+- **What we want:** a chat that finds pieces by how someone wants to look or feel, such as taller, calm, confident or festive.
+- **Why:** people often know the feeling they want, not the name of the item. It is like asking a helpful person in a shop.
+- **Limits:** free to run. Suggests only our own pieces. No sign-in and no saved chats at first. Honest, kind and never promises an effect.
+- **How we will know:** visitors open the pieces it suggests, and every suggestion is really in the shop.
+- **Decision:** go ahead with phase 1, the chat. Phase 2 adds the bag, order requests and a dummy invoice; phase 3 accounts; phase 4 a stronger model. See the [stylist plan](stylist.md).
+
 ### Products from a spreadsheet
 
 - **What we want:** add a product or change a price without a developer.
