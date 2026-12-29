@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 const vertex = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
 
-// Ivory silk: soft folds from layered waves, lit from the upper left. The pointer presses into the cloth.
+// Red velvet: soft folds from layered waves, lit from the upper left. The pointer presses into the cloth.
 const fragment = `
 precision highp float;
 uniform vec2 size;
@@ -42,7 +42,7 @@ void main() {
   vec3 light = normalize(vec3(-0.45, 0.65, 0.75));
   float diffuse = clamp(dot(n, light), 0.0, 1.0);
   float shine = pow(clamp(dot(n, normalize(light + vec3(0.0, 0.0, 1.0))), 0.0, 1.0), 26.0);
-  vec3 shade = mix(vec3(0.937, 0.898, 0.827), vec3(0.996, 0.988, 0.969), smoothstep(0.1, 0.9, diffuse));
+  vec3 shade = mix(vec3(0.17, 0.014, 0.04), vec3(0.5, 0.065, 0.13), smoothstep(0.1, 0.9, diffuse));
   gl_FragColor = vec4(min(shade + shine * 0.07, 1.0), 1.0);
 }`;
 
@@ -53,7 +53,7 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   return shader;
 }
 
-/** Moving silk behind the homepage. A still photo of silk shows underneath if WebGL is unavailable. */
+/** Moving red velvet behind the top of the homepage. A still photo of cloth, tinted red, shows underneath if WebGL is unavailable. */
 export function SilkBackground() {
   const ref = useRef<HTMLCanvasElement>(null);
 
