@@ -103,7 +103,7 @@ Decision: go ahead / not now / no
 - **Why:** the owner wants everyone in Sydney to feel considered, not only people who read Hindi.
 - **Limits:** calm fades, free fonts, and no movement for people who ask for less.
 - **How we will know:** a fluent reader confirms each spelling, and visitors notice their own language.
-- **Decision:** built. It goes live when its pull request is merged. The menu bar and footer still show the Hindi and English names.
+- **Decision:** go ahead. The menu bar and footer show only "Akriti", so no one language stands out on every page.
 
 ### Products from a spreadsheet
 

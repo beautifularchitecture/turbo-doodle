@@ -1,4 +1,4 @@
-# Akriti (आकृति)
+# Akriti
 
 **Live sample website: [akriti.thebeautifularchitecture.workers.dev](https://akriti.thebeautifularchitecture.workers.dev/)**
 

@@ -97,8 +97,8 @@ The products bring the strong colour. The page should not compete with them.
 
 | Role | Font | Why |
 |---|---|---|
-| Shop name in Hindi only (आकृति), with "Akriti" beside it in Cormorant Garamond semi-bold (600) | **Amita** | Brush-like letters with an Indian character |
-| Shop name in other languages, homepage panel only | **Noto Serif**, **Noto Naskh Arabic** and **Noto Nastaliq Urdu**, saved as shapes; Cormorant Garamond for English | Free to use, and one suits each script |
+| Shop name in the menu bar and footer: "Akriti" only | **Cormorant Garamond** semi-bold (600) | Matches the headings, and everyone can read it |
+| Shop name in other languages, homepage panel only | **Amita** for Hindi, **Noto Serif**, **Noto Naskh Arabic** and **Noto Nastaliq Urdu**, saved as shapes; Cormorant Garamond for English | Free to use, and one suits each script |
 | Headings | **Cormorant Garamond** | Light, graceful and calm at large sizes |
 | Everything else | **Figtree** | Clear on phones, friendly, easy to read in forms |
 
@@ -542,7 +542,6 @@ The main values, copied from `web/app/globals.css`. If they differ, that file is
 
   --gold: linear-gradient(135deg, #F0DBA3, #D8B66A 55%, #C39A4B);
 
-  --font-name: "Amita", "Cormorant Garamond", Georgia, serif;
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Figtree Variable", Arial, sans-serif;
 
