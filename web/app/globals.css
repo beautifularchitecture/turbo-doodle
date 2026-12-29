@@ -352,6 +352,14 @@ main > .example-note { margin-bottom: 16px; }
 .product-info details[open] summary::after { transform: rotate(45deg); }
 .product-info details p { padding-bottom: 22px; }
 
+.story { padding-top: var(--section); }
+.story h2 { max-width: 16em; margin: 0 auto clamp(32px, 5vw, 60px); font-size: clamp(2.125rem, 4.4vw, 3.5rem); line-height: 1.1; text-align: center; text-wrap: balance; }
+.story-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(28px, 4vw, 48px) 7vw; max-width: 1080px; margin-inline: auto; }
+.story-parts > div { padding-top: 22px; border-top: 1px solid var(--hairline); }
+/* Seven parts: the last one fills the row, so no gap is left beside it. */
+.story-parts > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.story-parts h3 { margin-bottom: 10px; font: 500 1.625rem/1.2 var(--font-heading); }
+
 /* Reading pages and bag */
 .reading { padding-block: clamp(36px, 5vw, 68px) var(--section); }
 .reading > * { max-width: 680px; }

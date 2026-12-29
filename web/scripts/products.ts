@@ -5,6 +5,7 @@ import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promi
 import path from "node:path";
 import sharp from "sharp";
 import { googleDrive } from "./google.ts";
+import type { Story } from "../lib/story.ts";
 import { type NamedPhoto, readSheet } from "./sheet.ts";
 
 const root = path.join(import.meta.dirname, "..");
@@ -77,7 +78,9 @@ async function main() {
   }
 
   const lines: string[] = [];
-  for (const { photo, wornPhoto, trueSizePhoto, ...rest } of products) {
+  const stories: Record<string, Story> = {};
+  for (const { photo, wornPhoto, trueSizePhoto, story, ...rest } of products) {
+    if (story) stories[rest.slug] = story;
     const parts = [`photo: ${await prepare(rest.slug, "Photo", photo, true)}`];
     if (wornPhoto) parts.push(`wornPhoto: ${await prepare(rest.slug, "Worn photo", wornPhoto, false)}`);
     if (trueSizePhoto) parts.push(`trueSizePhoto: ${await prepare(rest.slug, "True size photo", trueSizePhoto, false)}`);
@@ -88,6 +91,11 @@ async function main() {
   await writeFile(
     path.join(out, "products.ts"),
     `// Made by scripts/products.ts. Do not edit; change the product sheet instead.\nimport type { Product } from "@/lib/products";\n${imports.join("\n")}\n\nexport const products: Product[] = [\n${lines.join("\n")}\n];\n`,
+  );
+  // Kept apart so that pages listing many products do not download every write-up.
+  await writeFile(
+    path.join(out, "stories.ts"),
+    `// Made by scripts/products.ts. Do not edit; change the product sheet instead.\nimport type { Story } from "@/lib/story";\n\nexport const stories: Record<string, Story> = ${JSON.stringify(stories, null, 2)};\n`,
   );
   const shown = warnings.slice(0, 5);
   if (warnings.length) console.warn(`${warnings.length} things to check before customers see this:\n${shown.map((w) => `  - ${w}`).join("\n")}${warnings.length > 5 ? `\n  - and ${warnings.length - 5} more` : ""}`);

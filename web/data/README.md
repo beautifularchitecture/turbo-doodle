@@ -19,6 +19,7 @@
 | Colour, Style, Occasion, Materials | From the lists in `lib/taxonomy.ts`. Put ; between two or more |
 | Short detail | One useful fact shown under the name |
 | Description | One or two sentences |
+| Headline, Who it is for, How it feels, What makes it special, How it flatters, The story behind it, When and where, Colours that go with it | The write-up on the product page. Optional, but fill in all eight or none. See "Writing the story" |
 | Photo, Photo description | The file name, and what the photo shows, for people who cannot see it |
 | Worn photo, True size photo | Optional, each with a description |
 | Choice name, Choices | Such as Size and `S; M; L`. Leave both empty if there is no choice |
@@ -26,6 +27,14 @@
 | Detail: … | One line each in the "Size and materials" table. Add a new column starting with `Detail: ` if you need another |
 
 Leave Materials empty unless the supplier confirmed it in writing.
+
+## Writing the story
+
+- Two to four short sentences for each part. Describe the real item, so no two products read the same.
+- Feelings and flattering effects are fine as "can" or "helps". Do not promise them.
+- Do not say one of a kind, limited or handmade unless it is true of that item.
+- Check history in a reliable source. Many popular jewellery stories are repeated without evidence; leave those out. Do not name other fashion brands.
+- Real products need their own write-up. Rewrite the example text to match the new item.
 
 ## Photos
 

@@ -73,6 +73,14 @@ Decision: go ahead / not now / no
 - **How we will know:** a test order arrives by email with the right items, total and contact details.
 - **Decision:** build a preview first. Opening it is a separate decision.
 
+### Product stories
+
+- **What we want:** each product page says who the item is for, how it feels, what makes it special, how it flatters, the history of the style, when and where to use it, and which colours go with it.
+- **Why:** the owner wants every item to feel special, and to give shoppers reasons to choose it.
+- **Limits:** true statements only. No "one of a kind", "handmade" or promised effects without proof.
+- **How we will know:** every product has its own write-up, and the claims match the item.
+- **Decision:** preview first. Written for the 35 example products; real products need their own.
+
 ### Products from a spreadsheet
 
 - **What we want:** add a product or change a price without a developer.
