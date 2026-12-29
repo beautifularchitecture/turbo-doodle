@@ -22,6 +22,7 @@ Merging to `main` changes the live site, so merge only what is ready.
 | Root directory | `web` |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
+| Set by `web/wrangler.jsonc` | The site files, the stylist chat, its AI model and its message limit. Nothing to set in the dashboard |
 
 ## If something goes wrong
 
@@ -31,6 +32,9 @@ Merging to `main` changes the live site, so merge only what is ready.
 | `main` build failed | The old site stays live. Read the build log and fix the cause |
 | Build says the product sheet has problems | Fix the rows it lists, then build again |
 | Branch build failed, `main` is fine | Known issue: every branch build has failed since Cloudflare was connected. The live site is not affected. Read a log to find the cause, or turn off branch builds |
+| Stylist only gives plain matches | The AI is unavailable or its free daily allowance is used up. It resets at midnight UTC. Check Workers AI in the Cloudflare dashboard |
+| Stylist says something wrong | Change `web/stylist/instructions.txt` or the product's tags. To hide the chat at once, set `stylistOpen` to `false` in `web/lib/site.ts` |
+| Pages look broken in the first minute after a deploy | Wait a minute and refresh. Cloudflare is still copying the new files |
 | Old version still shows | Refresh, or open a private window |
 
 ## Before the first public launch

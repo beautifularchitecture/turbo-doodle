@@ -1,3 +1,4 @@
+import { feelings } from "../lib/feelings.ts";
 import type { Story } from "../lib/story.ts";
 import { collections, type Section, tags } from "../lib/taxonomy.ts";
 
@@ -9,6 +10,8 @@ export type Row = {
   colour: string[];
   style: string[];
   occasion: string[];
+  /** For the stylist chat only. */
+  feeling: string[];
   material?: string[];
   detail: string;
   priceCents: number | null;
@@ -38,7 +41,7 @@ const STORY = ["Who it is for", "How it feels", "What makes it special", "Signs 
 /** One more part of the write-up, for items with a festival or family custom behind them. */
 const TRADITION = "The tradition it belongs to";
 /** Columns a sheet can leave out. */
-const OPTIONAL = ["Box photo", "Box photo description", HEADLINE, ...STORY, TRADITION];
+const OPTIONAL = ["Feeling", "Box photo", "Box photo description", HEADLINE, ...STORY, TRADITION];
 const DETAIL = "detail: ";
 const STOCK: Record<string, string> = { ready: "ready", "pre-order": "pre-order", "sold out": "sold-out" };
 const same = (a: string, b: string) => a.toLowerCase().replaceAll("’", "'") === b.toLowerCase().replaceAll("’", "'");
@@ -167,6 +170,9 @@ export function readSheet(text: string) {
     if (claim) warnings.push(`Row ${i + 2} (${code}): "${claim[0]}" needs written proof. Check "Claims to be careful with" in the product guide.`);
     if (customerText.includes("[") || priceCents === null) warnings.push(`Row ${i + 2} (${code}): has a price or [bracket] still to fill in.`);
 
+    const feeling = chosen("Feeling", feelings.map((f) => f.name));
+    if (!feeling.length) warnings.push(`Row ${i + 2} (${code}): Feeling is empty, so the stylist chat will rarely suggest it.`);
+
     if (example !== "yes" && get("Box photo") === `box-${code}.webp`) {
       warnings.push(`Row ${i + 2} (${code}): the box is a 3D design. Use a photo of the real box, or leave Box photo empty.`);
     }
@@ -178,6 +184,7 @@ export function readSheet(text: string) {
       colour: chosen("Colour", tags.colour),
       style: chosen("Style", tags.style),
       occasion: chosen("Occasion", tags.occasion),
+      feeling,
       ...(material.length && { material }),
       detail: needed("Short detail"),
       priceCents,

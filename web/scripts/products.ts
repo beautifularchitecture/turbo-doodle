@@ -6,6 +6,7 @@ import path from "node:path";
 import sharp from "sharp";
 import { googleDrive } from "./google.ts";
 import type { Story } from "../lib/story.ts";
+import type { Piece } from "../stylist/search.ts";
 import { type NamedPhoto, readSheet } from "./sheet.ts";
 
 const root = path.join(import.meta.dirname, "..");
@@ -81,7 +82,14 @@ async function main() {
   const boxes = new Map<string, string>();
   const lines: string[] = [];
   const stories: Record<string, Story> = {};
-  for (const { photo, wornPhoto, trueSizePhoto, boxPhoto, story, ...rest } of products) {
+  const catalogue: Piece[] = [];
+  for (const { photo, wornPhoto, trueSizePhoto, boxPhoto, story, feeling, ...rest } of products) {
+    const { slug, name, path, colour, style, occasion, material, priceCents, stock, detail, description, option } = rest;
+    const about = (title: string) => story?.parts.find(([t]) => t === title)?.[1];
+    catalogue.push({
+      slug, name, path, colour, style, occasion, feeling, material, priceCents, stock, detail, description, choices: option?.values,
+      flatters: about("How it flatters"), goesWith: about("Colours that go with it"),
+    });
     if (story) stories[rest.slug] = story;
     const parts = [`photo: ${await prepare(rest.slug, "Photo", photo, true)}`];
     if (wornPhoto) parts.push(`wornPhoto: ${await prepare(rest.slug, "Worn photo", wornPhoto, false)}`);
@@ -103,6 +111,11 @@ async function main() {
   await writeFile(
     path.join(out, "stories.ts"),
     `// Made by scripts/products.ts. Do not edit; change the product sheet instead.\nimport type { Story } from "@/lib/story";\n\nexport const stories: Record<string, Story> = ${JSON.stringify(stories, null, 2)};\n`,
+  );
+  // For the stylist chat on the server: no photos, and only what the product pages already say, plus the feeling tags.
+  await writeFile(
+    path.join(out, "catalogue.ts"),
+    `// Made by scripts/products.ts. Do not edit; change the product sheet instead.\nimport type { Piece } from "../stylist/search.ts";\n\nexport const catalogue: Piece[] = ${JSON.stringify(catalogue, null, 2)};\n`,
   );
   const shown = warnings.slice(0, 5);
   if (warnings.length) console.warn(`${warnings.length} things to check before customers see this:\n${shown.map((w) => `  - ${w}`).join("\n")}${warnings.length > 5 ? `\n  - and ${warnings.length - 5} more` : ""}`);

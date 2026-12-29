@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Planning documents for a small Sydney business selling India-made clothing, bags and fashion jewellery. The website code is in `web/` (Next.js static export; see `web/README.md`).
+Planning documents for a small Sydney business selling India-made clothing, bags and fashion jewellery. The website code is in `web/` (Next.js static export plus one Cloudflare Worker for the chat; see `web/README.md`).
 
 - `README.md`: the public front page, with the live link and screenshots in `docs/images/website/`. Retake them after a visible design change.
 - `docs/README.md`: start here. The lifecycle documents are `intent.md` (plan), `spec.md` (design), `plan.md` (build), `review.md` (test), `deploy.md` and `maintain.md`. For large changes, update them in that order; run `review.md` before every merge.
@@ -15,6 +15,7 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - `footwear-guide.md`: sourcing options in Jaipur, Ambala and Ambur, and the pre-order trial. Not on the website until samples pass.
 - `docs/images/jewellery/`: openly licensed example photos, not our stock. Keep the guide's photo credits in step with them.
 - `docs/shop-structure-plan.md`: collections, types, tags and search for the website shop. The working list is `web/lib/taxonomy.ts`.
+- `docs/stylist.md`: the AI stylist chat: phases, technology, safeguards and the feeling tags. The working tag list is `web/lib/feelings.ts`; keep the two in step. The copy rules below also apply to `web/stylist/instructions.txt` and the chat's replies.
 - `web/data/products.csv`: the shop's product sheet; see `web/data/README.md`. It is public, so never add costs, suppliers or customer details.
 - `web/`: run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build` after changes. Customer-facing copy rules below apply here too.
 - `docs/images/<product>/<type>/`: Pexels example photos, listed in `docs/images/sources.csv`. Not our stock. Read `docs/images/README.md` before using one.

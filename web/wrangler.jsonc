@@ -1,11 +1,19 @@
 {
-  // Cloudflare: serve the finished static site in out/. No server code.
+  // Cloudflare: serve the finished static site in out/, and answer the stylist chat at /api/.
   // "name" must match the project name in the Cloudflare dashboard.
   "name": "akriti",
   "compatibility_date": "2026-12-17",
+  "main": "./stylist/worker.ts",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": { "binding": "AI" },
+  // The AI model the stylist uses. See ../docs/stylist.md before changing it: some models cost money.
+  "vars": { "STYLIST_MODEL": "@cf/zai-org/glm-4.7-flash" },
+  // Messages from one connection each minute. Approximate, and counted separately in each Cloudflare location.
+  "ratelimits": [{ "name": "CHAT_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
 }

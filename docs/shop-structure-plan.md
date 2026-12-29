@@ -58,6 +58,7 @@ This lists what the site could hold, not what we will stock. Types with no produ
 | Material | Brass, alloy, cotton, linen, silk, jute, cane | All |
 | Style | Oxidised, kundan-style, temple-style, meenakari-style, beaded, block print, chikankari-style, embroidered, mirror work, printed, striped, woven, plain | All |
 | Occasion | Everyday, celebrations, wedding, Vishu, Onam, Navratri, Diwali | All |
+| Feeling | The 52 in [stylist.md](stylist.md#6-feeling-tags), such as elongating, calm, regal and giftable | All. Used by the stylist chat, not shown as a filter |
 | Size | [sizes stocked] | Clothing and T-shirts |
 | Availability | Ready to ship, pre-order, sold out | All |
 

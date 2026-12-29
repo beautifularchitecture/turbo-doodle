@@ -9,6 +9,7 @@ import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { QuerySync } from "@/components/QuerySync";
+import { Stylist } from "@/components/Stylist";
 import { Tilt } from "@/components/Tilt";
 import { site } from "@/lib/site";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="content">{children}</main>
         <Footer />
+        {site.stylistOpen && <Stylist />}
         <Tilt />
         <Suspense><QuerySync /></Suspense>
       </body>

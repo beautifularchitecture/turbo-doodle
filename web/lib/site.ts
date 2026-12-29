@@ -5,6 +5,8 @@ export const site = {
   contact: "[email or phone]",
   // From web3forms.com. It is made to be public. Orders stay closed while this is empty.
   orderFormKey: "",
+  // Set to false to hide the stylist chat.
+  stylistOpen: true,
 };
 
 /** Shows the order form without sending anything. For the owner's preview, never the live site. */

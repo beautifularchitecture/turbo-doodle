@@ -236,12 +236,14 @@ Help
   Delivery
   Returns
   Contact
+Privacy
 Bag
+Stylist chat (on every page)
 ```
 
 **Menu bar:** Shop, Group orders, Care guide, About, Search, Bag. Shop opens a panel of collections and types; Search opens a panel with suggestions. On phones the four page links sit on a second line, so no menu button is needed, and Search shows as an icon.
 
-**Footer:** full logo, collections, delivery, returns, care guide, contact and ABN.
+**Footer:** full logo, collections, delivery, returns, care guide, contact, privacy and ABN.
 
 **Not built yet:** festival edits (Vishu, Onam, Navratri, Diwali) and a care page for each product type. The site has no customer accounts.
 
@@ -410,6 +412,18 @@ Do not use fake countdowns, false low-stock messages, pre-ticked extras or hidde
 
 ---
 
+### AI stylist
+
+- **Button:** a dark velvet "Ask the stylist" button with gold text in the bottom right corner of every page. It is not gold, so "Add to bag" stays the one main button. On phones it sits above the "Add to bag" bar.
+- **Panel:** 400 px wide on a computer, so the shop stays in view; the full screen on a phone. A velvet top with the gold title, then the chat on Blush.
+- **Messages:** the visitor's on Deep Blush, to the right. The stylist's on white, to the left. Suggested pieces follow as small cards with a photo, name, detail and price.
+- **To start:** four example questions to tap, such as "I want to look taller".
+- **Always visible:** "AI stylist. It can make mistakes." with a link to the privacy page, and a way to clear the chat.
+- **Waiting:** "Looking through the collection…" in words. No sound, no pop-up and no opening by itself.
+- Works with a keyboard. Escape closes it.
+
+---
+
 ## 11. Group order page
 
 This page could be your strongest difference from other stores. It covers matching jewellery, festival wear, T-shirts and custom bags.
@@ -497,6 +511,8 @@ Clear, warm and unhurried. Sound like a helpful person at a market stall. Use sh
 | Sold out | "This piece is sold out." |
 | Wrong email or phone | "Enter an email like name@example.com, or a phone number with its area code." |
 | Order request not sent | "We could not confirm that your request was sent. Your bag and details are still here. Please try again." |
+| Stylist, first message | "Tell me how you would like to look or feel, or who it is for, and I will find a piece." |
+| Stylist cannot be reached | "I could not reply just now. Please try again, or browse the shop." |
 | Payment fails (not built yet) | "Payment did not go through. Check your card details or try another method." |
 
 Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof", "eco-friendly" and "handmade" unless you can support them.
@@ -612,7 +628,7 @@ The site is our own code in `web/`, saved as plain web pages and hosted free on 
 
 ## 18. Build order
 
-**Done:** Home, Shop, Product, Bag, Group orders, Care guide, About and Help, all with example content.
+**Done:** Home, Shop, Product, Bag, Group orders, Care guide, About, Help, Privacy and the stylist chat, all with example content.
 
 **Before launch:** follow "Now: ready to launch" in the [build plan](plan.md). Also ask five people to find a gift under [A$ amount], check its size and add it to the bag. Fix anything that makes them stop or ask for help.
 

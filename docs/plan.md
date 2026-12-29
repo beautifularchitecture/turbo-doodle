@@ -14,6 +14,7 @@
 | Product stories, gift box designs and a new About page | 29 December 2026 |
 | Red velvet and gold design on every page | 29 December 2026 |
 | Front page for the repository, with the live link and screenshots | 29 December 2026 |
+| AI stylist phase 1: chat, 52 feeling tags on every product, and a privacy page | 30 December 2026 |
 
 ## Now: ready to launch
 
@@ -30,7 +31,8 @@
 | Get quotes for boxes made to the 3D designs in `web/images/box-*.webp`, add the cost to each item, and photograph the real ones. Replace or remove the designs before selling | Owner, sellers | [ ] |
 | Decide whether to connect Google Sheets and Drive | Owner | [ ] |
 | Get a Web3Forms key for the email address that should receive orders | Owner | [ ] |
-| Write the privacy notice, naming the form service | Owner, Claude | [ ] |
+| Add order requests to the privacy page, naming the form service | Owner, Claude | [ ] |
+| Try the stylist with real questions, and check its daily use and the plan in the Cloudflare dashboard | Owner | [ ] |
 | Add the key, send a test order, then open order requests | Claude, owner | [ ] |
 | Replace example products and photos in the sheet | Owner, sellers | [ ] |
 | Raise the smallest type page to 4 products | Claude | [ ] |
@@ -39,6 +41,10 @@
 
 ## Next
 
+- AI stylist phase 2; see the [stylist plan](stylist.md#3-phase-2-shopping-and-dummy-invoice)
+  1. "Add to bag" on suggested pieces
+  2. Send the bag as an order request, once orders are open
+  3. A dummy invoice to view and print, with the ABN left as [ ]
 - Group order form that sends requests
 - Online payment
 - Own web address connected
@@ -46,6 +52,8 @@
 ## Later
 
 - Footwear collection, if the trial works
+- AI stylist phase 3: sign-in, favourites and saved tastes
+- AI stylist phase 4: a stronger paid model, only if the chat is popular
 - Festival pages and "New in"
 - Python backend for stock and orders
 
