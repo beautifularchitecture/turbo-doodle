@@ -33,30 +33,30 @@ export default function Home() {
         <HangingEarring />
       </section>
 
-      <div className="home-sheet">
-        <section className="section gutter">
-          <h2>Our collections</h2>
-          <div className="collections">
-            {sectionsIn("").map((c) => (
-              <Link key={c.slug} href={`/shop/${c.slug}/`} data-tilt className="rise">
-                <div className="tilt">
-                  <Image src={collectionPhotos[c.slug].src} alt={collectionPhotos[c.slug].alt} className="photo photo--collection" />
-                </div>
-                <h3 className="glass">{c.name}</h3>
-              </Link>
-            ))}
-          </div>
-        </section>
+      <section className="section home-collections gutter">
+        <h2>Our collections</h2>
+        <div className="collections">
+          {sectionsIn("").map((c) => (
+            <Link key={c.slug} href={`/shop/${c.slug}/`} data-tilt className="rise">
+              <div className="tilt">
+                <Image src={collectionPhotos[c.slug].src} alt={collectionPhotos[c.slug].alt} className="photo photo--collection" />
+              </div>
+              <h3 className="glass">{c.name}</h3>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-        <section className="festival gutter">
-          <Image src={skirt} alt="Orange skirt with a heavily embroidered border" className="photo" />
-          <div className="festival-text glass">
-            <h2>Celebrate as one</h2>
-            <p>Matching pieces for families, clubs and associations, arranged with care. Tell us the event, the date and how many you need.</p>
-            <Link href="/group-orders/" className="button">Request a group quote</Link>
-          </div>
-        </section>
+      <section className="festival gutter">
+        <Image src={skirt} alt="Orange skirt with a heavily embroidered border" className="photo" />
+        <div className="festival-text glass">
+          <h2>Celebrate as one</h2>
+          <p>Matching pieces for families, clubs and associations, arranged with care. Tell us the event, the date and how many you need.</p>
+          <Link href="/group-orders/" className="button">Request a group quote</Link>
+        </div>
+      </section>
 
+      <div className="home-light">
         <section className="section">
           <div className="section-head gutter">
             <h2>Newly chosen</h2>

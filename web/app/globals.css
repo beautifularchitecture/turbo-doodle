@@ -8,6 +8,7 @@
   --velvet-light: #7a1a2e;
   --velvet-dark: #430a17;
   --cream: #fbeed3;
+  --blush: #fbf1ea;
   --brass: #a98647;
   --gold-light: #f3dba4;
   --gold: linear-gradient(135deg, #f0dba3, #d8b66a 55%, #c39a4b);
@@ -196,9 +197,12 @@ select.pill:hover { background-color: var(--mist); }
 .measure-line { flex: none; width: 9px; border: 1px solid var(--brass); border-left: 0; }
 .measure { align-self: center; color: var(--stone); font-size: 0.9375rem; white-space: nowrap; }
 
-/* Homepage: red velvet at the top, then a white sheet that slides over it */
+/* Homepage: red velvet down to the festival photo, where it fades to a light blush */
 .home { position: relative; }
-.home-sheet { position: relative; padding-top: 1px; border-top: 2px solid var(--brass); border-radius: clamp(28px, 4vw, 52px) clamp(28px, 4vw, 52px) 0 0; background: var(--white); }
+.home-collections { padding-top: 24px; }
+.home-collections h2 { color: var(--gold-light); }
+.home-collections :focus-visible { outline-color: var(--cream); }
+.home-light { background: var(--blush); }
 body:has(.home) .header { background: rgb(255 252 245 / 0.94); }
 .silk { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; background: #86172c url("../images/silk-29415954.webp") center / cover; background-blend-mode: multiply; }
 .hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 4vw; margin-top: -76px; }
@@ -234,7 +238,11 @@ body:has(.home) .header { background: rgb(255 252 245 / 0.94); }
 .collections a { position: relative; display: block; color: var(--ink); text-decoration: none; }
 .collections a:nth-child(even) { translate: 0 clamp(28px, 4vw, 52px); }
 .collections h3 { position: absolute; inset: auto 12px 12px; padding: 13px 18px 15px; border-radius: 14px; font-size: clamp(1.3125rem, 1.75vw, 1.625rem); background: rgb(255 255 255 / 0.72); }
-.festival { position: relative; display: grid; align-items: end; margin-top: var(--section); }
+/* The middle colours keep the fade rosy; straight from red to blush looks grey */
+.festival {
+  position: relative; display: grid; align-items: end; padding-top: var(--section);
+  background: linear-gradient(transparent 30%, #7f1a2f 52%, #b04a5a 66%, #dd9a98 80%, #f3d5ca 91%, var(--blush));
+}
 .festival > * { grid-area: 1 / 1; }
 .festival .photo { height: clamp(480px, 58vw, 760px); border-radius: calc(var(--radius) * 1.4); object-position: 50% 40%; }
 .festival-text { z-index: 1; width: min(470px, 100% - 32px); margin: clamp(16px, 3vw, 40px); padding: clamp(28px, 3.4vw, 46px); border-radius: var(--radius); }
