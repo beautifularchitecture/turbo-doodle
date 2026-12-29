@@ -9,7 +9,7 @@
     "prebuild": "npm run -s products",
     "build": "next build",
     "preview": "npx --yes serve@14 out",
-    "test": "node --no-warnings --experimental-strip-types --test scripts/*.test.ts",
+    "test": "node --no-warnings --experimental-strip-types --test scripts/*.test.ts stylist/*.test.ts",
     "lint": "eslint .",
     "pretypecheck": "npm run -s products",
     "typecheck": "next typegen && tsc --noEmit"

@@ -28,6 +28,7 @@ export function Footer() {
             <Link href="/help/#returns">Returns</Link>
             <Link href="/care/">Care guide</Link>
             <Link href="/help/#contact">Contact</Link>
+            <Link href="/privacy/">Privacy</Link>
           </nav>
         </div>
       </div>
