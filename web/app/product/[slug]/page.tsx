@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { BuyBox } from "@/components/BuyBox";
+import { PageTop } from "@/components/PageTop";
 import { PhotoLens } from "@/components/PhotoLens";
 import { ProductCard } from "@/components/ProductCard";
 import { stories } from "@/generated/stories";
@@ -34,7 +35,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
-      <Breadcrumb path={product.path} current={product.name} />
+      <PageTop><Breadcrumb path={product.path} current={product.name} /></PageTop>
       <div className="product gutter">
         <div className="gallery">
           <PhotoLens src={product.photo.large} alt={product.photo.alt} />
