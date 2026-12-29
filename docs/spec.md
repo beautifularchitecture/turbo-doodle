@@ -8,7 +8,7 @@
 |---|---|
 | Home | Main message, collections, group orders, new arrivals |
 | Shop | A page for each collection, type and subtype, with filters, sorting and search |
-| Product | Photos with a magnifier, the gift box, options, materials, measurements and care, then a write-up: who it is for, how it feels, what makes it special, how it flatters, its story, when and where, and matching colours |
+| Product | Photos with a magnifier, the gift box, options, materials, measurements and care, then a write-up: who it is for, how it feels, what makes it special, signs of fine work, how it is made, types to know, how it flatters, its story, when and where, matching colours and, for some items, the tradition it belongs to |
 | Bag | Saves choices in the visitor's own browser. The order request form is built but closed |
 | Group orders | Explains how to ask for a quote |
 | Care guide, Help, About | Care, delivery, returns, contact, who we are and how we check each piece |

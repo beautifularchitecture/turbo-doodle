@@ -34,9 +34,11 @@ const COLUMNS = [
 ];
 /** The write-up on the product page, in the order it is shown. Optional, but a product has all of it or none. */
 const HEADLINE = "Headline";
-const STORY = ["Who it is for", "How it feels", "What makes it special", "How it flatters", "The story behind it", "When and where", "Colours that go with it"];
+const STORY = ["Who it is for", "How it feels", "What makes it special", "Signs of fine work", "How it is made", "Types to know", "How it flatters", "The story behind it", "When and where", "Colours that go with it"];
+/** One more part of the write-up, for items with a festival or family custom behind them. */
+const TRADITION = "The tradition it belongs to";
 /** Columns a sheet can leave out. */
-const OPTIONAL = ["Box photo", "Box photo description", HEADLINE, ...STORY];
+const OPTIONAL = ["Box photo", "Box photo description", HEADLINE, ...STORY, TRADITION];
 const DETAIL = "detail: ";
 const STOCK: Record<string, string> = { ready: "ready", "pre-order": "pre-order", "sold out": "sold-out" };
 const same = (a: string, b: string) => a.toLowerCase().replaceAll("’", "'") === b.toLowerCase().replaceAll("’", "'");
@@ -157,6 +159,7 @@ export function readSheet(text: string) {
     if (storyCells.length && storyCells.length <= STORY.length) {
       problem(`the write-up is only partly filled in. Add ${[HEADLINE, ...STORY].filter((name) => !get(name)).join(", ")}, or empty the rest.`);
     }
+    if (get(TRADITION) && !storyCells.length) problem(`${TRADITION} needs the rest of the write-up.`);
 
     const customerText = cells.filter((_, c) => !/photo$/i.test(headings[c])).join(" | ");
     if (/\bindian?\b/i.test(customerText)) problem('the website does not use the words "India" or "Indian".');
@@ -190,7 +193,7 @@ export function readSheet(text: string) {
       specs: headings.flatMap((h, c): [string, string][] =>
         h.toLowerCase().startsWith(DETAIL) && cells[c] ? [[h.slice(DETAIL.length).trim(), cells[c]]] : []),
       care: needed("Care"),
-      ...(storyCells.length && { story: { headline: get(HEADLINE), parts: STORY.map((name): [string, string] => [name, get(name)]) } }),
+      ...(storyCells.length && { story: { headline: get(HEADLINE), parts: [...STORY, TRADITION].filter(get).map((name): [string, string] => [name, get(name)]) } }),
     });
   });
   const examples = products.filter((p) => p.isExample).length;

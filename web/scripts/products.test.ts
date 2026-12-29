@@ -42,6 +42,9 @@ test("reads a write-up, and refuses half of one", () => {
   assert.equal(p.story?.headline, "A headline");
   assert.deepEqual(p.story?.parts.map(([title]) => title).slice(0, 2), ["Who it is for", "How it feels"]);
   assert.match(problems({ "How it flatters": "" }), /only partly filled in. Add How it flatters/);
+  assert.equal(p.story?.parts.length, 10);
+  const more = readSheet(csv(headings, row({ "The tradition it belongs to": "A custom" }))).products[0].story;
+  assert.deepEqual(more?.parts.at(-1), ["The tradition it belongs to", "A custom"]);
   const kept = headings.flatMap((h, i) => (p.story?.parts.some(([title]) => title === h) || h === "Headline" ? [] : [i]));
   const without = readSheet(csv(kept.map((i) => headings[i]), kept.map((i) => first[i])));
   assert.deepEqual([without.problems, without.products[0].story], [[], undefined]);

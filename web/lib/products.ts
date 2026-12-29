@@ -23,7 +23,7 @@ export type Product = {
   /** Price in Australian cents, or null until it is decided. */
   priceCents: number | null;
   stock: Stock;
-  /** Shown under "New arrivals" on the home page. */
+  /** Shown under "Newly chosen" on the home page. */
   isNew?: boolean;
   /** Made-up details, with a note to say so. */
   isExample?: boolean;

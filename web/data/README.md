@@ -19,9 +19,10 @@
 | Colour, Style, Occasion, Materials | From the lists in `lib/taxonomy.ts`. Put ; between two or more |
 | Short detail | One useful fact shown under the name |
 | Description | One or two sentences |
-| Headline, Who it is for, How it feels, What makes it special, How it flatters, The story behind it, When and where, Colours that go with it | The write-up on the product page. Optional, but fill in all eight or none. See "Writing the story" |
+| Headline, Who it is for, How it feels, What makes it special, Signs of fine work, How it is made, Types to know, How it flatters, The story behind it, When and where, Colours that go with it | The write-up on the product page. Optional, but fill in all eleven or none. See "Writing the story" |
 | Photo, Photo description | The file name, and what the photo shows, for people who cannot see it |
 | Worn photo, True size photo | Optional, each with a description |
+| The tradition it belongs to | Optional last part, for items with a festival or family custom behind them, such as Onakkodi. Leave an empty line to start a new paragraph |
 | Box photo | Optional, with a description. Only for items that really come in the box shown. The example boxes are 3D designs, not real boxes, so replace them with photos of your own |
 | Choice name, Choices | Such as Size and `S; M; L`. Leave both empty if there is no choice |
 | Care | How to look after it |
@@ -31,8 +32,11 @@ Leave Materials empty unless the supplier confirmed it in writing.
 
 ## Writing the story
 
+The website shows warmer titles than the column names, such as "The feeling" for How it feels. They are in `web/lib/story.ts`.
+
 - Two to four short sentences for each part. Describe the real item, so no two products read the same.
 - Feelings and flattering effects are fine as "can" or "helps". Do not promise them.
+- "How it is made" explains the craft in general. Say "traditionally" for steps this item may not have had, and never suggest handloom, hand painting or a protected place name unless the supplier has proved it.
 - Do not say one of a kind, limited or handmade unless it is true of that item.
 - Check history in a reliable source. Many popular jewellery stories are repeated without evidence; leave those out. Do not name other fashion brands.
 - Real products need their own write-up. Rewrite the example text to match the new item.
