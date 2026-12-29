@@ -14,7 +14,7 @@ For an online store in Sydney selling India-made jewellery, clothing, festival w
 
 The page is white, soft and unhurried. Large photos do the work. Everything else stays out of the way.
 
-The feeling should be **clean, elegant, peaceful and calm**. That comes from four things: generous white space, ivory and deep peacock green instead of bright colour, light serif headings, and photos taken in soft daylight.
+The feeling should be **clean, elegant, peaceful and calm**. That comes from four things: generous white space, one deep velvet red with soft gold instead of many bright colours, light serif headings, and photos taken in soft daylight.
 
 One feature makes the site memorable: a **fine measuring line beside the product**, showing its real size. It answers a real question: *how big is this on me?*
 
@@ -40,26 +40,28 @@ Use the line on the homepage close-up and on product pages. Do not use it as dec
 1. White is the main colour, not an empty space to fill.
 2. Photos are larger than text. Use real photos, never drawings or clip art.
 3. One main action per screen.
-4. Peacock green buttons and links mean "you can act on this".
+4. Velvet red or gold buttons, and red links, mean "you can act on this".
 5. If an element does not help someone choose or buy, remove it.
 
 ---
 
 ## 2. Colours
 
-Ivory, white and the deep peacock green of the logo, with thin lines of soft gold. Nothing is pure black.
+Deep velvet red and soft gold on white. The homepage opens on red velvet; shop and product pages stay light so products show their true colours. Nothing is pure black.
 
 | Name | Hex | Use | Contrast on white |
 |---|---|---|---|
 | Pure White | `#FFFFFF` | Page background, cards, checkout | n/a |
 | Ivory | `#F8F3E9` | Photo spaces, notes, selected background | n/a |
-| Peacock | `#12362D` | Main buttons, footer, text links | 13.2:1 |
-| Light Peacock | `#1D4A3E` | Selected items, button hover | 10.0:1 |
-| Cream | `#F6ECD8` | Text on Peacock; 11.3:1 | Not for white |
+| Velvet | `#5A0E1F` | Main buttons, text links | 13.8:1 |
+| Light Velvet | `#7A1A2E` | Selected items, button hover | 10.4:1 |
+| Dark Velvet | `#430A17` | Footer, text on gold buttons | 16.4:1 |
+| Cream | `#FBEED3` | Small text on Velvet; at least 7.5:1 | Not for white |
 | Warm Charcoal | `#23211C` | Headings, body text, prices | 16.1:1 |
 | Stone | `#645E52` | Secondary text | 6.4:1 |
 | Soft Gold | `#A98647` | Fine lines, button edges and large step numbers | 3.4:1 |
-| Light Gold | `#DCC188` | Small headings on Peacock | Not for white |
+| Light Gold | `#F3DBA4` | Headings and button text on Velvet; at least 5.7:1 | Not for white |
+| Gold fill | `#F0DBA3` to `#C39A4B` | The one button on the homepage velvet | Not for text |
 | Clay | `#9A4A3C` | Errors and sale prices only | 6.1:1 |
 
 **Supporting tints**
@@ -75,15 +77,15 @@ All text colours pass the WCAG AA level of 4.5:1 on white and Ivory. Soft Gold d
 
 ### Balance
 
-- About 80% white and Ivory
-- About 17% Peacock, Warm Charcoal and Stone
+- Shop and product pages: about 80% white and Ivory
+- About 17% Velvet, Warm Charcoal and Stone
 - About 3% gold and Clay
 
 The products bring the strong colour. The page should not compete with them.
 
 ### Avoid
 
-- Pure black, bright green, shiny gold gradients, and glitter effects
+- Pure black, bright green, gold gradients anywhere except the homepage button and name, and glitter effects
 - Mandala patterns behind text
 - Gold body text
 - More than one strong colour in the same section
@@ -142,9 +144,9 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 | Type | Look | Use |
 |---|---|---|
-| Primary | Peacock fill, fine gold edge, Cream text | One main action: "Add to bag" |
-| Secondary | White fill, gold outline, Peacock text | Second choice: "Request a group quote" |
-| Text link | Peacock, thin underline | Low-priority action: "View all" |
+| Primary | Velvet fill, fine gold edge, Light Gold text. On the homepage velvet: gold fill, Dark Velvet text | One main action: "Add to bag" |
+| Secondary | White fill, gold outline, Velvet text | Second choice: "Request a group quote" |
+| Text link | Velvet, thin underline | Low-priority action: "View all" |
 | Disabled | Ivory fill, Stone text, clear reason | "Sold out" |
 
 ### Exact style
@@ -153,7 +155,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 - Side padding: 34 px
 - Fully rounded ends (26 px radius)
 - Medium weight text, not bold
-- A flat colour and a light shadow on main buttons; no arrow
+- A soft velvet sheen and a light shadow on main buttons; no arrow
 - "Add to bag" is full width on phones
 
 ### States
@@ -192,7 +194,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 ### What makes it feel special
 
-1. **White silk:** slow-moving pale folds behind the homepage only. The pointer presses into the cloth.
+1. **Red velvet:** slow-moving folds behind the top of the homepage only. A white sheet with a gold edge slides over it. The pointer presses into the cloth.
 2. **Hanging earring:** one cut-out earring swings side to side, without turning, on a fine thread in front of a frosted glass panel holding the name आकृति. Its reflection copies its movement: soft in the panel, clear in the letters.
 3. **Staggered collections:** the second and fourth photos sit about 50 px lower than the others. Each photo tilts in 3D and its glass label floats above it.
 4. **Curved row:** new arrivals turn towards the shopper as they scroll sideways.
@@ -200,7 +202,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 ### Frosted glass rules
 
-- Use glass only over a photo or silk, where there is something to blur: menu bar, collection labels, festival panel, stock labels.
+- Use glass only over a photo or the velvet, where there is something to blur: menu bar, collection labels, festival panel, stock labels.
 - Text on glass is Soft Charcoal. Check it is easy to read over the darkest part of the photo.
 - Keep long text, prices and forms on plain white.
 
@@ -277,7 +279,7 @@ Only show a category once it has at least four products. The [shop structure pla
 +------------------------------------------------------------+
 ```
 
-Dotted areas are Ivory. The footer is Peacock with Cream text.
+Dotted areas are Ivory. The top of the homepage and the footer are Velvet with gold and Cream text.
 
 ### Order on phones
 
@@ -453,7 +455,7 @@ Check the AI tool's terms allow business use. Do not make an image of a real per
 **Movement**
 - The bag slides open in 250 ms.
 - Buttons change colour in 200 ms.
-- Tilt, swing and lens follow the shopper's pointer or finger. The silk and earring also drift gently.
+- Tilt, swing and lens follow the shopper's pointer or finger. The velvet and earring also drift gently.
 - Nothing flashes, bounces or gets in the way of buying.
 - Turn movement off for people who choose reduced motion on their device.
 
@@ -499,9 +501,11 @@ Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof", "eco-friendly" a
   --mist: #F8F3E9;
   --ink: #23211C;
   --stone: #645E52;
-  --peacock: #12362D;
-  --peacock-light: #1D4A3E;
-  --cream: #F6ECD8;
+  --velvet: #5A0E1F;
+  --velvet-light: #7A1A2E;
+  --velvet-dark: #430A17;
+  --cream: #FBEED3;
+  --gold-light: #F3DBA4;
   --brass: #A98647;
   --clay: #9A4A3C;
   --hairline: #EBE4D6;

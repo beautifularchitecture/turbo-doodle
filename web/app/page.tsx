@@ -33,53 +33,55 @@ export default function Home() {
         <HangingEarring />
       </section>
 
-      <section className="section gutter">
-        <h2>Our collections</h2>
-        <div className="collections">
-          {sectionsIn("").map((c) => (
-            <Link key={c.slug} href={`/shop/${c.slug}/`} data-tilt className="rise">
-              <div className="tilt">
-                <Image src={collectionPhotos[c.slug].src} alt={collectionPhotos[c.slug].alt} className="photo photo--collection" />
-              </div>
-              <h3 className="glass">{c.name}</h3>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="festival gutter">
-        <Image src={skirt} alt="Orange skirt with a heavily embroidered border" className="photo" />
-        <div className="festival-text glass">
-          <h2>Celebrate as one</h2>
-          <p>Matching pieces for families, clubs and associations, arranged with care. Tell us the event, the date and how many you need.</p>
-          <Link href="/group-orders/" className="button">Request a group quote</Link>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-head gutter">
-          <h2>Newly chosen</h2>
-          <Link href="/shop/" className="text-link">View all</Link>
-        </div>
-        <ul className="curve" aria-label="Newly chosen">
-          {products.filter((p) => p.isNew).map((p) => <li key={p.slug}><ProductCard product={p} /></li>)}
-        </ul>
-      </section>
-
-      <section className="section section--last gutter">
-        <div className="statement glass" data-tilt>
-          <div>
-            <h2>Beauty with nothing to hide</h2>
-            <p>Every piece measured. Every material named. You will know exactly what you are choosing before it is yours.</p>
-            <Link href="/care/" className="text-link">Read the care guide</Link>
+      <div className="home-sheet">
+        <section className="section gutter">
+          <h2>Our collections</h2>
+          <div className="collections">
+            {sectionsIn("").map((c) => (
+              <Link key={c.slug} href={`/shop/${c.slug}/`} data-tilt className="rise">
+                <div className="tilt">
+                  <Image src={collectionPhotos[c.slug].src} alt={collectionPhotos[c.slug].alt} className="photo photo--collection" />
+                </div>
+                <h3 className="glass">{c.name}</h3>
+              </Link>
+            ))}
           </div>
-          <div className="measured">
-            <Image src={earring} alt="One earring beside a line showing its length" />
-            <div className="measure-line" aria-hidden="true" />
-            <div className="measure">68 mm<br />14 g each</div>
+        </section>
+
+        <section className="festival gutter">
+          <Image src={skirt} alt="Orange skirt with a heavily embroidered border" className="photo" />
+          <div className="festival-text glass">
+            <h2>Celebrate as one</h2>
+            <p>Matching pieces for families, clubs and associations, arranged with care. Tell us the event, the date and how many you need.</p>
+            <Link href="/group-orders/" className="button">Request a group quote</Link>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section className="section">
+          <div className="section-head gutter">
+            <h2>Newly chosen</h2>
+            <Link href="/shop/" className="text-link">View all</Link>
+          </div>
+          <ul className="curve" aria-label="Newly chosen">
+            {products.filter((p) => p.isNew).map((p) => <li key={p.slug}><ProductCard product={p} /></li>)}
+          </ul>
+        </section>
+
+        <section className="section section--last gutter">
+          <div className="statement glass" data-tilt>
+            <div>
+              <h2>Beauty with nothing to hide</h2>
+              <p>Every piece measured. Every material named. You will know exactly what you are choosing before it is yours.</p>
+              <Link href="/care/" className="text-link">Read the care guide</Link>
+            </div>
+            <div className="measured">
+              <Image src={earring} alt="One earring beside a line showing its length" />
+              <div className="measure-line" aria-hidden="true" />
+              <div className="measure">68 mm<br />14 g each</div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
