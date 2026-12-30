@@ -18,7 +18,7 @@ Read `docs/accounts-and-orders.md` and `.github/instructions/shop.instructions.m
 | Stock counts | `web/shop/stock.ts` |
 | Emails | `web/shop/email.ts` |
 | Invoice | `web/components/Invoice.tsx`. It must not say "Tax invoice" while we are not registered for GST |
-| Sign-in | `web/shop/auth.ts` |
+| Sign-in | `web/shop/auth.ts`, and the page in `web/components/SignIn.tsx`. The name in the menu is in `web/components/Header.tsx` |
 | Admin page | See the `use-admin` skill |
 
 ## The database

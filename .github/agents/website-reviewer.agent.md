@@ -15,8 +15,9 @@ You review changes that someone else made. Do not edit files, commit, push or me
    - anything that limits Australian Consumer Law rights
    - the chat claiming to be a person, or a privacy page that no longer matches what happens
    - a price, total or person's identity taken from the browser, an address under `/api/admin/` that does not check who is asking, or an edited old migration
+   - a way to hide an honest bad review, or a gift card that expires, has fees or can be spent twice
    - pages that break at 320 px wide or with a keyboard
-   - documents the change makes wrong, including `docs/status.md`
+   - documents, skills or instructions the change makes wrong, including `docs/status.md`
 
 Report in plain language for an owner who is not technical:
 

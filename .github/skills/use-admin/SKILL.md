@@ -23,4 +23,19 @@ Read section 9 of `docs/accounts-and-orders.md` first. An AI helper cannot open 
 | Refund an online payment | "Orders", open it, "Refund in full" |
 | Let someone in, or remove them | The owner changes `ADMIN_EMAILS` in Cloudflare, and the Access list |
 
+## Someone cannot get in
+
+Check these in order. Ask for what the page says, never for the email address or a key.
+
+| What they see | What to do |
+|---|---|
+| "This page is for the people who run the shop" | They are not signed in. Open `/account/`, choose "Continue with Google", then "Shop admin" |
+| "(their email) cannot open this page" | That exact address is not in the `ADMIN_EMAILS` secret in Cloudflare, or the secret was saved but not deployed |
+| A Google page saying access is blocked | "Publish app" is not chosen in Google yet, so add them as a test user |
+| A Cloudflare page | The Access list is missing their address |
+
+`/api/shop` on the live site shows `"messages":true` once Google sign-in and `ADMIN_EMAILS` are both saved.
+
+## Change the page
+
 To change the page itself, edit `web/shop/admin.ts` and `web/components/Admin*.tsx`, then follow the `change-shop` skill. Checks on products belong in `web/scripts/sheet.ts`, because the form, the spreadsheet and the build all use it.

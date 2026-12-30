@@ -1,4 +1,4 @@
-/** Fails when a page, setting, admin tab or payment event is missing from the documents, or a link in them is broken. */
+/** Fails when a page, setting, admin tab or payment event is missing from the documents, or when a document, skill, agent or rule points to something that does not exist. */
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -42,4 +42,25 @@ test("every link between documents works", () => {
       return !headings.includes(heading);
     }).map((link) => `${file}: ${link}`));
   assert.deepEqual(broken, []);
+});
+
+test("the rules for Copilot and Claude name only files and commands that exist", () => {
+  const commands = Object.keys(JSON.parse(read("web/package.json")).scripts);
+  const wrong = ["AGENTS.md", "CLAUDE.md", "docs/status.md", ...files(".github")].flatMap((file) => {
+    const text = read(file);
+    const paths = [...text.matchAll(/`((?:web|docs|\.github)\/[\w./-]*\w\.\w+)`/g)].map((m) => m[1]).filter((p) => !existsSync(path.join(root, p)));
+    const scripts = [...text.matchAll(/npm run (?:-s )?([\w:-]+)/g)].map((m) => m[1]).filter((c) => !commands.includes(c));
+    const skills = [...text.matchAll(/`([\w-]+)` skill/g)].map((m) => m[1]).filter((s) => !existsSync(path.join(root, `.github/skills/${s}/SKILL.md`)));
+    return [...paths, ...scripts, ...skills].map((name) => `${file}: ${name}`);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test("every skill and agent says when to use it", () => {
+  const helpers = files(".github").filter((f) => /SKILL\.md$|\.agent\.md$/.test(f));
+  const unclear = helpers.filter((f) => {
+    const name = read(f).match(/^---\nname: ([\w-]+)\ndescription: .{30,}\n/)?.[1];
+    return !name || !f.includes(name);
+  });
+  assert.deepEqual(unclear, []);
 });
