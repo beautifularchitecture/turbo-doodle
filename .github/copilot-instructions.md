@@ -1,0 +1,36 @@
+# Akriti website
+
+A small shop for jewellery, clothing, festival wear, T-shirts and bags in Sydney. `AGENTS.md` is the full list of rules; read it before a large change. If the two differ, follow `AGENTS.md`.
+
+## Where things are
+
+- `web/`: the website. Next.js static export, React and TypeScript, hosted on Cloudflare. See `web/README.md`.
+- `web/data/products.csv`: every product. See `web/data/README.md`.
+- `web/stylist/`: the server code for the AI stylist chat, a Cloudflare Worker. See `docs/stylist.md`.
+- `docs/`: the plan, design and business notes. Start at `docs/README.md`.
+
+## After changing `web/`
+
+Run these in `web/`, in this order. All must pass.
+
+```bash
+npm ci
+npm test
+npm run lint
+npm run build
+npm run typecheck
+```
+
+For a visible change, also look at it at 320, 390 and 1280 px wide.
+
+## Always
+
+- Merging to `main` changes the live site. Use a branch and a pull request, and never merge without the owner's approval.
+- The repository is public: no keys, suppliers, costs, customer details or personal details of the people behind the business.
+- Use Australian English, A$ and metric units, in short plain sentences.
+- Text in [square brackets] is not decided yet. Do not invent it.
+- Do not use the words "India" or "Indian" on the website.
+- Make no unproven claims, such as hypoallergenic, waterproof, tarnish-proof, handmade or real gold. Say a piece "can" or "helps to" do something, never that it will.
+- Nothing may limit Australian Consumer Law rights.
+- Keep the design calm: one main gold button in each view, no pop-ups, no fake urgency.
+- Update a document in `docs/` if your change makes it wrong.

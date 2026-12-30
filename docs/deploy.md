@@ -6,9 +6,10 @@
 
 1. Finish [review.md](review.md).
 2. Open a pull request from the branch to `main`.
-3. The owner approves the merge.
-4. Cloudflare builds `main` and updates the live site, usually in about a minute.
-5. Open the live site, refresh, and check the page that changed.
+3. Wait for the "Check website" result on the pull request to pass.
+4. The owner approves the merge.
+5. Cloudflare builds `main` and updates the live site, usually in about a minute.
+6. Open the live site, refresh, and check the page that changed.
 
 Merging to `main` changes the live site, so merge only what is ready.
 

@@ -4,7 +4,7 @@
 
 ## Automatic checks
 
-Run in `web/`. All must pass.
+GitHub runs these on every pull request that changes `web/`. To run them yourself, use these in `web/`. All must pass.
 
 ```bash
 npm run products

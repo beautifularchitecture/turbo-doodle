@@ -47,6 +47,7 @@ Products are examples with made-up prices and details. The shop and product page
 
 ## AI stylist
 
+- The stylist is an AI called Akriti, with an AI-made portrait in the bottom right corner of every page. Clicking her opens the chat. The chat always says she is an AI.
 - Phase 1 is a chat only. It cannot take an order, a payment or personal details.
 - It suggests pieces found by our own search of the product sheet, up to three at a time, and leaves out sold-out pieces.
 - Each product has feeling tags, such as Elongating, Calm or Giftable. The full list of 52 is in [stylist.md](stylist.md#6-feeling-tags).

@@ -2,7 +2,8 @@
 
 Planning documents for a small Sydney business selling India-made clothing, bags and fashion jewellery. The website code is in `web/` (Next.js static export plus one Cloudflare Worker for the chat; see `web/README.md`).
 
-- `README.md`: the public front page, with the live link and screenshots in `docs/images/website/`. Retake them after a visible design change.
+- `.github/`: short rules, skills and a reviewer for GitHub Copilot, and the checks that run on every pull request. This file is the main list of rules; keep `.github/copilot-instructions.md` in step with it. How to use them: `docs/maintain.md`.
+- `README.md`: the public front page, with the live link and screenshots in `docs/images/website/`. Retake them after a visible design change with `web/scripts/screenshots.mjs`.
 - `docs/README.md`: start here. The lifecycle documents are `intent.md` (plan), `spec.md` (design), `plan.md` (build), `review.md` (test), `deploy.md` and `maintain.md`. For large changes, update them in that order; run `review.md` before every merge.
 - `docs/business/`: internal planning documents, not website copy. The next four entries are in it.
 - `business-intent.md`: scope, roles (a Sydney coordinator and an India coordinator), costs, plan, open decisions.
@@ -21,6 +22,13 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - `docs/images/<product>/<type>/`: Pexels example photos, listed in `docs/images/sources.csv`. Not our stock. Read `docs/images/README.md` before using one.
 - `docs/images/brand/`: the Akriti logo supplied by the owner. The website versions are `web/images/logo*.webp`, `web/app/icon.png` and `web/app/apple-icon.png`.
 - Photos directly inside `docs/images/` product folders, other than jewellery, have no recorded source or licence. Do not publish them until credited.
+
+## Working safely
+
+- Merging to `main` changes the live site. Work on a branch and open a pull request. Merge only when the owner says so.
+- The repository is public. Never commit keys, passwords, supplier details, costs, customer details, or the names or personal details of the people behind the business. The chat's AI needs no key.
+- Use Node.js 22 or later. Run `npm ci` in `web/` first.
+- Do not start a planned phase or feature unless the owner asks for it.
 
 ## Editing rules
 
