@@ -133,9 +133,9 @@ test("a gift card can pay for everything, or leave enough for Stripe to take", (
 }));
 
 test("a gift card is bought, emailed once and refunded only if unused", () => withStripe(async (asked, stripe) => {
-  const { shop, guest, boss, buy, paid, left } = await start(PAY);
+  const { shop, guest, boss, buy, news, paid, left } = await start(PAY);
   const id = newId();
-  const ask = (more = {}) => guest.go("POST", "/api/gift-cards", { requestId: id, cents: 5000, name: "Test Person", email: "me@example.com", ...more });
+  const ask = (more = {}) => guest.go("POST", "/api/gift-cards", { requestId: id, cents: 1500, name: "Test Person", email: "me@example.com", ...more });
   assert.equal((await ask({ cents: 1 })).status, 400);
   assert.equal((await ask()).body.payUrl, "https://checkout.stripe.com/pay");
   await ask();
@@ -144,8 +144,8 @@ test("a gift card is bought, emailed once and refunded only if unused", () => wi
   assert.equal((await boss.go("GET", "/api/admin/offers")).body.giftCards.length, 0, "not a card until it is paid");
   await paid(reference, 100);
   assert.equal(shop.sent.length, 0);
-  await paid(reference, 5000);
-  await paid(reference, 5000);
+  await paid(reference, 1500);
+  await paid(reference, 1500);
   assert.equal(shop.sent.length, 1);
   assert.equal(shop.sent[0].to, "me@example.com");
   assert.match(shop.sent[0].text, /does not expire/);
@@ -153,15 +153,15 @@ test("a gift card is bought, emailed once and refunded only if unused", () => wi
   const spent = (await buy([code])).body.order;
   const refund = () => boss.go("POST", `/api/admin/gift-cards/${reference}/refund`, {});
   assert.equal((await refund()).status, 400, "part of it is spent");
-  await boss.go("PUT", `/api/admin/orders/${spent.reference}`, { status: "cancelled" });
-  assert.equal(left(), 5000);
+  await news("checkout.session.expired", { client_reference_id: spent.reference });
+  assert.equal(left(), 1500);
   stripe.working = false;
   await assert.rejects(refund());
-  assert.equal(left(), 5000, "a refund that failed leaves the card as it was");
+  assert.equal(left(), 1500, "a refund that failed leaves the card as it was");
   stripe.working = true;
   assert.equal((await refund()).status, 200);
   assert.equal((await buy([code])).status, 400);
-  assert.equal((await makeShop().browser().go("POST", "/api/gift-cards", { requestId: id, cents: 5000, name: "A", email: "a@example.com" })).status, 503, "closed without online payment");
+  assert.equal((await makeShop().browser().go("POST", "/api/gift-cards", { requestId: id, cents: 1500, name: "A", email: "a@example.com" })).status, 503, "closed without online payment");
 }));
 
 test("only people who were sent a piece can review it, and bad reviews stay", async () => {

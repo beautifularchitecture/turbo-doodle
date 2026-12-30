@@ -46,7 +46,6 @@
 | Send a test order as a guest and signed in, then open orders | Claude, owner | [ ] |
 | Replace example products and photos in the sheet | Owner, sellers | [ ] |
 | Set up the first festival page, for Vishu, with real pieces by early March 2027 | Owner | [ ] |
-| Decide the gift card amounts | Owner | [ ] |
 | Raise the smallest type page to 4 products | Claude | [ ] |
 | Ask a fluent reader to check the shop name in each language on the homepage panel | Owner | [ ] |
 | Test in Safari and on real phones | Owner, sellers | [ ] |
