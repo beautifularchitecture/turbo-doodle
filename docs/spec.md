@@ -10,7 +10,8 @@
 | Home | Main message on moving red velvet with a swinging earring and the shop name shown in one language after another, five collections, group orders, new arrivals, and a close-up with real measurements |
 | Shop | A page for each collection, type and subtype, with filters, sorting and search |
 | Product | Photos with a magnifier, the gift box, options, materials, measurements and care, then a write-up: who it is for, how it feels, what makes it special, signs of fine work, how it is made, types to know, how it flatters, its story, when and where, matching colours and, for some items, the tradition it belongs to |
-| Cart | Saves choices in the visitor's own browser. The order request form is built but closed |
+| Cart | Saves choices in the visitor's own browser. Checkout, as a guest or signed in, is built but closed |
+| Account | Sign in with Google or an emailed link, see past orders and invoices, and save delivery details. Built but closed |
 | Group orders | Explains the steps and what to send us. It has no form yet, and the contact details are still in [brackets] |
 | AI stylist | A chat on every page that suggests our pieces by feeling, occasion, colour and price. See [stylist.md](stylist.md) |
 | Care guide, Help, About, Privacy | Care, delivery, returns, contact, who we are, how we check each piece, and what happens to information people type |
@@ -23,12 +24,13 @@ Products are examples with made-up prices and details. The shop and product page
 |---|---|
 | Next.js, saved as plain web pages | Fast, free to host and little to break |
 | Cloudflare hosting | Free for a site like this |
-| Products kept in one spreadsheet, `web/data/products.csv` | Anyone can edit it; no database needed for a small range; easy to import into a database later |
+| Products kept in one spreadsheet, `web/data/products.csv`, until the admin page is built | Anyone can edit it; no database needed for a small range; easy to import into a database later |
 | The build checks the sheet | A mistake stops the build, and the live site stays as it is |
 | Can read a private Google Sheet and Drive folder | Ready to connect; see the [product sheet guide](../web/data/README.md) |
-| One small piece of server code, only for the stylist chat | It keeps the AI model and its limits away from the visitor's browser |
+| One small piece of server code, for the stylist chat, sign-in and orders | It keeps the AI model, prices and customer details away from the visitor's browser |
 | Cloudflare Workers AI for the chat | Free within a daily allowance; no key to look after |
-| No customer accounts or database | Nothing private to protect yet |
+| Cloudflare D1 database for customers and orders, through Drizzle | Free at our size, and can move to another database later. Not connected yet |
+| Sign-in without passwords | Nothing for a thief to steal, and nothing to forget |
 
 ## Rules every page follows
 
@@ -37,13 +39,16 @@ Products are examples with made-up prices and details. The shop and product page
 - Australian English, prices in A$, sizes in metric.
 - Follows the customer-facing copy rules in `AGENTS.md`.
 
-## Order requests
+## Accounts and orders
 
-- The customer sends their cart with a name, email or phone, suburb and an optional note. No payment is taken.
-- The form goes straight from their browser to a form service (Web3Forms), which emails us. We keep no copy on the website.
-- It opens when a form key is added to `web/lib/site.ts`. Products marked as examples can never be ordered.
-- Someone could change the figures in their browser, so check stock and prices before confirming.
-- If sending fails, the cart and details stay, and the customer can try again.
+The full design and setup steps are in [accounts-and-orders.md](accounts-and-orders.md).
+
+- An account is optional. Guests give a name, email and delivery address, and can add a phone number and note.
+- The server works out prices and stock from our own product sheet. Examples and sold-out pieces can never be ordered.
+- Every order is saved with a number, shown as an invoice, and emailed to the customer and to us.
+- Signing in shows every order made with that email, including earlier guest orders.
+- If sending fails, the cart and details stay, and the customer can try again without ordering twice.
+- Payment is on Stripe's own page. An order counts as paid only when Stripe confirms it.
 
 ## AI stylist
 
@@ -58,16 +63,17 @@ Products are examples with made-up prices and details. The shop and product page
 
 | Part | Needed before it is built |
 |---|---|
-| Open order requests | Form key; real products; order details added to the privacy page; delivery and returns policies |
-| Stylist phase 2: add to cart, order request and dummy invoice with an empty ABN, [ ] | Open order requests |
-| Stylist phase 3: sign-in, favourites and tastes | Database, sign-in method and a wider privacy notice |
+| Open accounts | Database connected, and Google or email set up |
+| Open orders | Accounts' database and email; ABN; real products; delivery and returns policies |
+| Stylist phase 2: add to cart from the chat | Open orders |
+| Stylist phase 3: favourites and tastes | Open accounts, and a wider privacy notice |
 | Stylist phase 4: stronger paid model | Enough use to justify it, and a monthly limit |
-| Online payment | Payment provider chosen; ABN; returns and delivery policies |
+| Open online payment | Open orders; a Stripe account; the delivery price |
 | Group order form that sends requests | Where requests go, and a privacy notice |
 | Footwear collection | Samples passed, and real photos, sizes in cm and prices |
-| Admin page, live stock and orders | Online payment without checking each order, or more orders than we can track by hand |
+| Admin page, with products moved from the spreadsheet to the database | Database and Google sign-in connected; see the [admin plan](accounts-and-orders.md#9-next-the-admin-page) |
 
-A Python backend can be added later for stock, forms and payments.
+A Python backend can be added later for stock.
 
 ## Concerns
 

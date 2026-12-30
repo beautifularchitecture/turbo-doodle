@@ -30,7 +30,8 @@ A calm, elegant online shop where people in Australia can see our real products,
 
 - Show suppliers, costs or batch details.
 - Name India, except where a label or an honest answer to a customer needs it.
-- Store card details.
+- Store card details or passwords.
+- Make anyone create an account to buy.
 
 ## How we will know it works
 
@@ -43,7 +44,7 @@ A calm, elegant online shop where people in Australia can see our real products,
 ## To decide
 
 - Final business name and web address
-- When online payment is needed, instead of order requests by email
+- The delivery price
 
 ## New idea
 
@@ -65,13 +66,37 @@ Decision: go ahead / not now / no
 - **How we will know:** samples pass, and deposits cover every pair.
 - **Decision:** go ahead as a small trial for Navratri and Diwali 2027. Not on the website until samples pass. See the [footwear guide](domain/footwear-guide.md).
 
+### Accounts, guest checkout and saved orders
+
+- **What we want:** customers can sign in with Google or by email, or check out as a guest. We keep every order, so we can refund it and see what someone bought before.
+- **Why:** the owner asked for it. Orders and invoices need a reliable record, and returning customers should not type everything again.
+- **Limits:** no passwords or card details kept by us. An account is always optional. Guests' orders are matched to their account later by email. Keep the database easy to change.
+- **How we will know:** a test customer orders as a guest, signs in with the same email, and finds that order and its invoice.
+- **Decision:** go ahead. Built, and closed until its settings and the launch list are done. Replaces order requests by email, below. See [accounts and orders](accounts-and-orders.md).
+
+### Online payment
+
+- **What we want:** customers pay by card when they order.
+- **Why:** the owner asked for it. It saves chasing payments, and refunds have a clear record.
+- **Limits:** card details never touch our website. The payment company can be changed later without rebuilding the shop.
+- **How we will know:** a test payment marks the order paid, sends the invoice, and a refund marks it refunded.
+- **Decision:** go ahead with Stripe. Built, and closed until the ABN, delivery price and Stripe account are ready. See [online payment](accounts-and-orders.md#online-payment).
+
+### Admin page, with products in the database
+
+- **What we want:** a private page where we see every item in the shop and add or change its details, photos, price and stock. Products move from the spreadsheet into the database.
+- **Why:** the owner asked for it. A form is easier and safer than a spreadsheet, and stock and orders can then work together.
+- **Limits:** only named people can open it. The same checks as today: a mistake must not reach the live site. No costs or supplier details, unless we decide that separately. The shop stays fast.
+- **How we will know:** a seller adds a real product with photos from a phone, and it goes live without touching a file.
+- **Decision:** go ahead, planned after accounts and orders because it uses the same database and sign-in. Replaces the product spreadsheet. See the [admin plan](accounts-and-orders.md#9-next-the-admin-page).
+
 ### Order requests by email
 
 - **What we want:** a customer fills their cart, sends it with their contact details, and we get an email.
 - **Why:** the owner asked for it. We can take orders before online payment or a backend exists.
 - **Limits:** no payment on the website and no monthly cost. Collect only what is needed to reply. Not open until products are real and there is a privacy notice.
 - **How we will know:** a test order arrives by email with the right items, total and contact details.
-- **Decision:** built, and closed on the live site. Opening it is a separate decision.
+- **Decision:** built on 27 December 2026, never opened, and replaced by saved orders on 30 December 2026.
 
 ### Product stories
 
@@ -112,12 +137,12 @@ Decision: go ahead / not now / no
 - **Why:** people often know the feeling they want, not the name of the item. It is like asking a helpful person in a shop.
 - **Limits:** free to run. Suggests only our own pieces. No sign-in and no saved chats at first. Honest, kind and never promises an effect.
 - **How we will know:** visitors open the pieces it suggests, and every suggestion is really in the shop.
-- **Decision:** go ahead with phase 1, the chat. Phase 2 adds the cart, order requests and a dummy invoice; phase 3 accounts; phase 4 a stronger model. See the [stylist plan](stylist.md).
+- **Decision:** go ahead with phase 1, the chat. Phase 2 adds the cart; phase 3 favourites and tastes; phase 4 a stronger model. See the [stylist plan](stylist.md).
 
 ### Products from a spreadsheet
 
 - **What we want:** add a product or change a price without a developer.
-- **Why:** the owner and sellers look after the range. An admin page and database are more than a small range needs.
+- **Why:** the owner and sellers look after the range. An admin page for products is more than a small range needs.
 - **Limits:** no monthly cost. No costs, suppliers or customer details in the sheet. Mistakes must not reach the live site.
 - **How we will know:** a seller fills in a real product, and it goes live with no code changes.
-- **Decision:** go ahead. Built and live with example products on 27 December 2026. Google Sheets and Drive can be connected later. See the [product sheet guide](../web/data/README.md).
+- **Decision:** live since 27 December 2026, until the admin page above replaces it. Google Sheets and Drive can be connected later. See the [product sheet guide](../web/data/README.md).

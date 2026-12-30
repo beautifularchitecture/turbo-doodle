@@ -23,7 +23,8 @@ Merging to `main` changes the live site, so merge only what is ready.
 | Root directory | `web` |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
-| Set by `web/wrangler.jsonc` | The site files, the stylist chat, its AI model and its message limit. Nothing to set in the dashboard |
+| Set by `web/wrangler.jsonc` | The site files, the stylist chat, its AI model and its message limit |
+| Accounts and orders | Closed until set up; see [turning it on](accounts-and-orders.md#6-turning-it-on) |
 
 ## If something goes wrong
 
@@ -47,4 +48,5 @@ Merging to `main` changes the live site, so merge only what is ready.
 - [ ] `PAGE_MINIMUM` in `web/lib/products.ts` is 4
 - [ ] `robots` is removed from `web/app/layout.tsx`, so search engines can list the site
 - [ ] Web address is connected; see [setup](business/setup-abn-domain.md)
-- [ ] A test order works from start to finish
+- [ ] A test order works from start to finish, as a guest and signed in
+- [ ] An accountant has checked the invoice

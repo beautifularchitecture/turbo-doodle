@@ -1,0 +1,33 @@
+{
+  // The whole shop on your own computer, with a database and pretend emails. Never deploy this file.
+  // Run: npm run build, then npm run shop
+  "name": "akriti-local",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./stylist/worker.ts",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "akriti-local", "database_id": "local", "migrations_dir": "migrations" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "STYLIST_MODEL": "@cf/zai-org/glm-4.7-flash",
+    // Not secrets: they only work on your own computer.
+    "AUTH_SECRET": "only-for-testing-on-this-computer-0000",
+    "GOOGLE_CLIENT_ID": "not-real",
+    "GOOGLE_CLIENT_SECRET": "not-real",
+    "EMAIL_FROM": "shop@example.com",
+    "SHOP_EMAIL": "orders@example.com",
+    "ORDERS_OPEN": "yes",
+    "ALLOW_EXAMPLES": "yes"
+  },
+  "ratelimits": [
+    { "name": "CHAT_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "SHOP_LIMIT", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } },
+    { "name": "EMAIL_LIMIT", "namespace_id": "1003", "simple": { "limit": 3, "period": 60 } }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Live sample: https://akriti.thebeautifularchitecture.workers.dev/
 
-Static shop front built with Next.js, with one small piece of server code for the stylist chat. It has no payments or database yet.
+Static shop front built with Next.js, with one small piece of server code for the stylist chat, sign-in, orders and payment. All but the chat stay closed until they are [set up](../docs/accounts-and-orders.md#6-turning-it-on).
 
 ```bash
 npm install
@@ -15,6 +15,8 @@ Then open http://localhost:3000.
 |---|---|
 | `npm run build` | Creates the finished site in `out/` |
 | `npm run preview` | Serves `out/` locally, without the chat's server code |
+| `npm run shop` | After a build, runs the whole shop on your computer with its own database and pretend emails. Uses `wrangler.local.jsonc` |
+| `npm run migration` | Makes a new database step after a change to `shop/schema.ts` |
 | `npm run products` | Checks the product sheet. Also runs before `dev`, `build` and `typecheck` |
 | `npm run lint`, `npm run typecheck`, `npm test` | Checks the code |
 
@@ -26,18 +28,20 @@ Then open http://localhost:3000.
 - `lib/taxonomy.ts`: collections, types, subtypes and the tags products can use, from `../docs/shop-structure-plan.md`
 - `lib/feelings.ts`: the feeling tags and the everyday words that match them, from `../docs/stylist.md`
 - `stylist/`: the chat's server code. **Edit `instructions.txt` to change how it speaks.** `chat.ts` checks each message and reply, `agent.ts` is the model-and-tools loop, `model.ts` connects to the AI model, `search.ts` is its catalogue search
+- `shop/`: accounts, orders and payment. `handle.ts` answers each request, `schema.ts` describes the database, `auth.ts` is sign-in, `orders.ts` checks and saves orders, `payment.ts` is the only file that knows about Stripe, `email.ts` writes the emails, `env.ts` lists the settings
+- `migrations/`: the steps that build the database. Made by `npm run migration`; never edit an old one
 - `components/Stylist.tsx`: the chat button and panel
 - `scripts/screenshots.mjs`: retakes the pictures in the main README
 - `lib/search.ts`, `lib/filters.ts`: search and the filter panel
 - `lib/shopNames.ts`: the shop name in each language for the homepage panel, made by `scripts/shop-names.py`
 - `lib/story.ts`: the titles shown above each part of a product's story
-- `lib/bag.ts`, `lib/order.ts`: the shopping cart (called "bag" in the code) and the order request
+- `lib/bag.ts`, `lib/order.ts`: the shopping cart (called "bag" in the code) and the rules for customer details
 - `lib/site.ts`: business name, ABN and contact details
 - `app/globals.css`: colours and layout, from `../docs/website-design-guide.md`
 - `images/`: example photos. The number in a file name is its Pexels photo number; see `../docs/images/README.md` for the licence
 - `components/SilkBackground.tsx`, `HangingEarring.tsx`, `Tilt.tsx`, `PhotoLens.tsx`: the moving velvet, swinging earring with the changing shop name, 3D tilt and magnifying lens. They stop for visitors who ask for reduced motion, except the lens
 
-The cart is saved in the visitor's browser. Its order request form is closed until `orderFormKey` is set in `lib/site.ts`. To try the form without sending anything, run `NEXT_PUBLIC_ORDER_PREVIEW=1 npm run dev`.
+The cart is saved in the visitor's browser. To try ordering and signing in, run `npm run build`, then `npm run shop`. Emails are saved as files, and their place is printed in the window.
 
 ## Hosting
 
@@ -52,4 +56,4 @@ Cloudflare builds and deploys `main` with these project settings: root directory
 
 ## Later
 
-A Python backend can go in `../api/`. It would supply products and stock, take group quote requests and create the checkout. Card details should go straight to a payment provider such as Stripe or Square, never through our own server.
+A Python backend can go in `../api/`. It could take group quote requests.

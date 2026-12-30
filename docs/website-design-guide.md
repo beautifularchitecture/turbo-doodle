@@ -170,7 +170,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 | Press | The shadow disappears |
 | Keyboard focus | 2 px Warm Charcoal outline with a 3 px gap |
 | Done | "Added to cart. View cart" appears under the button |
-| Sending an order request | The button fades and cannot send twice |
+| Placing an order | The button fades and cannot send twice |
 
 ### Button words
 
@@ -179,7 +179,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 | Shop the collection | Discover more |
 | Add to cart | Buy now! Limited time! |
 | Request a group quote | Submit |
-| Send order request | Click here |
+| Place order | Click here |
 
 ---
 
@@ -247,7 +247,7 @@ Stylist chat (on every page)
 
 **Footer:** full logo, collections, delivery, returns, care guide, contact, privacy and ABN.
 
-**Not built yet:** festival edits (Vishu, Onam, Navratri, Diwali) and a care page for each product type. The site has no customer accounts.
+**Not built yet:** festival edits (Vishu, Onam, Navratri, Diwali) and a care page for each product type.
 
 A type shows once it has a product. Before launch, raise this to four products. The [shop structure plan](shop-structure-plan.md) has the full list of types, tags and filters.
 
@@ -399,16 +399,24 @@ The full lists are in the product guides: [jewellery](domain/jewellery-guide.md)
 
 ## 10. Cart and checkout
 
-**Built now:** the cart shows each item's photo, option, price and quantity, then the total before delivery. The "Send order request" button is switched off, with the words "Orders are not open yet." When orders open, a short form asks for a name, email or phone, suburb and an optional note. No payment is taken on the site. See [order requests](spec.md#order-requests).
+The cart shows each item's photo, option, price and quantity, then the total before delivery. Checkout follows on the same page:
 
-**Not built yet: online checkout.** When it is added:
+1. A signed-in customer sees their saved details filled in. A guest sees one quiet line, "Have an account? Sign in", and is never made to use it.
+2. Name, email, delivery address, then an optional phone number and note. Nothing else.
+3. One gold button. It says "Continue to payment", or "Place order" while online payment is off, with one line above it that says what happens next.
+4. The invoice, with the order number and what happens next.
 
-1. Cart shows a delivery estimate.
-2. Guest checkout is available.
-3. Full costs appear before the final step.
-4. Ask only for details needed to deliver the order.
-5. Show security, delivery and returns links in plain text.
-6. Confirmation page gives the order number and what happens next.
+Until orders open, the button is switched off with the words "Orders are not open yet."
+
+With online payment on, delivery and the full total show in the cart before the button. Payment happens on Stripe's page, then the customer comes back to a short thank-you page.
+
+### Accounts
+
+- **Menu:** a fine outline of a person between Search and the cart, 1.5 px like Search. No word beside it; screen readers and mouse-over say "Account".
+- **Sign-in:** one white card on the blush background. "Continue with Google" comes first, then an email box and a gold "Email me a sign-in link" button. "New here? Create an account" swaps in a name box.
+- **Account page:** a greeting with the customer's name, then orders as a simple list, delivery details, and sign out. "Delete my account" is a plain link at the end and asks once more before it acts.
+- **Invoice:** a white sheet with the feather logo and gold name, thin lines and no coloured boxes. It prints on one page without the menu, footer or stylist.
+- **Google button:** keep Google's own "G" in its own colours on white, as [Google's rules](https://developers.google.com/identity/branding-guidelines) ask.
 
 Do not use fake countdowns, false low-stock messages, pre-ticked extras or hidden fees. If ready stock and pre-order items are mixed, say whether they will ship together.
 
@@ -490,7 +498,7 @@ Check the AI tool's terms allow business use. Do not make an image of a real per
 
 ## 13. Icons and movement
 
-**Icons:** simple 1.5 px outlines, 24 px size, Warm Charcoal. The site uses two: Search, and a small shopping bag filled with gold for the cart, with the number of items in a velvet circle. The cart has no word beside it; screen readers and mouse-over say "Cart". Call it "cart", not "bag", because the shop sells bags. Close and the menu links are words. Avoid emoji and decorative icons.
+**Icons:** simple 1.5 px outlines, 24 px size, Warm Charcoal. The site uses three: Search, a person for the account, and a small shopping bag filled with gold for the cart, with the number of items in a velvet circle. The cart has no word beside it; screen readers and mouse-over say "Cart". Call it "cart", not "bag", because the shop sells bags. Close and the menu links are words. Avoid emoji and decorative icons.
 
 **Movement**
 - The Shop and Search panels drop down in 220 ms.
@@ -513,7 +521,7 @@ Clear, warm and unhurried. Sound like a helpful person at a market stall. Use sh
 | Nothing found in search | "Nothing found yet. Try a simpler word, such as “earrings”." |
 | Sold out | "This piece is sold out." |
 | Wrong email or phone | "Enter an email like name@example.com, or a phone number with its area code." |
-| Order request not sent | "We could not confirm that your request was sent. Your cart and details are still here. Please try again." |
+| Order not sent | "We could not confirm that your order was sent. Your cart and details are still here. Please try again." |
 | Stylist, first message | "Tell me how you would like to look or feel, or who it is for, and I will find a piece." |
 | Stylist cannot be reached | "I could not reply just now. Please try again, or browse the shop." |
 | Payment fails (not built yet) | "Payment did not go through. Check your card details or try another method." |

@@ -84,10 +84,10 @@ async function main() {
   const stories: Record<string, Story> = {};
   const catalogue: Piece[] = [];
   for (const { photo, wornPhoto, trueSizePhoto, boxPhoto, story, feeling, ...rest } of products) {
-    const { slug, name, path, colour, style, occasion, material, priceCents, stock, detail, description, option } = rest;
+    const { slug, name, path, colour, style, occasion, material, priceCents, stock, detail, description, option, isExample } = rest;
     const about = (title: string) => story?.parts.find(([t]) => t === title)?.[1];
     catalogue.push({
-      slug, name, path, colour, style, occasion, feeling, material, priceCents, stock, detail, description, choices: option?.values,
+      slug, name, path, colour, style, occasion, feeling, material, priceCents, stock, detail, description, choices: option?.values, example: isExample || undefined,
       flatters: about("How it flatters"), goesWith: about("Colours that go with it"),
     });
     if (story) stories[rest.slug] = story;

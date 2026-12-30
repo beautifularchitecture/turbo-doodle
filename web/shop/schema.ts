@@ -1,0 +1,105 @@
+/** The shop's tables. After a change here, make a migration: see ../../.github/skills/change-database/SKILL.md */
+import { sql } from "drizzle-orm";
+import { ORDER_STATUSES } from "../lib/order.ts";
+import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+const time = (name: string) => integer(name, { mode: "timestamp_ms" });
+const now = sql`(unixepoch() * 1000)`;
+
+// The next four tables belong to the sign-in library, Better Auth. It decides their columns.
+export const user = sqliteTable("user", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  emailVerified: integer("email_verified", { mode: "boolean" }).notNull().default(false),
+  image: text("image"),
+  createdAt: time("created_at").notNull().default(now),
+  updatedAt: time("updated_at").notNull().default(now),
+});
+
+export const session = sqliteTable("session", {
+  id: text("id").primaryKey(),
+  token: text("token").notNull().unique(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  expiresAt: time("expires_at").notNull(),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  createdAt: time("created_at").notNull().default(now),
+  updatedAt: time("updated_at").notNull().default(now),
+}, (t) => [index("session_user").on(t.userId)]);
+
+export const account = sqliteTable("account", {
+  id: text("id").primaryKey(),
+  accountId: text("account_id").notNull(),
+  providerId: text("provider_id").notNull(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  // Always empty: auth.ts removes these before saving. The library needs the columns to exist.
+  accessToken: text("access_token"),
+  refreshToken: text("refresh_token"),
+  idToken: text("id_token"),
+  accessTokenExpiresAt: time("access_token_expires_at"),
+  refreshTokenExpiresAt: time("refresh_token_expires_at"),
+  scope: text("scope"),
+  password: text("password"),
+  createdAt: time("created_at").notNull().default(now),
+  updatedAt: time("updated_at").notNull().default(now),
+}, (t) => [index("account_user").on(t.userId)]);
+
+export const verification = sqliteTable("verification", {
+  id: text("id").primaryKey(),
+  identifier: text("identifier").notNull(),
+  value: text("value").notNull(),
+  expiresAt: time("expires_at").notNull(),
+  createdAt: time("created_at").notNull().default(now),
+  updatedAt: time("updated_at").notNull().default(now),
+}, (t) => [index("verification_identifier").on(t.identifier)]);
+
+/** Where to deliver, saved by a signed-in customer. */
+export const savedDetails = sqliteTable("saved_details", {
+  userId: text("user_id").primaryKey().references(() => user.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  phone: text("phone").notNull(),
+  street: text("street").notNull(),
+  suburb: text("suburb").notNull(),
+  state: text("state").notNull(),
+  postcode: text("postcode").notNull(),
+});
+
+/** Kept when an account is deleted, because tax records must be kept. */
+export const orders = sqliteTable("orders", {
+  id: text("id").primaryKey(),
+  /** The number the customer sees. */
+  reference: text("reference").notNull().unique(),
+  /** Made by the checkout page, so that sending twice saves one order. */
+  requestId: text("request_id").notNull().unique(),
+  /** Empty for a guest. */
+  userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
+  status: text("status", { enum: ORDER_STATUSES }).notNull().default("new"),
+  email: text("email").notNull(),
+  name: text("name").notNull(),
+  phone: text("phone").notNull(),
+  street: text("street").notNull(),
+  suburb: text("suburb").notNull(),
+  state: text("state").notNull(),
+  postcode: text("postcode").notNull(),
+  note: text("note").notNull(),
+  /** Australian cents, before delivery. */
+  totalCents: integer("total_cents").notNull(),
+  /** Empty when we confirm the delivery cost by email. */
+  deliveryCents: integer("delivery_cents"),
+  /** The payment company's own number for the payment, for refunds. */
+  paymentId: text("payment_id"),
+  createdAt: time("created_at").notNull(),
+}, (t) => [index("orders_payment").on(t.paymentId), index("orders_email").on(t.email), index("orders_user").on(t.userId)]);
+
+/** A copy of each item as it was sold, so later price changes do not alter old orders. */
+export const orderLines = sqliteTable("order_lines", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  orderId: text("order_id").notNull().references(() => orders.id, { onDelete: "cascade" }),
+  slug: text("slug").notNull(),
+  name: text("name").notNull(),
+  option: text("option"),
+  quantity: integer("quantity").notNull(),
+  priceCents: integer("price_cents").notNull(),
+  preOrder: integer("pre_order", { mode: "boolean" }).notNull(),
+}, (t) => [index("order_lines_order").on(t.orderId)]);

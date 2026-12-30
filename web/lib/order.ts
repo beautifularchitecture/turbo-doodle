@@ -1,44 +1,62 @@
-/** Turns a bag and the customer's details into the email the shop receives. No imports, so it can be tested on its own. */
-export type OrderLine = { slug: string; name: string; option: string | null; quantity: number; price: string; preOrder: boolean };
-export type Customer = { name: string; contact: string; suburb: string; note: string };
-export type Problems = Partial<Record<keyof Customer, string>>;
+/** Rules shared by the checkout page and the server. No imports, so it can be tested on its own. */
+export const STATES = ["ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"] as const;
 
-const isEmail = (contact: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-const isPhone = (contact: string) => /^[+()\d\s-]+$/.test(contact) && contact.replace(/\D/g, "").length >= 8;
+export type Details = { name: string; phone: string; street: string; suburb: string; state: string; postcode: string };
+export type Buyer = Details & { email: string; note: string };
+export type Problems = Partial<Record<keyof Buyer, string>>;
+/** "unpaid" means the customer went to the payment page and has not paid. */
+export const ORDER_STATUSES = ["unpaid", "new", "confirmed", "paid", "sent", "refunded", "cancelled"] as const;
+export type OrderStatus = (typeof ORDER_STATUSES)[number];
+export type OrderLine = { slug: string; name: string; option: string | null; quantity: number; priceCents: number; preOrder: boolean };
+/** `totalCents` is before delivery. `deliveryCents` is null when we confirm delivery by email. */
+export type Order = { reference: string; date: string; status: OrderStatus; totalCents: number; deliveryCents: number | null; lines: OrderLine[]; buyer: Buyer };
 
-export function checkCustomer({ name, contact, suburb }: Customer): Problems {
+const LIMITS: Record<keyof Buyer, number> = { name: 80, email: 120, phone: 30, street: 120, suburb: 80, state: 3, postcode: 4, note: 500 };
+
+/** Reads text fields from a form or a request, trimmed and cut to length. */
+export function readBuyer(from: unknown): Buyer {
+  const given = (from ?? {}) as Record<string, unknown>;
+  const text = (key: keyof Buyer) => {
+    const value = typeof given[key] === "string" ? given[key].trim().slice(0, LIMITS[key]) : "";
+    return key === "note" ? value : value.replace(/\s+/g, " ");
+  };
+  return {
+    name: text("name"), email: text("email").toLowerCase(), phone: text("phone"), street: text("street"),
+    suburb: text("suburb"), state: text("state").toUpperCase(), postcode: text("postcode"), note: text("note"),
+  };
+}
+
+export const isEmail = (email: string) => /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(email);
+
+/** Names go into emails, so links and code are not allowed in them. */
+export const isName = (name: string) => name.length > 0 && !/[<>{}[\]/\\@:]|www\./i.test(name);
+
+export function checkDetails({ name, phone, street, suburb, state, postcode }: Details): Problems {
   const problems: Problems = {};
-  if (!name.trim()) problems.name = "Enter your name.";
-  if (!isEmail(contact.trim()) && !isPhone(contact.trim())) problems.contact = "Enter an email like name@example.com, or a phone number with its area code.";
-  if (!suburb.trim()) problems.suburb = "Enter your suburb and postcode.";
+  if (!isName(name)) problems.name = "Enter your name.";
+  if (!street) problems.street = "Enter your street address.";
+  if (!suburb) problems.suburb = "Enter your suburb.";
+  if (!(STATES as readonly string[]).includes(state)) problems.state = "Choose your state.";
+  if (!/^\d{4}$/.test(postcode)) problems.postcode = "Enter a 4-digit postcode.";
+  if (phone && (!/^[+()\d\s-]+$/.test(phone) || phone.replace(/\D/g, "").length < 8)) problems.phone = "Enter a phone number with its area code, or leave this empty.";
+  return problems;
+}
+
+export function checkBuyer(buyer: Buyer): Problems {
+  const problems = checkDetails(buyer);
+  if (!isEmail(buyer.email)) problems.email = "Enter an email like name@example.com.";
   return problems;
 }
 
 /** Leaves out letters and numbers that are easy to mix up when read aloud. */
-export function newReference(random: () => number = Math.random) {
+export function newReference(random: (max: number) => number) {
   const letters = "ACDEFGHJKMNPQRTUVWXY34679";
-  return Array.from({ length: 6 }, () => letters[Math.floor(random() * letters.length)]).join("");
+  return Array.from({ length: 8 }, () => letters[random(letters.length)]).join("");
 }
 
-export function orderEmail(reference: string, lines: OrderLine[], total: string, customer: Customer) {
-  const contact = customer.contact.trim();
-  // One line only, so a name cannot add extra lines to the subject.
-  const name = customer.name.replace(/\s+/g, " ").trim();
-  const items = lines.map((line) =>
-    [
-      `${line.quantity} x ${line.name}${line.option ? `, ${line.option}` : ""}`,
-      `   ${line.price} each${line.preOrder ? ", pre-order" : ""} (${line.slug})`,
-    ].join("\n"),
-  );
-  return {
-    subject: `Order request ${reference} from ${name}`,
-    replyTo: isEmail(contact) ? contact : undefined,
-    message: [
-      `Order request ${reference}`,
-      items.join("\n"),
-      `Total before delivery: ${total}`,
-      `Name: ${name}\nContact: ${contact}\nSuburb: ${customer.suburb.trim()}\nNote: ${customer.note.trim() || "None"}`,
-      "Not paid. Check stock and prices, then reply with the delivery cost and how to pay.",
-    ].join("\n\n"),
-  };
-}
+const aud = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" });
+export const money = (cents: number) => aud.format(cents / 100);
+export const niceDate = (date: string) =>
+  new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Sydney" }).format(new Date(date));
+export const wasPaid = (order: Order) => order.status === "paid" || order.status === "sent";
+export const countItems = (lines: OrderLine[]) => lines.reduce((sum, line) => sum + line.quantity, 0);
