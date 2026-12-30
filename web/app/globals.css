@@ -640,11 +640,13 @@ main > .example-note { margin-bottom: 16px; }
   .header > nav > :is(a, button) { font-size: 0.875rem; }
 }
 
+.sample-payment h2 + p { margin-bottom: 24px; }
+
 /* Admin page */
 .admin { padding-block: 40px var(--section); }
 .admin > [role="status"]:not(:empty) { margin-bottom: 20px; }
 .admin h2 { font-size: 1.875rem; }
-body:has(.admin) .stylist-button { display: none; }
+body:has(.admin, .sample-payment) .stylist-button { display: none; }
 .admin .sheet { margin-top: 24px; }
 .admin .sheet p { margin-block: 10px 20px; }
 .admin .problem, .admin-problems { color: var(--problem); }

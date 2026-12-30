@@ -15,6 +15,7 @@
 | Red velvet and gold design on every page | 29 December 2026 |
 | Front page for the repository, with the live link and screenshots | 29 December 2026 |
 | Accounts, guest checkout, saved orders, invoices and Stripe payment, built but closed | 30 December 2026 |
+| Sample payment page, until Stripe is connected | 30 December 2026 |
 | Admin page: products, photos, publishing and orders, built but closed | 30 December 2026 |
 | Rules, skills and one shared status page for Copilot and Claude | 30 December 2026 |
 | AI stylist phase 1: chat, 52 feeling tags on every product, and a privacy page | 30 December 2026 |
