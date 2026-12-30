@@ -449,12 +449,18 @@ main > .example-note { margin-bottom: 16px; }
 
 /* Stylist chat: a corner panel on a computer, the whole screen on a phone */
 .stylist-button {
-  position: fixed; z-index: 4; right: max(24px, env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom));
-  display: flex; align-items: center; gap: 14px; padding: 5px 26px 5px 5px; border: 1px solid rgb(216 182 106 / 0.55); border-radius: 40px;
-  background: var(--velvet-dark); color: var(--gold-light); box-shadow: 0 10px 28px -12px rgb(35 10 15 / 0.6); font: 600 1.625rem/1 var(--font-heading); cursor: pointer; transition: border-color 0.3s;
+  position: fixed; z-index: 4; right: max(28px, env(safe-area-inset-right)); bottom: calc(28px + env(safe-area-inset-bottom));
+  width: 100px; height: 100px; padding: 0; border: 0; border-radius: 50%; background: var(--velvet-dark); box-shadow: 0 12px 30px -10px rgb(35 10 15 / 0.65); cursor: pointer;
 }
-.stylist-button img, .stylist-top img { flex: none; width: 60px; height: 60px; border: 1px solid var(--gold-light); border-radius: 50%; }
-@media (hover: hover) { .stylist-button:hover { border-color: var(--gold-light); } }
+.stylist-button img, .stylist-top img { display: block; flex: none; width: 100%; height: 100%; border: 2px solid var(--gold-light); border-radius: 50%; }
+.stylist-button svg { position: absolute; right: -2px; bottom: 0; width: 32px; height: 32px; padding: 7px; border: 2px solid var(--velvet-dark); border-radius: 50%; background: var(--gold-light); fill: none; stroke: var(--velvet-dark); stroke-width: 2; stroke-linejoin: round; }
+.stylist-button span {
+  position: absolute; right: calc(100% + 12px); top: 50%; padding: 9px 18px 11px; border-radius: 24px; background: var(--velvet-dark); color: var(--gold-light);
+  font: 600 1.375rem/1 var(--font-heading); white-space: nowrap; opacity: 0; transform: translateY(-50%); transition: opacity 0.25s; pointer-events: none;
+}
+.stylist-button:focus-visible span { opacity: 1; }
+@media (hover: hover) { .stylist-button:hover span { opacity: 1; } }
+.stylist-top img { width: 76px; height: 76px; }
 .stylist-button[hidden] { display: none; }
 .stylist {
   position: fixed; z-index: 6; inset: auto 20px 20px auto; width: 400px; max-width: none; height: min(640px, 100dvh - 40px); max-height: none; margin: 0; padding: 0;
@@ -530,8 +536,8 @@ main > .example-note { margin-bottom: 16px; }
   body:has(.buy-bar) { padding-bottom: 77px; }
   .stylist { inset: 0; width: 100%; height: 100dvh; border: 0; border-radius: 0; }
   .stylist-note { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
-  .stylist-button { right: 16px; gap: 11px; padding: 4px 20px 4px 4px; font-size: 1.4375rem; }
-  .stylist-button img { width: 50px; height: 50px; }
+  .stylist-button { right: 16px; width: 80px; height: 80px; }
+  .stylist-button svg { width: 28px; height: 28px; padding: 6px; }
   body:has(.buy-bar) .stylist-button { bottom: calc(91px + env(safe-area-inset-bottom)); }
   body:has(.stylist:modal) { overflow: hidden; }
   .bag-lines li { grid-template-columns: 72px 1fr; }
