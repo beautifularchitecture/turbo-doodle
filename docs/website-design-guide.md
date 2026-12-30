@@ -490,7 +490,7 @@ Check the AI tool's terms allow business use. Do not make an image of a real per
 
 ## 13. Icons and movement
 
-**Icons:** simple 1.5 px outlines, 24 px size, Warm Charcoal. The site uses two: Search, and a small shopping bag filled with gold for the Cart, with the number of items in a velvet circle. It says "Cart", not "Bag", because the shop sells bags. Close and the menu links are words. Avoid emoji and decorative icons.
+**Icons:** simple 1.5 px outlines, 24 px size, Warm Charcoal. The site uses two: Search, and a small shopping bag filled with gold for the cart, with the number of items in a velvet circle. The cart has no word beside it; screen readers and mouse-over say "Cart". Call it "cart", not "bag", because the shop sells bags. Close and the menu links are words. Avoid emoji and decorative icons.
 
 **Movement**
 - The Shop and Search panels drop down in 220 ms.
