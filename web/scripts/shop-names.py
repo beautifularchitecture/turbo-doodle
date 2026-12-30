@@ -5,7 +5,7 @@ Every font is free to use commercially (SIL Open Font License).
 
     pip install fonttools brotli uharfbuzz skia-pathops
     npm install --prefix FONTS @fontsource/cormorant-garamond @fontsource/noto-naskh-arabic \\
-      @fontsource/noto-nastaliq-urdu @fontsource/noto-serif-{gurmukhi,tamil,bengali,gujarati,telugu,malayalam,sinhala,sc}
+      @fontsource/noto-serif-{gurmukhi,tamil,bengali,gujarati,telugu,malayalam,sinhala}
     python scripts/shop-names.py FONTS
 """
 import io
@@ -21,21 +21,18 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-# Code, language, name, font package, parts of the font. Shown in this order: English, then the languages of India,
-# then other languages, each group by how many people in Australia use the language at home (2021 Census).
+# Code, language, name, font package, parts of the font. Shown in this order, which the owner chose.
 NAMES = [
     ("en", "English", "Ākṛti", "cormorant-garamond", "latin latin-ext"),
-    ("pa", "Punjabi", "ਆਕ੍ਰਿਤੀ", "noto-serif-gurmukhi", "gurmukhi"),
     ("hi", "Hindi and Nepali", "आकृति", None, None),  # Drawn in Amita, in HangingEarring.tsx.
-    ("ur", "Urdu", "آکرتی", "noto-nastaliq-urdu", "arabic"),
+    ("pa", "Punjabi", "ਆਕ੍ਰਿਤੀ", "noto-serif-gurmukhi", "gurmukhi"),
     ("ta", "Tamil", "ஆகிருதி", "noto-serif-tamil", "tamil"),
-    ("gu", "Gujarati", "આકૃતિ", "noto-serif-gujarati", "gujarati"),
     ("ml", "Malayalam", "ആകൃതി", "noto-serif-malayalam", "malayalam"),
-    ("bn", "Bengali", "আকৃতি", "noto-serif-bengali", "bengali"),
+    ("gu", "Gujarati", "આકૃતિ", "noto-serif-gujarati", "gujarati"),
     ("te", "Telugu", "ఆకృతి", "noto-serif-telugu", "telugu"),
-    ("zh", "Chinese (Mandarin)", "阿克里蒂", "noto-serif-sc", "chinese-simplified"),
-    ("ar", "Arabic", "أكريتي", "noto-naskh-arabic", "arabic"),
+    ("bn", "Bengali", "আকৃতি", "noto-serif-bengali", "bengali"),
     ("si", "Sinhala", "ආකෘති", "noto-serif-sinhala", "sinhala"),
+    ("ar", "Arabic", "أكريتي", "noto-naskh-arabic", "arabic"),
 ]
 PANEL = 1.78  # Width over height, as .mirror in globals.css.
 MAX_WIDTH, MAX_HEIGHT = 0.88, 0.62  # The most of the panel a name can fill.

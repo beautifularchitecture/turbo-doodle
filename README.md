@@ -23,7 +23,7 @@ On a phone:
 
 - 35 example products, each with its own story, sizes and materials
 - Search, filters and a shopping bag
-- The shop name on the homepage in 12 spellings, starting with Ākṛti, then Punjabi, Hindi and more, to Chinese and Arabic
+- The shop name on the homepage in 10 languages, starting with Ākṛti in English, then Hindi and Punjabi
 - An AI stylist: say how you want to look or feel, and it suggests pieces from the shop
 - A care guide and a page for group orders
 

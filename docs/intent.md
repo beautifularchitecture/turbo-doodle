@@ -101,7 +101,7 @@ Decision: go ahead / not now / no
 
 - **What we want:** the homepage panel shows the shop name in one language after another, with the same gold letters and reflection.
 - **Why:** the owner wants everyone in Sydney to feel considered, not only people who read Hindi.
-- **Order:** English as Ākṛti, then the languages of India, then others, each group by its number of speakers in Australia.
+- **Order:** English as Ākṛti, Hindi, Punjabi, Tamil, Malayalam, Gujarati, Telugu, Bengali, Sinhala, Arabic.
 - **Limits:** calm fades, free fonts, and no movement for people who ask for less.
 - **How we will know:** a fluent reader confirms each spelling, and visitors notice their own language.
 - **Decision:** go ahead. The menu bar and footer show only "Akriti", so no one language stands out on every page.
