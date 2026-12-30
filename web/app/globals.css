@@ -131,9 +131,9 @@ select.pill:hover { background-color: var(--mist); }
 .footer-logo { width: 148px; height: auto; }
 .header > nav { display: flex; gap: inherit; }
 .header > nav > a, .cart-link { padding: 10px 0; font-size: 1rem; white-space: nowrap; }
-.cart-link { position: relative; display: flex; align-items: center; gap: 7px; }
+.cart-link { position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-right: -6px; }
 .cart-link svg { flex: none; }
-.cart-count { position: absolute; left: -8px; top: 3px; min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--velvet); color: var(--cream); font-size: 0.75rem; font-weight: 600; line-height: 20px; text-align: center; }
+.cart-count { position: absolute; right: -2px; top: 1px; min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--velvet); color: var(--cream); font-size: 0.75rem; font-weight: 600; line-height: 20px; text-align: center; }
 .footer { padding-block: 72px 44px; border-top: 2px solid var(--brass); color: var(--cream);
   background: radial-gradient(80% 130% at 12% -10%, #8f1f38, transparent 60%), radial-gradient(70% 120% at 95% 115%, #7d182e, transparent 62%), var(--velvet-dark);
 }
