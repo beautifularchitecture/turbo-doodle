@@ -46,7 +46,7 @@ The cart is saved in the visitor's browser. To try ordering, signing in and the 
 
 ## Hosting
 
-Cloudflare builds and deploys `main` with these project settings: root directory `web`, build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to serve `out/`, to send `/api/` requests to `stylist/worker.ts`, and which AI model to use (`STYLIST_MODEL`). Its `name` must match the Cloudflare project name.
+Cloudflare builds and deploys `main` with these project settings: root directory `web`, build command `npm run build`, deploy command `npx wrangler d1 migrations apply akriti-shop --remote && npx wrangler deploy`. `wrangler.jsonc` tells it to serve `out/`, to send `/api/` requests to `stylist/worker.ts`, and which AI model to use (`STYLIST_MODEL`). Its `name` must match the Cloudflare project name.
 
 ## Before launch
 

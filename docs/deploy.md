@@ -22,8 +22,9 @@ Merging to `main` changes the live site, so merge only what is ready.
 | Branch | `main` |
 | Root directory | `web` |
 | Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
-| Set by `web/wrangler.jsonc` | The site files, the stylist chat, its AI model and its message limit |
+| Deploy command | `npx wrangler d1 migrations apply akriti-shop --remote && npx wrangler deploy` |
+| Build token | Needs Account, D1, Edit as well as its standard permissions |
+| Set by `web/wrangler.jsonc` | The site files, the database, the stylist chat, its AI model and its message limit |
 | Accounts and orders | Closed until set up; see [turning it on](accounts-and-orders.md#6-turning-it-on) |
 
 ## If something goes wrong

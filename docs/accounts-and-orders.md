@@ -68,7 +68,7 @@ Everything stays closed until its settings exist, and the pages say so. **Do the
 
 1. In Cloudflare, open the API token used by the project's builds and add **Account, D1, Edit**. The standard one [does not include it](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token). Without it, every later deploy fails.
 2. In Cloudflare, create a D1 database called `akriti-shop`, choosing Oceania for its location.
-3. Put its ID in the `d1_databases` lines in `web/wrangler.jsonc`, and take away the `//` in front of them.
+3. Put its ID in the `d1_databases` line in `web/wrangler.jsonc`. Done on 30 December 2026.
 4. Change the deploy command to `npx wrangler d1 migrations apply akriti-shop --remote && npx wrangler deploy`. It creates the tables, and updates them after later changes.
 5. Add a secret called `AUTH_SECRET` to the project: at least 32 random characters, from a password manager. Never put it in this repository.
 
