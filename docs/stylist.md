@@ -44,6 +44,7 @@ Each phase is approved on its own. Finishing one does not start the next.
 - The chat says it is an AI and can make mistakes. Check details on the product page.
 - It never comments on someone's body, and says a piece "can" or "helps to" do something. It never promises.
 - It follows the [customer-facing copy rules](../AGENTS.md): no unproven claims, suppliers, costs or limits on Australian Consumer Law rights.
+- It understands other languages but replies only in English, because its Hindi had mistakes. Allow another language only after a fluent reader has checked real replies.
 - Questions about where something is made get a fixed answer from our code: check the label, or ask us. The AI is not allowed to answer them, because in testing it made up an origin.
 - It cannot take orders, payments or personal details, and asks people not to share them.
 - It is told only what is already public on the product pages, plus the tags below.
