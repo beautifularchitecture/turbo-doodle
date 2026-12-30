@@ -416,8 +416,8 @@ Do not use fake countdowns, false low-stock messages, pre-ticked extras or hidde
 
 ### AI stylist
 
-- **Button:** only the stylist's round portrait with a thin gold ring and a small gold chat mark, in the bottom right corner of every page. It stays in one place. On mouse-over or keyboard focus the portrait grows and "Talk to Akriti" appears beside it; a click or tap opens the chat. Screen readers always hear the name. On phones it sits above the "Add to bag" bar.
-- **Portrait:** `web/images/akriti-portrait.webp`, a persona made with Google Gemini for this shop, wearing gold-tone jhumkas on a velvet red background. She is not a real person, and the privacy page says so. Do not use a real person's photo here: it would suggest that they are replying.
+- **Button:** only the stylist's round portrait with a thin gold ring and a small gold chat mark, in the bottom right corner of every page. It stays in one place. On mouse-over she appears in full, standing on the bottom edge of the screen, with "Talk to Akriti" across the front. With the keyboard, the round portrait grows and the words appear beside it. A click or tap opens the chat. Screen readers always hear the name. On phones it sits above the "Add to bag" bar.
+- **Portrait:** `web/images/akriti-portrait.webp` and, in full, `akriti-full.webp`: a persona made with Google Gemini for this shop, wearing gold-tone jhumkas on a velvet red background. She is not a real person, and the privacy page says so. Do not use a real person's photo here: it would suggest that they are replying.
 - **Panel:** 400 px wide on a computer, so the shop stays in view; the full screen on a phone. A velvet top with the gold title, then the chat on Blush.
 - **Messages:** the visitor's on Deep Blush, to the right. The stylist's on white, to the left. Suggested pieces follow as small cards with a photo, name, detail and price.
 - **To start:** four example questions to tap, such as "I want to look taller".
