@@ -11,6 +11,7 @@ Every font is free to use commercially (SIL Open Font License).
 import io
 import json
 import sys
+from itertools import groupby
 from pathlib import Path
 
 import pathops
@@ -20,40 +21,44 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-# Code, language, name, font package, part of the font. Shown in this order.
+# Code, language, name, font package, parts of the font. Shown in this order: English, then the languages of India,
+# then other languages, each group by how many people in Australia use the language at home (2021 Census).
 NAMES = [
-    ("en", "English", "Akriti", "cormorant-garamond", "latin"),
-    ("hi", "Hindi and Nepali", "आकृति", None, None),  # Drawn in Amita, in HangingEarring.tsx.
-    ("zh", "Chinese (Mandarin)", "阿克里蒂", "noto-serif-sc", "chinese-simplified"),
+    ("en", "English", "Ākṛti", "cormorant-garamond", "latin latin-ext"),
     ("pa", "Punjabi", "ਆਕ੍ਰਿਤੀ", "noto-serif-gurmukhi", "gurmukhi"),
-    ("ar", "Arabic", "أكريتي", "noto-naskh-arabic", "arabic"),
-    ("ta", "Tamil", "ஆகிருதி", "noto-serif-tamil", "tamil"),
-    ("bn", "Bengali", "আকৃতি", "noto-serif-bengali", "bengali"),
+    ("hi", "Hindi and Nepali", "आकृति", None, None),  # Drawn in Amita, in HangingEarring.tsx.
     ("ur", "Urdu", "آکرتی", "noto-nastaliq-urdu", "arabic"),
+    ("ta", "Tamil", "ஆகிருதி", "noto-serif-tamil", "tamil"),
     ("gu", "Gujarati", "આકૃતિ", "noto-serif-gujarati", "gujarati"),
-    ("te", "Telugu", "ఆకృతి", "noto-serif-telugu", "telugu"),
     ("ml", "Malayalam", "ആകൃതി", "noto-serif-malayalam", "malayalam"),
+    ("bn", "Bengali", "আকৃতি", "noto-serif-bengali", "bengali"),
+    ("te", "Telugu", "ఆకృతి", "noto-serif-telugu", "telugu"),
+    ("zh", "Chinese (Mandarin)", "阿克里蒂", "noto-serif-sc", "chinese-simplified"),
+    ("ar", "Arabic", "أكريتي", "noto-naskh-arabic", "arabic"),
     ("si", "Sinhala", "ආකෘති", "noto-serif-sinhala", "sinhala"),
 ]
 PANEL = 1.78  # Width over height, as .mirror in globals.css.
 MAX_WIDTH, MAX_HEIGHT = 0.88, 0.62  # The most of the panel a name can fill.
 
 
-def draw(text: str, file: Path) -> str:
-    font = TTFont(file)
-    font.flavor = None
-    data = io.BytesIO()
-    font.save(data)
-    buffer = hb.Buffer()
-    buffer.add_str(text)
-    buffer.guess_segment_properties()
-    hb.shape(hb.Font(hb.Face(data.getvalue())), buffer)
-    glyphs, order, shape, x = font.getGlyphSet(), font.getGlyphOrder(), pathops.Path(), 0
-    for info, pos in zip(buffer.glyph_infos, buffer.glyph_positions):
-        if info.codepoint == 0:
-            raise SystemExit(f"{file.name} cannot write {text}")
-        glyphs[order[info.codepoint]].draw(TransformPen(shape.getPen(glyphSet=glyphs), (1, 0, 0, 1, x + pos.x_offset, pos.y_offset)))
-        x += pos.x_advance
+def draw(text: str, files: list[Path]) -> str:
+    shape, x = pathops.Path(), 0
+    # A font can come in parts, so each letter is drawn from the first part that has it.
+    fonts = [TTFont(file) for file in files]
+    for font, letters in groupby(text, key=lambda c: next((f for f in fonts if ord(c) in f.getBestCmap()), fonts[0])):
+        font.flavor = None
+        data = io.BytesIO()
+        font.save(data)
+        buffer = hb.Buffer()
+        buffer.add_str("".join(letters))
+        buffer.guess_segment_properties()
+        hb.shape(hb.Font(hb.Face(data.getvalue())), buffer)
+        glyphs, order = font.getGlyphSet(), font.getGlyphOrder()
+        for info, pos in zip(buffer.glyph_infos, buffer.glyph_positions):
+            if info.codepoint == 0:
+                raise SystemExit(f"{files[0].name} cannot write {text}")
+            glyphs[order[info.codepoint]].draw(TransformPen(shape.getPen(glyphSet=glyphs), (1, 0, 0, 1, x + pos.x_offset, pos.y_offset)))
+            x += pos.x_advance
     shape.simplify(fix_winding=True)  # Join overlapping strokes, so the bright edge follows the outside only.
     bounds = BoundsPen(None)
     shape.draw(bounds)
@@ -73,9 +78,9 @@ lines = [
     "/** The shop name in each language, as a shape in a box from 0 to 1. Hindi has no shape here: it uses the one in HangingEarring.tsx. */",
     "export const shopNames: { lang: string; language: string; name: string; path?: string }[] = [",
 ]
-for lang, language, name, package, part in NAMES:
+for lang, language, name, package, parts in NAMES:
     entry = {"lang": lang, "language": language, "name": name}
     if package:
-        entry["path"] = draw(name, fonts / package / "files" / f"{package}-{part}-700-normal.woff2")
+        entry["path"] = draw(name, [fonts / package / "files" / f"{package}-{part}-700-normal.woff2" for part in parts.split()])
     lines.append("  { " + ", ".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in entry.items()) + " },")
 (Path(__file__).parent.parent / "lib/shopNames.ts").write_text("\n".join([*lines, "];", ""]), encoding="utf-8")

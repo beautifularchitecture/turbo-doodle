@@ -203,7 +203,15 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 5. **Magnifying lens:** on a product page, a round glass lens shows fine detail.
 6. **Signature box:** each example product shows a 3D design of a gift box in matching colours.
 
-**Order of names:** English, Hindi (also Nepali), Chinese, Punjabi, Arabic, Tamil, Bengali, Urdu, Gujarati, Telugu, Malayalam, Sinhala, then English again. For people who ask for less motion, the English name stays still. A fluent reader should check each spelling before launch.
+**Order of names:** English (written Ākṛti), then the languages of India, then other languages. Each group runs from the most to the fewest people using the language at home in Australia, in the 2021 Census ([ABS](https://www.abs.gov.au/articles/cultural-diversity-australia)). After the last name it starts again.
+
+| Group | Names, with people using the language at home |
+|---|---|
+| First | English |
+| Languages of India | Punjabi 239,033; Hindi 197,132; Urdu 111,873; Tamil 95,404; Gujarati 81,334; Malayalam 78,738; Bengali 70,116; Telugu 59,406 |
+| Other languages | Chinese (Mandarin) 685,274; Arabic 367,159; Sinhala 85,869 |
+
+The Hindi name also serves Nepali. For people who ask for less motion, the English name stays still. A fluent reader should check each spelling before launch.
 
 ### Frosted glass rules
 
