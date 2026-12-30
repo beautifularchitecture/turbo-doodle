@@ -9,14 +9,15 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 - The shop with 35 example products, search, filters, cart and care guide
 - A sample payment page, opened from the cart. It takes no card and no order, and goes away by itself when orders open
 - Akriti, the AI stylist, phases 1 and 2: she suggests pieces, and each can go in the cart from the chat
+- Accounts, with Google sign-in. Until "Publish app" is chosen in Google, only the listed test users can get in
 - "Save for later" and the Saved pieces page
 
 ## Built, but closed
 
 | Part | Opens when | Steps |
 |---|---|---|
-| Accounts | Google sign-in is connected | [Turning it on](accounts-and-orders.md#6-turning-it-on) |
-| Admin page | The same, plus the list of people | [Admin steps](accounts-and-orders.md#turning-it-on) |
+| Sign-in by emailed link | Email sending is set up | [Turning it on](accounts-and-orders.md#email-links-and-invoices) |
+| Admin page | The list of people is saved | [Admin steps](accounts-and-orders.md#turning-it-on) |
 | Contact and group order forms | The admin page is on | Nothing more to do |
 | Festival pages | The admin page is on | "Festivals" on the admin page |
 | Orders, invoices, stock numbers, "on its way" emails, discount codes, reviews and using gift cards | ABN, email sending, real products and policies are ready | [Turning it on](accounts-and-orders.md#orders) |
@@ -24,7 +25,7 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 
 ## In progress
 
-The database is connected and its tables are made. The owner has left [Google sign-in](accounts-and-orders.md#google-sign-in) and connecting Stripe for later. No code is half done. When you stop part way, write here: the branch, what works, what does not, and the next step.
+The database is connected and its tables are made. Google sign-in is connected; the owner still needs to [publish it](accounts-and-orders.md#google-sign-in), if that is not done. Connecting Stripe is left for later. No code is half done. When you stop part way, write here: the branch, what works, what does not, and the next step.
 
 ## Next
 
@@ -32,7 +33,7 @@ The owner's list is in [plan.md](plan.md#now-ready-to-launch). Do not start a la
 
 ## Not tested yet
 
-Real Google sign-in, real emails, a real Stripe payment, the "Publish" button on Cloudflare, Safari and real phones. Test each one when it opens.
+Real Google sign-in from start to finish, real emails, a real Stripe payment, the "Publish" button on Cloudflare, Safari and real phones. Test each one when it opens.
 
 ## Decisions worth knowing
 

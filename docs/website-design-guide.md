@@ -423,8 +423,8 @@ With online payment on, delivery and the full total show in the cart before the 
 
 ### Accounts
 
-- **Menu:** a fine outline of a person between Search and the cart, 1.5 px like Search. No word beside it; screen readers and mouse-over say "Account".
-- **Sign-in:** one white card on the blush background. "Continue with Google" comes first, then an email box and a gold "Email me a sign-in link" button. "New here? Create an account" swaps in a name box.
+- **Menu:** a fine outline of a person between Search and the cart, 1.5 px like Search. On wide screens it says "Sign in" beside it. Once signed in, it becomes the first letter of the person's name in a velvet circle, with their first name beside it. Phones show the icon or the letter only.
+- **Sign-in:** one white card on the blush background. "Continue with Google" comes first, then an email box and a gold "Email me a sign-in link" button. "New here? Create an account" swaps in a name box. Until emails can be sent, only the Google button shows.
 - **Account page:** a greeting with the customer's name, then orders as a simple list, delivery details, and sign out. "Delete my account" is a plain link at the end and asks once more before it acts.
 - **Invoice:** a white sheet with the feather logo and gold name, thin lines and no coloured boxes. It prints on one page without the menu, footer or stylist.
 - **Google button:** keep Google's own "G" in its own colours on white, as [Google's rules](https://developers.google.com/identity/branding-guidelines) ask.

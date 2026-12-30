@@ -15,7 +15,7 @@
 | Saved pieces, `/favourites/` | Pieces the visitor saved for later, in their own browser |
 | Festival, `/festival/` | One page for each festival, shown only between its dates. None is set up yet |
 | Gift cards, `/gift-cards/` | Buy a gift card online. Built but closed |
-| Account, `/account/` | Sign in with Google or an emailed link, see past orders and invoices, review pieces they were sent, and save delivery details. Built but closed |
+| Account, `/account/` | Sign in with Google or an emailed link, see past orders and invoices, review pieces they were sent, and save delivery details. Open with Google; the emailed link is built but closed |
 | Group orders, `/group-orders/` | Explains the steps and what to send us. Its form is built but closed, and the contact details are still in [brackets] |
 | Admin, `/admin/` | Private. Where we run the shop. Built but closed |
 | AI stylist | A chat on every page that suggests our pieces by feeling, occasion, colour and price. See [stylist.md](stylist.md) |
@@ -104,7 +104,7 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 
 | Part | Needed before it is built |
 |---|---|
-| Open accounts | Database connected, and Google or email set up |
+| Open sign-in by emailed link | Email sending set up |
 | Open orders | Accounts' database and email; ABN; real products; delivery and returns policies |
 | Stylist phase 3: favourites and tastes | Open accounts, and a wider privacy notice |
 | Stylist phase 4: stronger paid model | Enough use to justify it, and a monthly limit |
@@ -113,7 +113,7 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 | Open discount codes, gift cards and reviews | Open orders. Buying a gift card online also needs online payment |
 | First festival page | The admin page turned on; real pieces and photos |
 | Footwear collection | Samples passed, and real photos, sizes in cm and prices |
-| Turn on the admin page | Database and Google sign-in connected; see [the steps](accounts-and-orders.md#turning-it-on) |
+| Turn on the admin page | The list of admins saved; see [the steps](accounts-and-orders.md#turning-it-on) |
 
 ## Concerns
 

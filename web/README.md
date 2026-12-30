@@ -2,7 +2,7 @@
 
 Live sample: https://akriti.thebeautifularchitecture.workers.dev/
 
-Static shop front built with Next.js, with one small piece of server code for the stylist chat, sign-in, orders and payment. All but the chat stay closed until they are [set up](../docs/accounts-and-orders.md#6-turning-it-on).
+Static shop front built with Next.js, with one small piece of server code for the stylist chat, sign-in, orders and payment. All but the chat and Google sign-in stay closed until they are [set up](../docs/accounts-and-orders.md#6-turning-it-on).
 
 ```bash
 npm install
