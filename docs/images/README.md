@@ -20,3 +20,7 @@ Every photo in a type folder is from Pexels. Its page is listed in [sources.csv]
 - Do not suggest that a person or brand in a photo supports our business.
 - Photos marked "person recognisable" in `sources.csv`: Pexels' [terms](https://www.pexels.com/terms-of-service/) advise getting consent before using them to sell. Use them for ideas only.
 - Do not resell or share the photos as a collection.
+
+## AI-made images
+
+The stylist's portrait, `web/images/akriti-portrait.webp`, was made with Google Gemini. It is not a photo from Pexels or of a real person. Do not use it as a customer, a seller or a review.

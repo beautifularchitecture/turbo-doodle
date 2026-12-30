@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import portrait from "@/images/stylist.svg";
+import portrait from "@/images/akriti-portrait.webp";
 import { formatPrice, getProduct } from "@/lib/products";
 
 type Line = { from: "visitor" | "stylist"; text: string; pieces?: string[] };

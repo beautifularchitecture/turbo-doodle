@@ -417,7 +417,7 @@ Do not use fake countdowns, false low-stock messages, pre-ticked extras or hidde
 ### AI stylist
 
 - **Button:** a small round portrait and "Ask Akriti" in the gold display type on dark velvet, in the bottom right corner of every page. Nothing else: no tagline. It is not solid gold, so "Add to bag" stays the one main button. On phones it sits above the "Add to bag" bar.
-- **Portrait:** our own drawing, `web/images/stylist.svg`: hair up with white flowers, jhumkas and a cream saree. It is a drawing because a real face would suggest that a real person is replying.
+- **Portrait:** `web/images/akriti-portrait.webp`, a persona made with Google Gemini for this shop, wearing gold-tone jhumkas on a velvet red background. She is not a real person, and the privacy page says so. Do not use a real person's photo here: it would suggest that they are replying.
 - **Panel:** 400 px wide on a computer, so the shop stays in view; the full screen on a phone. A velvet top with the gold title, then the chat on Blush.
 - **Messages:** the visitor's on Deep Blush, to the right. The stylist's on white, to the left. Suggested pieces follow as small cards with a photo, name, detail and price.
 - **To start:** four example questions to tap, such as "I want to look taller".
