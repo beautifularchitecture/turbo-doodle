@@ -31,6 +31,8 @@ const NOT_CONFIRMED = /hypoallergenic|water ?-?proof|tarnish[- ]?(proof|free)|le
 const ORIGIN = /\bmade in\b|\bimported\b|\blocally (made|sourced)|\bdesigners?\b|\bartisans?\b|\binternational (label|brand)|\baustralian[- ](made|owned|label|brand)|\b(come|comes|sourced|sourcing) from\b/i;
 const ASKS_ORIGIN = /\bwhere\b.*\b(made|from|come|produced|sourced?|manufactured)\b|\bmade in\b|\bcountry\b|\bimported\b|\bsuppliers?\b|\bmanufacturers?\b|\bwho (makes|made)\b|\b(is|are|was|were) (it|this|that|these|those|they|your|the)\b.*\b(indian?|australian?|chinese|china|locally|local)\b/i;
 const ORIGIN_ANSWER = "I do not have that detail here. The label on each item states where it was made, and you can ask us before you buy.";
+/** Replies are in English only, until fluent readers have checked the others. Finds writing such as Hindi, Chinese or Arabic. */
+const OTHER_SCRIPT = /(?!\p{Script=Latin})\p{L}{2}/u;
 const SAYS_NO = /\b(not|no|cannot|never|unable|without)\b|n[’']t\b/i;
 
 /** Takes out sentences that break the shop's wording rules, in case the model forgets its instructions. */
@@ -97,6 +99,10 @@ export async function answer(chat: Line[], { model, instructions, catalogue, pat
     const tooLong = new Promise<never>((_, stop) => { timer = setTimeout(() => stop(new Error("The model took too long.")), patience); });
     const raw = await Promise.race([runAgent({ model, tools: [searchTool(catalogue)], messages }), tooLong]);
     const reply = readReply(raw, catalogue);
+    if (OTHER_SCRIPT.test(reply.text)) {
+      const text = "I can only reply in English for now." + (reply.pieces.length ? " These pieces may suit what you described." : " Please try asking in English.");
+      return { text, pieces: reply.pieces, ai: false };
+    }
     if (reply.text) return { ...reply, ai: true };
     console.error("Stylist: the model gave no usable reply.");
   } catch (error) {

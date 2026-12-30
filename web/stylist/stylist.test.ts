@@ -100,6 +100,12 @@ test("answers questions about origin itself, and removes invented origins", asyn
   assert.equal((await answer(visitor("Where can I wear a saree?"), { model: says({ text: "To a wedding." }), instructions, catalogue })).ai, true);
 });
 
+test("replies in English only", async () => {
+  const ask = (text: string) => answer(visitor("झुमके"), { model: says({ text }), instructions, catalogue });
+  assert.deepEqual(await ask("ये झुमके सुंदर हैं। [[gold-tone-jhumkas]]"), { text: "I can only reply in English for now. These pieces may suit what you described.", pieces: ["gold-tone-jhumkas"], ai: false });
+  assert.equal((await ask("Ākṛti has jhumkas for this.")).ai, true);
+});
+
 test("words for a mood do not narrow the type", () => {
   assert.ok(find("bridal earrings for a wedding").every((p) => p.path.includes("earrings")));
   assert.ok(new Set(find("something to wear to a festive evening").map((p) => p.path.split("/")[0])).size > 1);
