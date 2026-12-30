@@ -24,7 +24,7 @@ On a phone:
 - 35 example products, each with its own story, sizes and materials
 - Search, filters and a shopping bag
 - The shop name on the homepage in 10 languages, starting with Ākṛti in English, then Hindi and Punjabi
-- An AI stylist: say how you want to look or feel, and it suggests pieces from the shop
+- Akriti, an AI stylist: tell her how you want to look or feel, and she suggests pieces from the shop. She is not a real person, and we do not store the chat
 - A care guide and a page for group orders
 
 ## What is in this repository
@@ -36,5 +36,6 @@ On a phone:
 | [docs/stylist.md](docs/stylist.md) | The AI stylist: phases, technology and feeling tags |
 | [docs/website-design-guide.md](docs/website-design-guide.md) | Colours, lettering and layout |
 | [docs/images/](docs/images/README.md) | Example photos and where they came from |
+| [AGENTS.md](AGENTS.md), [.github/](docs/maintain.md#using-github-copilot) | Rules and ready-made tasks for AI helpers such as GitHub Copilot |
 
 The website updates by itself on Cloudflare when a change is merged into `main`.

@@ -27,6 +27,7 @@ Then open http://localhost:3000.
 - `lib/feelings.ts`: the feeling tags and the everyday words that match them, from `../docs/stylist.md`
 - `stylist/`: the chat's server code. **Edit `instructions.txt` to change how it speaks.** `chat.ts` checks each message and reply, `agent.ts` is the model-and-tools loop, `model.ts` connects to the AI model, `search.ts` is its catalogue search
 - `components/Stylist.tsx`: the chat button and panel
+- `scripts/screenshots.mjs`: retakes the pictures in the main README
 - `lib/search.ts`, `lib/filters.ts`: search and the filter panel
 - `lib/shopNames.ts`: the shop name in each language for the homepage panel, made by `scripts/shop-names.py`
 - `lib/story.ts`: the titles shown above each part of a product's story
