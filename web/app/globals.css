@@ -452,18 +452,30 @@ main > .example-note { margin-bottom: 16px; }
   position: fixed; z-index: 4; right: max(28px, env(safe-area-inset-right)); bottom: calc(28px + env(safe-area-inset-bottom));
   width: 100px; height: 100px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
 }
-.stylist-button img, .stylist-top img { display: block; flex: none; width: 100%; height: 100%; border: 2px solid var(--gold-light); border-radius: 50%; }
-.stylist-button img { transform-origin: bottom right; box-shadow: 0 12px 30px -10px rgb(35 10 15 / 0.65); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.stylist-face, .stylist-top img { display: block; flex: none; width: 100%; height: 100%; border: 2px solid var(--gold-light); border-radius: 50%; }
+.stylist-face { transform-origin: bottom right; box-shadow: 0 12px 30px -10px rgb(35 10 15 / 0.65); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .stylist-button svg { position: absolute; right: -2px; bottom: 0; width: 32px; height: 32px; padding: 7px; border: 2px solid var(--velvet-dark); border-radius: 50%; background: var(--gold-light); fill: none; stroke: var(--velvet-dark); stroke-width: 2; stroke-linejoin: round; }
 .stylist-button span {
   position: absolute; right: calc(160% + 14px); top: 20%; padding: 9px 18px 11px; border-radius: 24px; background: var(--velvet-dark); color: var(--gold-light);
   font: 600 1.375rem/1 var(--font-heading); white-space: nowrap; opacity: 0; transform: translateY(-50%); transition: opacity 0.25s; pointer-events: none;
 }
-.stylist-button:focus-visible img { transform: scale(1.6); }
+.stylist-button:focus-visible .stylist-face { transform: scale(1.6); }
 .stylist-button:focus-visible span { opacity: 1; }
 @media (hover: hover) {
-  .stylist-button:hover img { transform: scale(1.6); }
+  .stylist-button:hover .stylist-face { transform: scale(1.6); }
   .stylist-button:hover span { opacity: 1; }
+}
+/* On a computer, pointing at her shows the full figure, standing on the bottom edge of the screen. */
+.stylist-figure { display: none; }
+@media (hover: hover) and (min-width: 761px) {
+  .stylist-figure {
+    position: absolute; right: -12px; bottom: -28px; display: block; width: auto; max-width: none; height: min(440px, 62vh);
+    filter: drop-shadow(0 10px 24px rgb(35 10 15 / 0.4)); opacity: 0; transform: translateY(28px); transition: opacity 0.3s, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); pointer-events: none;
+  }
+  .stylist-face, .stylist-button svg { transition: opacity 0.25s, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .stylist-button:hover .stylist-figure { opacity: 1; transform: none; pointer-events: auto; }
+  .stylist-button:hover .stylist-face, .stylist-button:hover svg { opacity: 0; transform: none; }
+  .stylist-button:hover span { top: auto; right: calc(min(440px, 62vh) * 0.3625 - 12px); bottom: -8px; transform: translateX(50%); }
 }
 .stylist-top img { width: 76px; height: 76px; }
 .stylist-button[hidden] { display: none; }
