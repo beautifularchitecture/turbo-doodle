@@ -61,9 +61,9 @@ def draw(text: str, files: list[Path]) -> str:
     shape.draw(bounds)
     left, bottom, right, top = bounds.bounds
     scale = min(MAX_WIDTH * PANEL / (right - left), MAX_HEIGHT / (top - bottom))
-    # Start at the left, so the earring hides less of a short name, and centre it from top to bottom.
+    # Centre it both ways.
     # The box is 0 to 1 both ways, so widths are divided by the panel's shape.
-    place = (scale / PANEL, 0, 0, -scale, (1 - MAX_WIDTH) / 2 - left * scale / PANEL, 0.5 + (bottom + top) / 2 * scale)
+    place = (scale / PANEL, 0, 0, -scale, 0.5 - (left + right) / 2 * scale / PANEL, 0.5 + (bottom + top) / 2 * scale)
     pen = SVGPathPen(None, ntos=lambda n: f"{n:.4f}".rstrip("0").rstrip("."))
     shape.draw(TransformPen(pen, place))
     return pen.getCommands()
