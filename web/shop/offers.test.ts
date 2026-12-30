@@ -133,7 +133,7 @@ test("a gift card can pay for everything, or leave enough for Stripe to take", (
 }));
 
 test("a gift card is bought, emailed once and refunded only if unused", () => withStripe(async (asked, stripe) => {
-  const { shop, guest, boss, buy, paid, left } = await start(PAY);
+  const { shop, guest, boss, buy, news, paid, left } = await start(PAY);
   const id = newId();
   const ask = (more = {}) => guest.go("POST", "/api/gift-cards", { requestId: id, cents: 1500, name: "Test Person", email: "me@example.com", ...more });
   assert.equal((await ask({ cents: 1 })).status, 400);
@@ -153,7 +153,7 @@ test("a gift card is bought, emailed once and refunded only if unused", () => wi
   const spent = (await buy([code])).body.order;
   const refund = () => boss.go("POST", `/api/admin/gift-cards/${reference}/refund`, {});
   assert.equal((await refund()).status, 400, "part of it is spent");
-  await boss.go("PUT", `/api/admin/orders/${spent.reference}`, { status: "cancelled" });
+  await news("checkout.session.expired", { client_reference_id: spent.reference });
   assert.equal(left(), 1500);
   stripe.working = false;
   await assert.rejects(refund());
