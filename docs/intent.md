@@ -72,7 +72,7 @@ Decision: go ahead / not now / no
 - **Why:** the owner asked for it. Orders and invoices need a reliable record, and returning customers should not type everything again.
 - **Limits:** no passwords or card details kept by us. An account is always optional. Guests' orders are matched to their account later by email. Keep the database easy to change.
 - **How we will know:** a test customer orders as a guest, signs in with the same email, and finds that order and its invoice.
-- **Decision:** go ahead. Built, and closed until its settings and the launch list are done. Replaces order requests by email, below. See [accounts and orders](accounts-and-orders.md).
+- **Decision:** go ahead. Built. Accounts are open with Google sign-in; orders stay closed until their settings and the launch list are done. Replaces order requests by email, below. See [accounts and orders](accounts-and-orders.md).
 
 ### Online payment
 

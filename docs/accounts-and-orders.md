@@ -7,9 +7,9 @@ How customers sign in, check out and find past orders. Agreed on 30 December 202
 | Part | What it does | Status |
 |---|---|---|
 | Guest checkout | Order with a name, email and delivery address. No account needed | Built, closed |
-| Sign in with Google | One click, no password | Built, closed |
+| Sign in with Google | One click, no password | Open |
 | Create an account by email | Enter a name and email, then click a link we send. No password | Built, closed |
-| Account page | Past orders, saved delivery details, sign out, delete account | Built, closed |
+| Account page | Past orders, saved delivery details, sign out, delete account | Open |
 | Invoice | A page to view and print for each order, and the same details by email | Built, closed |
 | Payment | Pay by card on Stripe's own page | Built, closed |
 
@@ -82,13 +82,13 @@ Done on 30 December 2026. The steps are kept in case we need them again.
 
 ### Google sign-in
 
-**Not done yet: left for later on 30 December 2026.** The shop works without it, and accounts stay closed.
+**Connected on 31 December 2026.** Accounts are open on the live site. Step 5 decides who can use them.
 
 1. Sign in to [Google Cloud](https://console.cloud.google.com/auth/overview) with the shop's own Google account, not a personal one. Create a project called "Akriti" and choose "Get started". Use the shop's email address for support, because customers may see it, and choose "External". Leave the logo out, because Google must [check the app first](https://support.google.com/cloud/answer/13461325?hl=en).
 2. Under "Clients", create a client of the type "Web application".
 3. Add this redirect address exactly: `https://akriti.thebeautifularchitecture.workers.dev/api/auth/callback/google`. Add a second one when we have our own web address.
 4. Save its two values in Cloudflare as the secrets `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Google [shows the second one only once](https://support.google.com/cloud/answer/15549257?hl=en).
-5. Under "Audience", choose "Publish app". Until then, [only listed test users can sign in](https://support.google.com/cloud/answer/10311615).
+5. Under "Audience", choose "Publish app". If it is disabled, fill in "Branding" first: the name, support email, home page, `/privacy/` page, authorised domain `thebeautifularchitecture.workers.dev` and contact email. Until then, [only listed test users can sign in](https://support.google.com/cloud/answer/10311615).
 6. Sign in on the live site to test it. A new redirect address can take from five minutes to a few hours to work.
 
 Accounts open to customers as soon as the two secrets are saved. Orders and payment stay closed.

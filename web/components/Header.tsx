@@ -7,6 +7,7 @@ import { SearchBox } from "@/components/SearchBox";
 import { ShopMenu } from "@/components/ShopMenu";
 import feather from "@/images/logo-feather.webp";
 import { useBag } from "@/lib/bag";
+import { useShop } from "@/lib/shop";
 import { site } from "@/lib/site";
 
 const links = [
@@ -33,12 +34,7 @@ export function Header() {
         ))}
       </nav>
       <SearchBox />
-      <Link href="/account/" className="account-link" title="Account" aria-current={path.startsWith("/account/") ? "page" : undefined}>
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-          <circle cx="12" cy="8" r="4" /><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
-        </svg>
-        <span className="visually-hidden">Account</span>
-      </Link>
+      <AccountLink path={path} />
       <Link href="/cart/" className="cart-link" title="Cart">
         <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
           <linearGradient id="cart-gold" x1="0" y1="0" x2="1" y2="1">
@@ -51,5 +47,23 @@ export function Header() {
         {count > 0 && <span className="cart-count">{count}<span className="visually-hidden"> in your cart</span></span>}
       </Link>
     </header>
+  );
+}
+
+/** Says "Sign in" once accounts are open, then the first name of whoever is signed in. */
+function AccountLink({ path }: { path: string }) {
+  const shop = useShop();
+  const name = shop?.user && (shop.user.name || shop.user.email);
+  const label = name ? name.split(/[\s@]/)[0] : shop?.google || shop?.email ? "Sign in" : null;
+  return (
+    <Link href="/account/" className="account-link" title={name ? "Your account" : "Account"} aria-current={path.startsWith("/account/") ? "page" : undefined}>
+      {name ? <span className="account-letter" aria-hidden="true">{[...name][0].toUpperCase()}</span> : (
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" /><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+        </svg>
+      )}
+      {label && <span className="account-name">{label}</span>}
+      <span className="visually-hidden">{label ? name && ", your account" : "Account"}</span>
+    </Link>
   );
 }

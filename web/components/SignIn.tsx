@@ -60,6 +60,8 @@ export function SignIn({ shop, notice }: { shop: Shop; notice?: string }) {
     );
   }
 
+  // Until emails can be sent, Google is the only way in.
+  const googleOnly = shop.google && !shop.email;
   return (
     <section className="sheet">
       <h2>{isNew ? "Create an account" : "Sign in"}</h2>
@@ -74,18 +76,18 @@ export function SignIn({ shop, notice }: { shop: Shop; notice?: string }) {
         </svg>
         Continue with Google
       </button>
-      <p className="or"><span>or</span></p>
-      <form onSubmit={submit} noValidate>
+      {!googleOnly && <p className="or"><span>or</span></p>}
+      {!googleOnly && <form onSubmit={submit} noValidate>
         {isNew && <Field name="name" label="Your name" problems={problems} autoComplete="name" maxLength={80} />}
         <Field name="email" label="Email" problems={problems} type="email" inputMode="email" autoComplete="email" />
         <button type="submit" className="button" disabled={!shop.email} aria-disabled={busy}>{isNew ? "Create my account" : "Email me a sign-in link"}</button>
-      </form>
+      </form>}
       <p role="alert" className="problem">{failed}</p>
       {!open && <p className="small">Accounts are not open yet.</p>}
-      <p className="sheet-end">
+      {googleOnly ? <p className="sheet-end">New here? This creates your account too.</p> : <p className="sheet-end">
         {isNew ? "Already have an account? " : "New here? "}
         <button type="button" className="text-link" onClick={() => { setNew(!isNew); setProblems({}); }}>{isNew ? "Sign in" : "Create an account"}</button>
-      </p>
+      </p>}
       <p className="small">No password needed. You can also order as a guest. <Link href="/privacy/">Privacy</Link></p>
     </section>
   );
