@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { MessageForm } from "@/components/MessageForm";
 import { PageTop } from "@/components/PageTop";
 
 export const metadata: Metadata = { title: "Help" };
@@ -26,6 +27,7 @@ export default function Page() {
         <p><strong>Change of mind:</strong> [your policy]</p>
         <h2 id="contact">Contact</h2>
         <p>{site.contact}</p>
+        <MessageForm kind="question" />
       </div>
     </>
   );

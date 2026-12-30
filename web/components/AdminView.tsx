@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { AdminMessages } from "@/components/AdminMessages";
 import { AdminOrders } from "@/components/AdminOrders";
 import { AdminProducts } from "@/components/AdminProducts";
 import { useShop } from "@/lib/shop";
 
 export function AdminView() {
   const shop = useShop();
-  const [tab, setTab] = useState<"products" | "orders">("products");
+  const [tab, setTab] = useState<"products" | "orders" | "messages">("products");
   if (!shop) return <p role="status">One moment…</p>;
   if (!shop.admin) {
     return (
@@ -21,11 +22,13 @@ export function AdminView() {
   return (
     <>
       <div className="admin-tabs">
-        {(["products", "orders"] as const).map((name) => (
-          <button key={name} type="button" className="pill" aria-pressed={tab === name} onClick={() => setTab(name)}>{name === "products" ? "Products" : "Orders"}</button>
+        {(["products", "orders", "messages"] as const).map((name) => (
+          <button key={name} type="button" className="pill" aria-pressed={tab === name} onClick={() => setTab(name)}>{name[0].toUpperCase() + name.slice(1)}</button>
         ))}
       </div>
-      {tab === "products" ? <AdminProducts /> : <AdminOrders canRefund={shop.payment} />}
+      {tab === "products" && <AdminProducts />}
+      {tab === "orders" && <AdminOrders canRefund={shop.payment} />}
+      {tab === "messages" && <AdminMessages />}
     </>
   );
 }

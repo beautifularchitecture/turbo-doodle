@@ -9,7 +9,13 @@ import { clearBag } from "@/lib/bag";
 export function OrderPaid() {
   const number = useSearchParams().get("number")?.match(/^[A-Z0-9]{8}$/)?.[0];
   useEffect(() => {
-    if (number) clearBag();
+    if (!number) return;
+    clearBag();
+    try {
+      sessionStorage.removeItem("order");
+    } catch {
+      // Storage is blocked.
+    }
   }, [number]);
   return (
     <>

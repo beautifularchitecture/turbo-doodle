@@ -26,6 +26,7 @@ export function Footer() {
             <strong>Help</strong>
             <Link href="/help/#delivery">Delivery</Link>
             <Link href="/help/#returns">Returns</Link>
+            <Link href="/favourites/">Saved pieces</Link>
             <Link href="/care/">Care guide</Link>
             <Link href="/help/#contact">Contact</Link>
             <Link href="/privacy/">Privacy</Link>

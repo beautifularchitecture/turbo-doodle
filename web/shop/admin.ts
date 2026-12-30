@@ -1,12 +1,13 @@
 /** Answers the admin page, and the website build that reads what it published. */
-import { desc, eq, max } from "drizzle-orm";
+import { and, desc, eq, max } from "drizzle-orm";
 import { sheet as startingSheet } from "../generated/sheet.ts";
 import { ORDER_STATUSES, type OrderStatus } from "../lib/order.ts";
-import { type Cells, readCells, readSheet, SHEET, toCsv } from "../scripts/sheet.ts";
+import { type Cells, readCells, readQuantity, readSheet, SHEET, toCsv } from "../scripts/sheet.ts";
 import { type Database, openDatabase, type ShopEnv, whatIsOpen } from "./env.ts";
 import { allOrders, markRefunded, paymentOf, type Person, setStatus } from "./orders.ts";
 import { payments } from "./payment.ts";
-import { photos, products, publishes } from "./schema.ts";
+import { sentEmail } from "./email.ts";
+import { messages, photos, products, publishes, stock } from "./schema.ts";
 
 /** D1 holds at most 2 MB in one row. */
 const MAX_ROW = 1_900_000;
@@ -52,20 +53,32 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
     const [rows, last] = [await everything(db), await newest(db)];
     const sheet = toCsv(rows.map((r) => r.cells));
     return reply({
-      products: rows, changed: rows.length > 0 && sheet !== last?.sheet, live: Boolean(env.DEPLOY_HOOK && env.BUILD_KEY),
+      stock: await db.select().from(stock), products: rows, changed: rows.length > 0 && sheet !== last?.sheet, live: Boolean(env.DEPLOY_HOOK && env.BUILD_KEY),
       published: last ? { at: last.publishedAt, by: last.publishedBy } : null, photos: (await db.select({ name: photos.name }).from(photos)).map((p) => p.name),
     });
   }
 
   if (area === "products" && name && method === "PUT") {
     if (!CODE.test(name)) return refuse(400, 'The code needs small letters, numbers and hyphens only, such as "red-jhumkas".');
-    const body = (await request.json().catch(() => null)) as { cells?: unknown; seen?: string | null } | null;
+    const body = (await request.json().catch(() => null)) as { cells?: unknown; seen?: string | null; counts?: unknown } | null;
     const cells = tidy(body?.cells, name);
     if (typeof cells === "string") return refuse(400, cells);
     const [now] = await db.select().from(products).where(eq(products.code, name));
     // Two people editing the same piece must not wipe out each other's work.
     if ((now?.updatedAt.toISOString() ?? null) !== (body?.seen ?? null)) {
       return refuse(409, now ? `${now.updatedBy} changed this piece after you opened it. Reload the page, then make your change again.` : "This piece was deleted after you opened it.");
+    }
+    const counts = Array.isArray(body?.counts) ? (body.counts as { option?: unknown; was?: unknown; now?: unknown }[]) : [];
+    const current = counts.length ? await db.select().from(stock).where(eq(stock.slug, name)) : [];
+    const isCount = (n: unknown) => n === null || (Number.isInteger(n) && (n as number) >= 0 && (n as number) < 100_000);
+    for (const { option, was, now: next } of counts) {
+      if (typeof option !== "string" || option.length > 100 || !isCount(was) || !isCount(next)) return refuse(400, "The number you have must be a whole number, or empty.");
+      // An order can arrive while the form is open.
+      if ((current.find((r) => r.option === option)?.left ?? null) !== was) return refuse(409, "Someone bought this piece while you were editing, so the number changed. Reload the page, then try again.");
+    }
+    for (const { option, now: next } of counts as { option: string; now: number | null }[]) {
+      if (next === null) await db.delete(stock).where(and(eq(stock.slug, name), eq(stock.option, option)));
+      else await db.insert(stock).values({ slug: name, option, left: next }).onConflictDoUpdate({ target: [stock.slug, stock.option], set: { left: next } });
     }
     await db.insert(products).values({ code: name, cells, position: now?.position ?? (await nextPosition(db)), ...by }).onConflictDoUpdate({ target: products.code, set: { cells, ...by } });
     return reply({ code: name, cells, ...by });
@@ -82,9 +95,17 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
     const { problems } = readSheet(text);
     if (problems.length) return refuse(400, "Nothing was added, because the spreadsheet has something to fix.", { problems });
     const rows = readCells(text);
+    // The number we have changes with every order, so it is kept apart. An empty cell leaves it alone.
+    const counts = rows.flatMap((row) => {
+      const found = readQuantity(row.Quantity, row.Choices);
+      return typeof found === "string" ? [] : found.map(([option, left]) => ({ slug: row.Code, option, left }));
+    });
+    for (const row of rows) delete row.Quantity;
     const first = await nextPosition(db);
     const saves = rows.map((cells, i) => db.insert(products).values({ code: cells.Code, cells, position: first + i, ...by }).onConflictDoUpdate({ target: products.code, set: { cells, ...by } }));
     if (saves.length) await db.batch(saves as [(typeof saves)[0], ...typeof saves]);
+    const numbers = counts.map((c) => db.insert(stock).values(c).onConflictDoUpdate({ target: [stock.slug, stock.option], set: { left: c.left } }));
+    if (numbers.length) await db.batch(numbers as [(typeof numbers)[0], ...typeof numbers]);
     return reply({ added: rows.length });
   }
 
@@ -125,10 +146,24 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
     return reply({ status: "refunded" });
   }
   if (area === "orders" && name && method === "PUT") {
-    const { status } = (await request.json().catch(() => ({}))) as { status?: OrderStatus };
+    const { status, tracking = "" } = (await request.json().catch(() => ({}))) as { status?: OrderStatus; tracking?: string };
     if (!status || !ORDER_STATUSES.includes(status)) return refuse(400, "Choose a status.");
-    const problem = await setStatus(db, name, status);
-    return problem ? refuse(400, problem) : reply({ status });
+    if (typeof tracking !== "string" || !/^[\w .,:/&?=#+-]{0,120}$/.test(tracking)) return refuse(400, "The tracking number can hold up to 120 letters and numbers.");
+    const done = await setStatus(db, name, status, tracking.trim() || null);
+    if (typeof done === "string") return refuse(400, done);
+    if (!done.sent) return reply({ status });
+    const emailed = whatIsOpen(env).email && (await env.EMAIL!.send(sentEmail(env, done.sent)).then(() => true, (error) => (console.error(error), false)));
+    return reply({ status, emailed, tracking: done.sent.tracking });
+  }
+  if (area === "messages" && !name && method === "GET") return reply(await db.select().from(messages).orderBy(messages.done, desc(messages.id)).limit(200));
+  if (area === "messages" && /^\d+$/.test(name) && method === "PUT") {
+    const { done } = (await request.json().catch(() => ({}))) as { done?: unknown };
+    await db.update(messages).set({ done: done === true }).where(eq(messages.id, Number(name)));
+    return reply({ done: done === true });
+  }
+  if (area === "messages" && /^\d+$/.test(name) && method === "DELETE") {
+    await db.delete(messages).where(eq(messages.id, Number(name)));
+    return reply({ deleted: true });
   }
   return refuse(404, "Not found.");
 }

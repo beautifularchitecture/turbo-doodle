@@ -100,7 +100,7 @@ The products bring the strong colour. The page should not compete with them.
 | Shop name in the menu bar and footer: "Akriti" only | **Cormorant Garamond** semi-bold (600) | Matches the headings, and everyone can read it |
 | Shop name in other languages, homepage panel only | **Amita** for Hindi, **Noto Serif** and **Noto Naskh Arabic**, saved as shapes; Cormorant Garamond for English | Free to use, and one suits each script |
 | Headings | **Cormorant Garamond** | Light, graceful and calm at large sizes |
-| Everything else | **Figtree** | Clear on phones, friendly, easy to read in forms |
+| Everything else | **Jost** | Slim, classic shapes in the spirit of fashion lettering, and still clear in forms |
 
 Backup fonts: Georgia for the shop name and headings and Arial for body text.
 
@@ -117,25 +117,26 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 | Element | Phone | Desktop | Weight | Line height |
 |---|---|---|---|---|
-| Homepage headline and shop page titles | 46 px | 84 px | 400 | 1.0 |
-| Other page titles, such as About us | 40 px | 64 px | 400 | 1.05 |
-| Section heading | 34 px | 50 px | 400 | 1.1 |
-| Large statement, once per page | 40 px | 64 px | 400 | 1.04 |
+| Homepage headline and shop page titles | 40 px | 72 px | 400 | 1.0 |
+| Other page titles, such as About us | 34 px | 52 px | 400 | 1.05 |
+| Section heading | 30 px | 42 px | 400 | 1.1 |
+| Large statement, once per page | 34 px | 52 px | 400 | 1.04 |
 | Collection name on its photo | 21 px | 26 px | 500 | 1.2 |
-| Product name on its page | 38 px | 54 px | 400 | 1.06 |
-| Story headline on a product page | 34 px | 56 px | 400 | 1.1 |
-| Story part title | 26 px | 26 px | 500 | 1.2 |
-| Product name in a grid (Figtree) | 17 px | 17 px | 500 | 1.4 |
-| Body text | 17 px | 17 px | 400 | 1.65 |
-| Price on product page | 22 px | 22 px | 500 | 1.65 |
-| Button | 17 px | 17 px | 500 | 1 |
+| Product name on its page | 32 px | 44 px | 400 | 1.06 |
+| Story headline on a product page | 30 px | 46 px | 400 | 1.1 |
+| Story part title | 24 px | 24 px | 500 | 1.2 |
+| Product name in a grid (Jost) | 16 px | 16 px | 500 | 1.4 |
+| Body text | 17 px | 17 px | 400 | 1.6 |
+| Price on product page | 22 px | 22 px | 500 | 1.6 |
+| Button, in capitals with 10% spacing | 14 px | 14 px | 500 | 1.3 |
+| Menu, in capitals with 9% spacing from 1000 px wide | 15 px | 14 px | 400 | 1.6 |
 | Small text | 15 px | 15 px | 400 | 1.5 |
 
 ### Rules
 
 - Sound assured and unhurried. Start from a real detail, such as a colour, a shape or a movement, and let it do the work. Avoid plain labels such as "simple" or "handy", and avoid empty ones such as "luxury" or "exclusive".
-- Use sentence case: "Shop the collection", not "SHOP THE COLLECTION".
-- Use Cormorant Garamond at 26 px or larger. Its thin strokes are hard to read when small. The only exceptions are the shop name and the collection names on photos, which are heavier.
+- Use sentence case: "Shop the collection", not "Shop The Collection". The style sheet turns buttons and the wide menu into spaced capitals. Write their words normally, and use capitals nowhere else.
+- Use Cormorant Garamond at 24 px or larger. Its thin strokes are hard to read when small. The only exceptions are the shop name and the collection names on photos, which are heavier.
 - Never use it for prices, buttons, forms or care instructions.
 - Keep paragraphs under about 65 characters wide.
 - Align prices and measurements using equal-width numbers.
@@ -154,8 +155,8 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 ### Exact style
 
-- Height: 52 px on main buttons, 44 px minimum elsewhere
-- Side padding: 34 px
+- Height: 48 px on main buttons, 44 px minimum elsewhere
+- Side padding: 32 px
 - Fully rounded ends (26 px radius)
 - Medium weight text, not bold
 - A soft gold gradient and a light shadow on main buttons; no arrow
@@ -188,8 +189,8 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 - Maximum width for content: 1280 px. The velvet and the new arrivals row run the full width of the screen
 - Side margin: 20 px on phones, about 5% of the screen on larger sizes
 - Grid gaps: 14 px on phones, 28 px on desktop
-- Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64, 96, 150 px
-- Space between sections: 88 px on phones, 150 px on desktop
+- Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64, 96, 120 px
+- Space between sections: 72 px on phones, 120 px on desktop
 - Text is left-aligned; centre only very short messages
 - Photos have 22 px rounded corners; those that tilt have a faint shadow
 - Separate content with space first, then a soft tint, then a hairline if still needed
@@ -570,7 +571,7 @@ The main values, copied from `web/app/globals.css`. If they differ, that file is
   --gold: linear-gradient(135deg, #F0DBA3, #D8B66A 55%, #C39A4B);
 
   --font-heading: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Figtree Variable", Arial, sans-serif;
+  --font-body: "Jost Variable", Arial, sans-serif;
 
   --radius: 22px;
   --gutter: max(5vw, 20px);

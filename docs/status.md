@@ -8,7 +8,8 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 
 - The shop with 35 example products, search, filters, cart and care guide
 - A sample payment page, opened from the cart. It takes no card and no order, and goes away by itself when orders open
-- Akriti, the AI stylist, phase 1
+- Akriti, the AI stylist, phases 1 and 2: she suggests pieces, and each can go in the cart from the chat
+- "Save for later" and the Saved pieces page
 
 ## Built, but closed
 
@@ -16,7 +17,8 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 |---|---|---|
 | Accounts | Google sign-in is connected | [Turning it on](accounts-and-orders.md#6-turning-it-on) |
 | Admin page | The same, plus the list of people | [Admin steps](accounts-and-orders.md#turning-it-on) |
-| Orders and invoices | ABN, email sending, real products and policies are ready | [Turning it on](accounts-and-orders.md#orders) |
+| Contact and group order forms | The admin page is on | Nothing more to do |
+| Orders, invoices, stock numbers and "on its way" emails | ABN, email sending, real products and policies are ready | [Turning it on](accounts-and-orders.md#orders) |
 | Online payment | Orders are open, with a Stripe account and a delivery price | [Turning it on](accounts-and-orders.md#online-payment) |
 
 ## In progress
@@ -35,6 +37,7 @@ Real Google sign-in, real emails, a real Stripe payment, the "Publish" button on
 
 | Decision | Why |
 |---|---|
+| Numbers in stock are in their own table, not with the product | Every order changes them, and they must not wait for "Publish" |
 | The build token needs the D1 permission, and the deploy command updates the database first | Without them, every deploy fails |
 | Stripe is only in `web/shop/payment.ts` | The payment company can change without touching the shop |
 | The code says "bag" where the website says "cart" | Renaming it would empty saved carts |

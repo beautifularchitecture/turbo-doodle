@@ -9,7 +9,7 @@ export const ORDER_STATUSES = ["unpaid", "new", "confirmed", "paid", "sent", "re
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 export type OrderLine = { slug: string; name: string; option: string | null; quantity: number; priceCents: number; preOrder: boolean };
 /** `totalCents` is before delivery. `deliveryCents` is null when we confirm delivery by email. */
-export type Order = { reference: string; date: string; status: OrderStatus; totalCents: number; deliveryCents: number | null; lines: OrderLine[]; buyer: Buyer };
+export type Order = { reference: string; date: string; status: OrderStatus; totalCents: number; deliveryCents: number | null; lines: OrderLine[]; buyer: Buyer; tracking: string | null };
 
 const LIMITS: Record<keyof Buyer, number> = { name: 80, email: 120, phone: 30, street: 120, suburb: 80, state: 3, postcode: 4, note: 500 };
 

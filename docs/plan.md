@@ -50,17 +50,16 @@
 
 ## Next
 
-- AI stylist phase 2: "Add to cart" on suggested pieces; see the [stylist plan](stylist.md#3-phase-2-shopping)
-- Group order form that sends requests
+- Visitor numbers without following people: switch on Web Analytics for the `akriti` project in Cloudflare. Update the privacy page first
 - Own web address connected
 
 ## Later
 
 - Footwear collection, if the trial works
-- AI stylist phase 3: favourites and saved tastes
+- AI stylist phase 3: tastes and saved pieces in an account
+- Reviews, discount codes and gift cards, once there are real customers
 - AI stylist phase 4: a stronger paid model, only if the chat is popular
 - Festival pages and "New in"
-- Python backend for stock
 
 ## How each change is built
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { MessageForm } from "@/components/MessageForm";
 import { PageTop } from "@/components/PageTop";
 
 export const metadata: Metadata = { title: "Group orders" };
@@ -30,6 +31,7 @@ export default function Page() {
           <li>the date you need it</li>
           <li>your budget, and a photo if you have one</li>
         </ul>
+        <MessageForm kind="group" />
       </div>
     </>
   );

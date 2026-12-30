@@ -7,7 +7,7 @@ A chat on the website that helps people find a piece by how they want to look or
 | Phase | What the customer gets | What it needs | Status |
 |---|---|---|---|
 | 1. Chat | Ask in their own words and see matching pieces, with a reason for each. No sign-in | Free Cloudflare AI model, a feeling tag on every product, a privacy page | Built |
-| 2. Shopping | Add suggested pieces to the cart from the chat | Orders open; see [accounts and orders](accounts-and-orders.md) | Planned |
+| 2. Shopping | Add suggested pieces to the cart from the chat | Nothing: the cart works before orders open | **Live** |
 | 3. Favourites | Save favourites, and let the stylist remember tastes | Accounts open, and a wider privacy notice | Planned |
 | 4. Stronger model | Better conversation, if many people use the chat | A paid model and a monthly spending limit | Only if needed |
 
@@ -53,11 +53,14 @@ Each phase is approved on its own. Finishing one does not start the next.
 
 ## 3. Phase 2: shopping
 
+Built on 30 December 2026.
+
 - An "Add to cart" button on each suggested piece. The customer picks any size first.
 - Checkout and the invoice are the shop's own; see [accounts and orders](accounts-and-orders.md). They replaced the dummy invoice first planned here.
 
 ## 4. Phase 3: favourites and tastes
 
+- "Save for later" is built, in the visitor's own browser. This phase links saved pieces and tastes to an account, so the stylist can use them.
 - For signed-in customers only. The chat and cart keep working without an account.
 - Save favourites and a short list of tastes, such as "likes silver tone, small earrings". Do not save whole chats.
 - The customer can see, change and delete everything saved.

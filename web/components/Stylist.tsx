@@ -6,7 +6,9 @@ import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 
 import { flushSync } from "react-dom";
 import figure from "@/images/akriti-full.webp";
 import portrait from "@/images/akriti-portrait.webp";
-import { formatPrice, getProduct } from "@/lib/products";
+import { addToBag } from "@/lib/bag";
+import { formatPrice, getProduct, type Product } from "@/lib/products";
+import { useStock } from "@/lib/stock";
 
 type Line = { from: "visitor" | "stylist"; text: string; pieces?: string[] };
 
@@ -33,6 +35,27 @@ function save(lines: Line[]) {
   }
 }
 
+/** The visitor picks any size first, then adds the piece without leaving the chat. */
+function AddPiece({ product, onOpen }: { product: Product; onOpen: () => void }) {
+  const { isGone, stock } = useStock(product);
+  const { option, slug, name } = product;
+  const [choice, setChoice] = useState(option ? "" : null);
+  const [added, setAdded] = useState(false);
+  if (stock === "sold-out") return <p className="small">Sold out</p>;
+  return (
+    <div className="stylist-add">
+      {option && (
+        <select className="pill" aria-label={`${option.name} for ${name}`} value={choice ?? ""} onChange={(e) => { setChoice(e.target.value); setAdded(false); }}>
+          <option value="" disabled>{option.name}</option>
+          {option.values.map((v) => <option key={v} disabled={isGone(v)}>{v}</option>)}
+        </select>
+      )}
+      <button type="button" className="text-link" aria-label={`Add ${name} to cart`} disabled={choice === "" || isGone(choice)} onClick={() => { addToBag(slug, choice); setAdded(true); }}>Add to cart</button>
+      <span role="status">{added && <>Added. <Link href="/cart/" onClick={onOpen}>View cart</Link></>}</span>
+    </div>
+  );
+}
+
 function Pieces({ slugs, onOpen }: { slugs: string[]; onOpen: () => void }) {
   const found = slugs.flatMap((slug) => getProduct(slug) ?? []);
   if (!found.length) return null;
@@ -48,6 +71,7 @@ function Pieces({ slugs, onOpen }: { slugs: string[]; onOpen: () => void }) {
               <span className="price">{formatPrice(p.priceCents)}{p.stock === "pre-order" && " · Pre-order"}</span>
             </span>
           </Link>
+          <AddPiece product={p} onOpen={onOpen} />
         </li>
       ))}
     </ul>

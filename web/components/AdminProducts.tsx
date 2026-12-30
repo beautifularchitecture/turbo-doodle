@@ -7,7 +7,8 @@ import { call, ShopError } from "@/lib/shop";
 import { type Cells, readSheet, toCsv } from "@/scripts/sheet";
 
 export type Saved = { code: string; cells: Cells; updatedAt: string; updatedBy: string };
-type State = { products: Saved[]; photos: string[]; changed: boolean; live: boolean; published: { at: string; by: string } | null };
+export type Count = { slug: string; option: string; left: number };
+type State = { products: Saved[]; stock: Count[]; photos: string[]; changed: boolean; live: boolean; published: { at: string; by: string } | null };
 
 /** What still needs fixing in one piece. Drafts are checked too, so nothing is a surprise later. */
 export const checkPiece = (cells: Cells) =>
@@ -63,16 +64,22 @@ export function AdminProducts() {
   if (open) {
     return (
       <AdminForm
-        saved={open === "new" ? null : open} codes={state.products.map((p) => p.code)} photos={state.photos}
+        saved={open === "new" ? null : open} codes={state.products.map((p) => p.code)} counts={open === "new" ? [] : state.stock.filter((s) => s.slug === open.code)} photos={state.photos}
         onClose={(text) => { setOpen(null); setMessage(text ?? ""); setProblems([]); void load(); window.scrollTo({ top: 0, behavior: "instant" }); }}
       />
     );
   }
 
+  const leftOf = (code: string) => {
+    // A choice that was renamed or removed can still have an old number.
+    const now = (state.products.find((p) => p.code === code)?.cells.Choices ?? "").split(";").map((c) => c.trim());
+    const rows = state.stock.filter((s) => s.slug === code && now.includes(s.option));
+    return rows.length ? rows.reduce((sum, r) => sum + r.left, 0) : null;
+  };
   const find = words.trim().toLowerCase();
   const list = checked.filter(({ code, cells, problems: count }) =>
     (!find || `${code} ${cells.Name} ${cells.Collection} ${cells.Type} ${cells.Subtype}`.toLowerCase().includes(find)) &&
-    (show === "all" || (show === "draft" ? cells.Show !== "Yes" : show === "fix" ? count > 0 : show === "sold" ? /sold/i.test(cells.Stock ?? "") : cells.Show === "Yes")));
+    (show === "all" || (show === "draft" ? cells.Show !== "Yes" : show === "fix" ? count > 0 : show === "sold" ? (/sold/i.test(cells.Stock ?? "") || leftOf(code) === 0) : cells.Show === "Yes")));
 
   return (
     <>
@@ -118,7 +125,7 @@ export function AdminProducts() {
                     </span>
                     <span className="admin-facts">
                       <span className="price">{cells.Price && /^\d/.test(cells.Price) ? `$${cells.Price}` : cells.Price || "No price"}</span>
-                      <span className="small">{cells.Show === "Yes" ? cells.Stock : "Draft"}{cells.Example === "Yes" && ", example"}</span>
+                      <span className="small">{cells.Show === "Yes" ? cells.Stock : "Draft"}{leftOf(code) !== null && `, ${leftOf(code)} left`}{cells.Example === "Yes" && ", example"}</span>
                     </span>
                   </button>
                 </li>
@@ -129,7 +136,7 @@ export function AdminProducts() {
       )}
       <div className="admin-sheet">
         <h2>Spreadsheet</h2>
-        <p>Add many pieces at once, or save a copy of everything. A piece with the same code is replaced. In Excel, save as “CSV UTF-8”.</p>
+        <p>Add many pieces at once, or save a copy of everything. A piece with the same code is replaced. A “Quantity” column sets how many you have, and leaving it out keeps the numbers as they are. In Excel, save as “CSV UTF-8”.</p>
         <input
           ref={file} type="file" accept=".csv,text/csv" hidden aria-label="Choose a spreadsheet"
           onChange={async (e) => { const chosen = e.target.files?.[0]; e.target.value = ""; if (chosen) await importSheet(await chosen.text()); }}

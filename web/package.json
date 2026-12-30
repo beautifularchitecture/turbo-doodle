@@ -17,7 +17,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/jost": "^6.0.0",
     "@fontsource/cormorant-garamond": "^6.0.0",
     "better-auth": "^1.7.32",
     "drizzle-orm": "^0.45.4",

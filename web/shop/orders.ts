@@ -1,8 +1,9 @@
-import { and, desc, eq, inArray, ne, or } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, isNull, ne, not, or } from "drizzle-orm";
 import { type Buyer, newReference, type Order, type OrderLine, type OrderStatus } from "../lib/order.ts";
 import type { Piece } from "../stylist/search.ts";
 import type { Database } from "./env.ts";
 import { orderLines, orders } from "./schema.ts";
+import { endOrder, shortage, takeStock } from "./stock.ts";
 
 export type Person = { id: string; email: string };
 const MAX_QUANTITY = 20;
@@ -28,20 +29,23 @@ export function priceLines(asked: unknown, catalogue: Piece[], allowExamples: bo
 
 const randomBelow = (max: number) => crypto.getRandomValues(new Uint32Array(1))[0] % max;
 
-/** Saves an order once. `isNew` is false when the same request was already saved. */
-export async function saveOrder(db: Database, requestId: string, lines: OrderLine[], buyer: Buyer, person: Person | null, pay: { deliveryCents: number } | null): Promise<{ order: Order; isNew: boolean }> {
+/** Saves an order once and takes its pieces out of stock. `isNew` is false when the same request was already saved. Returns a message if something ran out. */
+export async function saveOrder(db: Database, requestId: string, lines: OrderLine[], buyer: Buyer, person: Person | null, pay: { deliveryCents: number } | null): Promise<{ order: Order; isNew: boolean } | string> {
   const id = crypto.randomUUID();
-  const order: Order = { reference: newReference(randomBelow), date: new Date().toISOString(), status: pay ? "unpaid" : "new", deliveryCents: pay?.deliveryCents ?? null, totalCents: lines.reduce((sum, l) => sum + l.priceCents * l.quantity, 0), lines, buyer };
+  const order: Order = { reference: newReference(randomBelow), date: new Date().toISOString(), status: pay ? "unpaid" : "new", deliveryCents: pay?.deliveryCents ?? null, totalCents: lines.reduce((sum, l) => sum + l.priceCents * l.quantity, 0), lines, buyer, tracking: null };
   try {
     await db.batch([
-      db.insert(orders).values({ id, requestId, reference: order.reference, userId: person?.id ?? null, status: order.status, totalCents: order.totalCents, deliveryCents: order.deliveryCents, createdAt: new Date(order.date), ...buyer }),
+      db.insert(orders).values({ id, requestId, reference: order.reference, userId: person?.id ?? null, status: order.status, totalCents: order.totalCents, deliveryCents: order.deliveryCents, createdAt: new Date(order.date), stockHeld: true, ...buyer }),
       // One at a time: D1 limits how many values one command can hold.
       ...lines.map((line) => db.insert(orderLines).values({ orderId: id, ...line })),
+      ...takeStock(db, lines),
     ]);
     return { order, isNew: true };
   } catch (error) {
     const [saved] = await load(db, and(eq(orders.requestId, requestId), eq(orders.email, buyer.email)));
     if (saved) return { order: saved, isNew: false };
+    const short = await shortage(db, lines);
+    if (short) return short;
     throw error;
   }
 }
@@ -51,14 +55,15 @@ async function load(db: Database, where: ReturnType<typeof and>, limit = 50): Pr
   if (!rows.length) return [];
   const lines = await db.select().from(orderLines).where(inArray(orderLines.orderId, rows.map((r) => r.id))).orderBy(orderLines.id);
   return rows.map((r) => ({
-    reference: r.reference, date: r.createdAt.toISOString(), status: r.status, totalCents: r.totalCents, deliveryCents: r.deliveryCents,
+    reference: r.reference, date: r.createdAt.toISOString(), status: r.status, totalCents: r.totalCents, deliveryCents: r.deliveryCents, tracking: r.tracking,
     lines: lines.filter((l) => l.orderId === r.id).map(({ slug, name, option, quantity, priceCents, preOrder }) => ({ slug, name, option, quantity, priceCents, preOrder })),
     buyer: { name: r.name, email: r.email, phone: r.phone, street: r.street, suburb: r.suburb, state: r.state, postcode: r.postcode, note: r.note },
   }));
 }
 
 /** Orders made while signed in, and guest orders with the same email. Signing in has proved the email is theirs. Leaves out payments that were never finished. */
-const mine = (person: Person) => and(or(eq(orders.userId, person.id), eq(orders.email, person.email)), ne(orders.status, "unpaid"));
+const mine = (person: Person) => and(or(eq(orders.userId, person.id), eq(orders.email, person.email)), ne(orders.status, "unpaid"),
+  not(and(eq(orders.status, "cancelled"), isNotNull(orders.deliveryCents), isNull(orders.paymentId))!));
 export const myOrders = (db: Database, person: Person) => load(db, mine(person));
 export const myOrder = async (db: Database, person: Person, reference: string) =>
   (await load(db, and(mine(person), eq(orders.reference, reference))))[0] ?? null;
@@ -66,6 +71,7 @@ export const myOrder = async (db: Database, person: Person, reference: string) =
 /** Marks an order as paid. Returns it the first time only, because payment companies can send the same news twice. */
 export async function markPaid(db: Database, news: { reference: string; paymentId: string; cents: number }): Promise<Order | null> {
   const [order] = await load(db, eq(orders.reference, news.reference));
+  if (order?.status === "cancelled") console.error(`Order ${news.reference} was cancelled, then paid. Refund it by hand.`);
   if (!order || order.status !== "unpaid") return null;
   const due = order.totalCents + (order.deliveryCents ?? 0);
   if (news.cents !== due) {
@@ -77,19 +83,31 @@ export async function markPaid(db: Database, news: { reference: string; paymentI
   return changed.length ? { ...order, status: "paid" } : null;
 }
 
-export const markRefunded = (db: Database, paymentId: string) => db.update(orders).set({ status: "refunded" }).where(eq(orders.paymentId, paymentId));
+export async function markRefunded(db: Database, paymentId: string) {
+  const [order] = await db.select().from(orders).where(eq(orders.paymentId, paymentId));
+  if (order && order.status !== "refunded") await endOrder(db, order, "refunded");
+}
+
+/** The customer left the payment page. Its pieces go back on sale. */
+export async function markUnfinished(db: Database, reference: string) {
+  const [order] = await db.select().from(orders).where(eq(orders.reference, reference));
+  if (order?.status === "unpaid") await endOrder(db, order, "cancelled");
+}
 
 /** For the admin page. The newest 90, because D1 allows 100 values in one question. */
 export const allOrders = (db: Database) => load(db, undefined, 90);
 
-/** Returns a message if the status cannot be changed. Money taken online is only refunded through the payment company. */
-export async function setStatus(db: Database, reference: string, status: OrderStatus): Promise<string | null> {
-  const [found] = await db.select({ status: orders.status, paymentId: orders.paymentId }).from(orders).where(eq(orders.reference, reference));
+/** Returns a message if the status cannot be changed, or the order when it has just been sent. Money taken online is only refunded through the payment company. */
+export async function setStatus(db: Database, reference: string, status: OrderStatus, tracking: string | null): Promise<string | { sent: Order | null }> {
+  const [found] = await db.select().from(orders).where(eq(orders.reference, reference));
   if (!found) return "We could not find this order.";
   if (status === "unpaid" || found.status === "unpaid") return "This order is waiting for an online payment, so its status changes by itself.";
-  if (found.paymentId && (status === "refunded" || found.status === "refunded")) return "This was paid online. Use the refund button.";
-  await db.update(orders).set({ status }).where(eq(orders.reference, reference));
-  return null;
+  if (found.status === "cancelled" || found.status === "refunded") return `This order was ${found.status}, so it cannot be changed. Its pieces may already be sold to someone else.`;
+  if (found.paymentId && (status === "refunded" || status === "cancelled")) return "This was paid online. Use the refund button.";
+  if (status === "refunded" || status === "cancelled") await endOrder(db, found, status);
+  else await db.update(orders).set({ status, ...(status === "sent" && { tracking }) }).where(and(eq(orders.id, found.id), eq(orders.status, found.status)));
+  const [sent] = status === "sent" && found.status !== "sent" ? await load(db, eq(orders.id, found.id)) : [];
+  return { sent: sent ?? null };
 }
 
 export async function paymentOf(db: Database, reference: string) {

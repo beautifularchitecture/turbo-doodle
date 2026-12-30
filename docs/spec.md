@@ -61,10 +61,19 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 
 - The stylist is an AI called Akriti, with an AI-made portrait in the bottom right corner of every page. Clicking her opens the chat. The chat always says she is an AI.
 - Phase 1 is a chat only. It cannot take an order, a payment or personal details.
-- It suggests pieces found by our own search of the product sheet, up to three at a time, and leaves out sold-out pieces.
+- It suggests pieces found by our own search of the product sheet, up to three at a time, and leaves out sold-out pieces. Each one has an "Add to cart" button, after any size or colour is picked.
 - Each product has feeling tags, such as Elongating, Calm or Giftable. The full list of 52 is in [stylist.md](stylist.md#6-feeling-tags).
 - If the AI is unavailable or its free allowance is used up, the chat still shows pieces that match the tags.
 - The chat stays in the visitor's browser tab until they clear it or close the tab. We keep no copy.
+
+## Stock, saved pieces and messages
+
+- The admin page can hold how many we have of each piece, or of each size. An order takes them out at once, so the last one cannot be sold twice. No number means no limit. Pre-orders are not counted.
+- At 0 the shop shows "Sold out" without a new build. It never shows how many are left, to avoid pressure.
+- Cancelling, a refund before sending, or an online payment not finished within an hour puts the pieces back.
+- Marking an order as sent emails the customer once, with the tracking number if there is one.
+- "Save for later" keeps pieces in the visitor's own browser, on the Saved pieces page.
+- Contact and group order forms go to the admin page. Sold-out pieces link to the contact form.
 
 ## Planned
 
@@ -72,15 +81,12 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 |---|---|
 | Open accounts | Database connected, and Google or email set up |
 | Open orders | Accounts' database and email; ABN; real products; delivery and returns policies |
-| Stylist phase 2: add to cart from the chat | Open orders |
 | Stylist phase 3: favourites and tastes | Open accounts, and a wider privacy notice |
 | Stylist phase 4: stronger paid model | Enough use to justify it, and a monthly limit |
 | Open online payment | Open orders; a Stripe account; the delivery price |
-| Group order form that sends requests | Where requests go, and a privacy notice |
+| Open the contact and group order forms | The admin page turned on, so someone can read them |
 | Footwear collection | Samples passed, and real photos, sizes in cm and prices |
 | Turn on the admin page | Database and Google sign-in connected; see [the steps](accounts-and-orders.md#turning-it-on) |
-
-A Python backend can be added later for stock.
 
 ## Concerns
 

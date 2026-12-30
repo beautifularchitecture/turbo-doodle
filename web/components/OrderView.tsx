@@ -17,6 +17,7 @@ export function OrderView() {
   }, [number]);
   return (
     <>
+      {order?.status === "sent" && <p>Your order is on its way.{order.tracking && <> Tracking: <strong>{order.tracking}</strong></>}</p>}
       {order ? <Invoice order={order} /> : <p role="status">{problem || "One moment…"}</p>}
       <p className="no-print"><Link href="/account/">Back to your account</Link></p>
     </>
