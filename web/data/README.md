@@ -53,7 +53,11 @@ Upright, at least 1,200 pixels wide, saved as JPG, PNG or WebP. They are trimmed
 3. Check it with `npm run products`, or open a pull request.
 4. Look at the preview, then merge.
 
-## Way 2: straight from Google
+## Way 2: the admin page
+
+Once it is [turned on](../../docs/accounts-and-orders.md#turning-it-on), use the form at `/admin/`, or upload this sheet there. The website is then built from the database, and changes to this file do nothing.
+
+## Way 3: straight from Google
 
 The build reads a private Google Sheet and Drive folder instead of the files here. Set it up once:
 

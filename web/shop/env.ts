@@ -23,6 +23,12 @@ export type ShopEnv = {
   TEST_DELIVERY_CENTS?: string;
   /** For testing on your own computer only. Lets example products be ordered, and skips the ABN check. */
   ALLOW_EXAMPLES?: string;
+  /** Who can open the admin page: email addresses with commas between them. A Cloudflare secret, never in this repository. */
+  ADMIN_EMAILS?: string;
+  /** Lets the website build read the published products. Also set as a build variable. */
+  BUILD_KEY?: string;
+  /** The Cloudflare address that rebuilds the website after "Publish". */
+  DEPLOY_HOOK?: string;
   SHOP_LIMIT?: Limit;
   EMAIL_LIMIT?: Limit;
 };

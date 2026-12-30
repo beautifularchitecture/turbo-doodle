@@ -18,6 +18,9 @@ function build(env: ShopEnv, to: string, subject: string, paragraphs: string[], 
 export const signInEmail = (env: ShopEnv, to: string, url: string, minutes: number) =>
   build(env, to, `Your ${site.name} sign-in link`, [`Use this link to sign in. It works once, for ${minutes} minutes.`, "If you did not ask for it, you can ignore this email."], { label: "Sign in", url });
 
+export const adminSignInEmail = (env: ShopEnv, to: string, url: string) =>
+  build(env, to, `Sign in to ${site.name} with Google`, ["This address can open the shop's admin page, so it can only sign in with Google.", "If you did not ask to sign in, you can ignore this email."], { label: "Go to sign in", url });
+
 const itemList = (order: Order) =>
   order.lines.map((l) => `${l.quantity} x ${l.name}${l.option ? `, ${l.option}` : ""}${l.preOrder ? " (pre-order)" : ""}: ${money(l.priceCents * l.quantity)}`).join("\n");
 

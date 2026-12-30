@@ -100,7 +100,7 @@ Google needs only the database, so it can open first.
 
 **To decide:** the delivery price, and whether pre-order pieces are paid in full when ordered.
 
-**Refunds** are made in Stripe. A full refund marks the order as refunded by itself. A part refund does not change the order.
+**Refunds:** use "Refund in full" on the [admin page](#9-the-admin-page), or refund in Stripe. Either way the order is marked as refunded. A part refund does not change the order.
 
 **Changing payment company:** write the same functions for the new company in `web/shop/payment.ts`, save its keys, and change the name on the checkout and privacy pages. Orders, invoices and the database stay the same. Refund older payments in Stripe.
 
@@ -122,26 +122,48 @@ It shows the word "Invoice", our name and ABN, contact details, a unique number,
 - Only the owner should have access to the Cloudflare account, with two-step sign-in turned on.
 - If customer details are ever exposed, follow the [OAIC's steps](https://www.oaic.gov.au/privacy/notifiable-data-breaches).
 
-## 9. Next: the admin page
+## 9. The admin page
 
-Agreed on 30 December 2026. Not built yet. It needs the database and Google sign-in from section 6.
+A private page at `/admin/` where we see every item, change it, and follow orders. Built, and closed until the steps below are done.
 
 | Part | What it does |
 |---|---|
-| All items | Every product with its photo, price, stock and whether it is live or a draft. Search and filter |
-| Add or edit | A form for everything the spreadsheet holds: name, type, price, sizes, materials, care, story, tags and photos. Choices come from lists, so spelling cannot go wrong |
-| Checks | The same rules as `web/scripts/sheet.ts`, shown beside the field that needs fixing |
-| Publish | Changes stay as drafts until someone presses "Publish" |
-| Orders | Every order, with a status: new, confirmed, paid, sent, refunded |
+| All pieces | Every product with its photo, price, stock and whether it is a draft. Search, and show only drafts, sold-out pieces or ones that need fixing |
+| Add or change | A form for everything the spreadsheet holds, with lists to choose from. It says what is wrong as you type |
+| Photos | Choose one from a phone or computer. It is made smaller for you |
+| Publish | Nothing changes for customers until you press it. If something needs fixing, it says what, and the live site stays as it is |
+| Spreadsheet | Upload one to add many pieces at once. Download a copy of everything at any time |
+| Orders | The newest 90, with address, status and a full refund for online payments |
 
-**How it will work**
+**How it works**
 
-- **Who can open it:** only people on a short list of email addresses, saved in Cloudflare and not in this public repository. They sign in with Google. The server checks the list on every request.
-- **Products:** move from `web/data/products.csv` into the database with a one-time copy that is checked item by item. The spreadsheet stays as a backup, and the admin page can save a fresh copy at any time.
-- **Photos:** kept in Cloudflare R2, its file storage. Turning it on [needs a payment method on the account](https://developers.cloudflare.com/r2/get-started/), with a free allowance.
-- **The shop stays plain, fast files.** "Publish" rebuilds the site from the database, in about a minute. If a check fails, the live site stays as it is. The server reads live prices and stock from the database at checkout.
-- **History:** each change records who made it and when.
+- **Products** are in the database. The first time, "Copy them in" fills it from `web/data/products.csv`. The spreadsheet, the form and the website build all use the same checks, in `web/scripts/sheet.ts`.
+- **"Publish"** saves a whole copy of the products and rebuilds the website from it, so the shop stays plain, fast files. Prices at checkout are always the published ones.
+- **History:** every published copy is kept, with who published it and when. Each piece shows who last changed it in the database.
+- **Photos** are kept in the database, so no extra storage service is needed. The free database holds 500 MB, which is several hundred photos.
+- **Two people at once:** if someone else changed a piece after you opened it, your save is refused, so no work is lost.
 
-**To decide:** who can use it, and whether sellers can publish or only save drafts.
+**Who can open it**
+
+1. Our server checks the person's email address against a private list, on every request. The list is a Cloudflare secret, never in this repository.
+2. People on the list can only sign in with Google, not by an emailed link, and must sign in again after a week.
+3. Cloudflare Access asks them to prove who they are before the page even opens.
+
+### Turning it on
+
+Do "Database" and "Google sign-in" in section 6 first. Secrets are added in Cloudflare, in the `akriti` project's settings.
+
+1. Add the secret `ADMIN_EMAILS`: the Google address of each person who runs the shop, with commas between them. Everyone on it can change prices, publish and refund, so keep it short.
+2. In Cloudflare Zero Trust, create an Access application for our web address with the paths `admin*` and `api/admin*`. Allow only the same email addresses. See [Cloudflare's steps](https://developers.cloudflare.com/workers/configuration/cloudflare-access/#protect-a-specific-hostname-custom-domain-or-path).
+3. Open `/account/`, sign in with Google, and choose "Shop admin".
+4. Press "Copy them in", then "Publish". The page says the website will not update yet.
+5. Make up a long password of at least 32 characters. Save it as the secret `BUILD_KEY`, and again as a secret **build** variable called `BUILD_KEY`.
+6. Add a build variable `SHOP_ADDRESS` with the value `https://akriti.thebeautifularchitecture.workers.dev`. From now on the website is built from the database, not the spreadsheet file.
+7. Under Settings, Builds, create a [deploy hook](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/) for `main`. Save its address as the secret `DEPLOY_HOOK`. Treat it like a password.
+8. Change one price, press "Publish", and check the live site a few minutes later.
+
+To go back to the spreadsheet file, download a copy, save it as `web/data/products.csv`, and remove the two build variables. Photos added on the admin page must be added again to `web/data/photos/`.
+
+**Later, if we need it:** people who can save drafts but not publish.
 
 *Checked 30 December 2026.*

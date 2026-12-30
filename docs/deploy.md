@@ -37,6 +37,7 @@ Merging to `main` changes the live site, so merge only what is ready.
 | Stylist only gives plain matches | The AI is unavailable or its free daily allowance is used up. It resets at midnight UTC. Check Workers AI in the Cloudflare dashboard |
 | Stylist says something wrong | Change `web/stylist/instructions.txt` or the product's tags. To hide the chat at once, set `stylistOpen` to `false` in `web/lib/site.ts` |
 | Pages look broken in the first minute after a deploy | Wait a minute and refresh. Cloudflare is still copying the new files |
+| "Publish" worked but the site did not change | Read the build log. "Wrong key" means the two `BUILD_KEY` values differ. The old site stays live |
 | Old version still shows | Refresh, or open a private window |
 
 ## Before the first public launch

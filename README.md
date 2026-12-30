@@ -25,6 +25,7 @@ On a phone:
 - Search, filters and a shopping cart
 - The shop name on the homepage in 10 languages, starting with Ākṛti in English, then Hindi and Punjabi
 - Akriti, an AI stylist: tell her how you want to look or feel, and she suggests pieces from the shop. She is not a real person, and we do not store the chat
+- Accounts with Google or an emailed link, guest checkout, invoices, card payment and a private admin page are built. They stay closed until the business is ready
 - A care guide and a page for group orders
 
 ## What is in this repository
@@ -33,9 +34,11 @@ On a phone:
 |---|---|
 | [web/](web/README.md) | The website (Next.js), and how to run it on your computer |
 | [docs/](docs/README.md) | The plan, design and business notes |
+| [docs/status.md](docs/status.md) | What is live, what is closed and what is next |
+| [docs/accounts-and-orders.md](docs/accounts-and-orders.md) | Accounts, orders, payment and the admin page |
 | [docs/stylist.md](docs/stylist.md) | The AI stylist: phases, technology and feeling tags |
 | [docs/website-design-guide.md](docs/website-design-guide.md) | Colours, lettering and layout |
 | [docs/images/](docs/images/README.md) | Example photos and where they came from |
-| [AGENTS.md](AGENTS.md), [.github/](docs/maintain.md#using-github-copilot) | Rules and ready-made tasks for AI helpers such as GitHub Copilot |
+| [AGENTS.md](AGENTS.md), [.github/](docs/maintain.md#using-copilot-or-claude) | Rules and ready-made tasks for GitHub Copilot and Claude |
 
 The website updates by itself on Cloudflare when a change is merged into `main`.

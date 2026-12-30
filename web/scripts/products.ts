@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { shopDatabase } from "./database.ts";
 import { googleDrive } from "./google.ts";
 import type { Story } from "../lib/story.ts";
 import type { Piece } from "../stylist/search.ts";
@@ -32,11 +33,16 @@ function stop(problems: string[]): never {
 async function main() {
   const settings = path.join(root, ".env.local");
   if (existsSync(settings)) process.loadEnvFile(settings);
-  const google = googleDrive();
-  const { products, problems, warnings } = readSheet(google ? await google.sheet() : await readFile(path.join(root, "data/products.csv"), "utf8"));
+  const database = shopDatabase();
+  const google = database ? null : googleDrive();
+  const local = path.join(root, "data/products.csv");
+  const sheet = database ? await database.sheet() : google ? await google.sheet() : await readFile(local, "utf8");
+  const { products, problems, warnings } = readSheet(sheet);
   if (problems.length) stop(problems);
 
   const photos = google ? await google.photos() : await localPhotos();
+  // Photos added on the admin page come first; the example photos are still in the project.
+  for (const [name, read] of database ? await database.photos() : []) photos.set(name, read);
   await rm(out, { recursive: true, force: true });
   await mkdir(path.join(out, "photos"), { recursive: true });
 
@@ -51,7 +57,7 @@ async function main() {
   async function prepare(slug: string, label: string, { file, alt }: NamedPhoto, main: boolean) {
     const read = photos.get(file.toLowerCase());
     if (!read) {
-      problems.push(`${slug}: ${label} "${file}" was not found in ${google ? "the Drive photo folder" : "data/photos"}.`);
+      problems.push(`${slug}: ${label} "${file}" was not found in ${database ? "the admin page's photos" : google ? "the Drive photo folder" : "data/photos"}.`);
       return "";
     }
     // The example photos already come in both sizes.
@@ -117,9 +123,11 @@ async function main() {
     path.join(out, "catalogue.ts"),
     `// Made by scripts/products.ts. Do not edit; change the product sheet instead.\nimport type { Piece } from "../stylist/search.ts";\n\nexport const catalogue: Piece[] = ${JSON.stringify(catalogue, null, 2)};\n`,
   );
+  // The admin page copies this in when its product list is empty.
+  await writeFile(path.join(out, "sheet.ts"), `// Made by scripts/products.ts. Do not edit.\nexport const sheet: string = ${JSON.stringify(sheet)};\n`);
   const shown = warnings.slice(0, 5);
   if (warnings.length) console.warn(`${warnings.length} things to check before customers see this:\n${shown.map((w) => `  - ${w}`).join("\n")}${warnings.length > 5 ? `\n  - and ${warnings.length - 5} more` : ""}`);
-  console.log(`${products.length} products ready, from ${google ? "Google" : "data/products.csv"}.`);
+  console.log(`${products.length} products ready, from ${database ? "the shop's database" : google ? "Google" : "data/products.csv"}.`);
 }
 
 main().catch((error: Error) => {

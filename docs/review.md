@@ -71,6 +71,14 @@ Skip if the change does not touch sign-in, checkout or the database.
 - [ ] Any database change has its own new file in `web/migrations/`; old files are never edited
 - [ ] The privacy page still lists everything we save
 
+## Admin page
+
+Skip if the change does not touch it.
+
+- [ ] A guest and an ordinary customer are refused, on the page and on every address under `/api/admin/`
+- [ ] A piece with a mistake can be saved as a draft but not published
+- [ ] The website builds from the published copy; see the `change-shop` skill
+
 ## Safety
 
 - [ ] No passwords, keys, names, family details or personal finances in the public repository

@@ -1,0 +1,19 @@
+---
+name: use-admin
+description: Explain or change the shop's private admin page. Use when asked how to add a piece, publish, upload a spreadsheet, handle an order or refund, let someone in, or when changing the admin page itself.
+---
+
+# The admin page
+
+Read section 9 of `docs/accounts-and-orders.md` first. An AI helper cannot open the real page or its database, so guide the owner through it. Never ask for a password, key or customer's details.
+
+| To | Do this at `/admin/` |
+|---|---|
+| Add or change a piece | "Add a piece", or choose one. Fill in the form, then "Save" |
+| Let customers see it | Tick "Show in the shop", save, then "Publish". It takes a few minutes |
+| Add many pieces | "Upload a spreadsheet". The columns are in `web/data/README.md` |
+| Hide a piece | Untick "Show in the shop", save, publish |
+| Refund an online payment | "Orders", open it, "Refund in full" |
+| Let someone in, or remove them | The owner changes `ADMIN_EMAILS` in Cloudflare, and the Access list |
+
+To change the page itself, edit `web/shop/admin.ts` and `web/components/Admin*.tsx`, then follow the `change-shop` skill. Checks on products belong in `web/scripts/sheet.ts`, because the form, the spreadsheet and the build all use it.

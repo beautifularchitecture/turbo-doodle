@@ -64,7 +64,7 @@ export function makeShop(settings: Partial<ShopEnv> = {}) {
     const cookies = new Map<string, string>();
     async function go(method: string, path: string, body?: unknown, headers: Record<string, string> = {}) {
       const response = await handleShop(new Request(SITE + path, {
-        method, body: body === undefined ? undefined : JSON.stringify(body),
+        method, body: body === undefined ? undefined : typeof body === "string" ? body : JSON.stringify(body),
         headers: { ...(method !== "GET" && { Origin: SITE, "Content-Type": "application/json" }), Cookie: [...cookies].map(([k, v]) => `${k}=${v}`).join("; "), ...headers },
       }), env, catalogue, () => {});
       for (const cookie of response.headers.getSetCookie()) {

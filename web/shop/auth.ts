@@ -1,7 +1,8 @@
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { betterAuth } from "better-auth/minimal";
 import { magicLink } from "better-auth/plugins/magic-link";
-import { signInEmail } from "./email.ts";
+import { isAdmin } from "./admin.ts";
+import { adminSignInEmail, signInEmail } from "./email.ts";
 import { type Database, type ShopEnv, whatIsOpen } from "./env.ts";
 import * as schema from "./schema.ts";
 
@@ -33,7 +34,11 @@ export function makeAuth(env: ShopEnv, db: Database, origin: string) {
           expiresIn: MINUTES * 60,
           storeToken: "hashed",
           // The code sits after "#", so it never reaches server logs, and email scanners that open links do not use it up.
-          sendMagicLink: async ({ email, token }) => void (await env.EMAIL!.send(signInEmail(env, email, `${origin}/account/#token=${token}`, MINUTES))),
+          sendMagicLink: async ({ email, token }) => {
+            // The admin page can change prices, so the people who run the shop can only use Google.
+            const useGoogle = open.google && !env.ALLOW_EXAMPLES && isAdmin(env, { email: email.toLowerCase() });
+            await env.EMAIL!.send(useGoogle ? adminSignInEmail(env, email, `${origin}/account/`) : signInEmail(env, email, `${origin}/account/#token=${token}`, MINUTES));
+          },
         })]
       : [],
     advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] } },
