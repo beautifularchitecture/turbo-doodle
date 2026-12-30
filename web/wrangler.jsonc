@@ -22,9 +22,9 @@
     // "SHOP_EMAIL": "[where new orders go]",
     // "ORDERS_OPEN": "yes"
   },
-  // Accounts and orders stay closed until the database is connected. The build's API token needs the D1 permission first,
-  // or every deploy fails. Steps: ../docs/accounts-and-orders.md#6-turning-it-on
-  // "d1_databases": [{ "binding": "DB", "database_name": "akriti-shop", "database_id": "[ID from Cloudflare]", "migrations_dir": "migrations" }],
+  // The shop's database. The ID is not a secret. The build's API token needs the D1 permission, or every deploy fails.
+  // Accounts and orders also need their own settings: ../docs/accounts-and-orders.md#6-turning-it-on
+  "d1_databases": [{ "binding": "DB", "database_name": "akriti-shop", "database_id": "b35eaf49-2adc-4cf8-96c7-83df03758581", "migrations_dir": "migrations" }],
   // "send_email": [{ "name": "EMAIL" }],
   // Messages from one connection each minute. Approximate, and counted separately in each Cloudflare location.
   "ratelimits": [

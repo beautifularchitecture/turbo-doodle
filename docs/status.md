@@ -13,7 +13,7 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 
 | Part | Opens when | Steps |
 |---|---|---|
-| Accounts | The database and Google sign-in are connected | [Turning it on](accounts-and-orders.md#6-turning-it-on) |
+| Accounts | Google sign-in is connected | [Turning it on](accounts-and-orders.md#6-turning-it-on) |
 | Admin page | The same, plus the list of people | [Admin steps](accounts-and-orders.md#turning-it-on) |
 | Orders and invoices | ABN, email sending, real products and policies are ready | [Turning it on](accounts-and-orders.md#orders) |
 | Online payment | Orders are open, with a Stripe account and a delivery price | [Turning it on](accounts-and-orders.md#online-payment) |
@@ -34,7 +34,7 @@ Real Google sign-in, real emails, a real Stripe payment, the "Publish" button on
 
 | Decision | Why |
 |---|---|
-| The `d1_databases` lines in `web/wrangler.jsonc` stay commented out until the owner adds D1 to the build token | Every deploy would fail |
+| The build token needs the D1 permission, and the deploy command updates the database first | Without them, every deploy fails |
 | Stripe is only in `web/shop/payment.ts` | The payment company can change without touching the shop |
 | The code says "bag" where the website says "cart" | Renaming it would empty saved carts |
 | The website is plain files, rebuilt by "Publish" | Fast, free and safe if the database has a problem |

@@ -29,7 +29,7 @@ Products are examples with made-up prices and details. The shop and product page
 | Can read a private Google Sheet and Drive folder | Ready to connect; see the [product sheet guide](../web/data/README.md) |
 | One small piece of server code, for the stylist chat, sign-in and orders | It keeps the AI model, prices and customer details away from the visitor's browser |
 | Cloudflare Workers AI for the chat | Free within a daily allowance; no key to look after |
-| Cloudflare D1 database for customers and orders, through Drizzle | Free at our size, and can move to another database later. Not connected yet |
+| Cloudflare D1 database for customers and orders, through Drizzle | Free at our size, and can move to another database later |
 | Sign-in without passwords | Nothing for a thief to steal, and nothing to forget |
 
 ## Rules every page follows
