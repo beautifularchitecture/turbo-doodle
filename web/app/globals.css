@@ -449,14 +449,12 @@ main > .example-note { margin-bottom: 16px; }
 
 /* Stylist chat: a corner panel on a computer, the whole screen on a phone */
 .stylist-button {
-  position: fixed; z-index: 4; right: max(20px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom));
-  display: flex; align-items: center; gap: 14px; padding: 6px 28px 6px 6px; border: 1px solid var(--brass); border-radius: 48px;
-  background: var(--velvet-dark); color: var(--cream); box-shadow: 0 14px 34px -10px rgb(35 10 15 / 0.6); font: 400 0.9375rem/1.35 var(--font-body); text-align: left; cursor: pointer;
+  position: fixed; z-index: 4; right: max(24px, env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 14px; padding: 5px 26px 5px 5px; border: 1px solid rgb(216 182 106 / 0.55); border-radius: 40px;
+  background: var(--velvet-dark); color: var(--gold-light); box-shadow: 0 10px 28px -12px rgb(35 10 15 / 0.6); font: 600 1.625rem/1 var(--font-heading); cursor: pointer; transition: border-color 0.3s;
 }
-.stylist-button span > * { display: block; }
-.stylist-button strong { color: var(--gold-light); font-size: 1.125rem; font-weight: 500; }
-.stylist-button img, .stylist-top img { flex: none; width: 82px; height: 82px; border: 2px solid var(--gold-light); border-radius: 50%; }
-@media (hover: hover) { .stylist-button:hover { box-shadow: 0 0 0 4px rgb(216 182 106 / 0.35), 0 14px 34px -10px rgb(35 10 15 / 0.6); } }
+.stylist-button img, .stylist-top img { flex: none; width: 54px; height: 54px; border: 1px solid var(--gold-light); border-radius: 50%; }
+@media (hover: hover) { .stylist-button:hover { border-color: var(--gold-light); } }
 .stylist-button[hidden] { display: none; }
 .stylist {
   position: fixed; z-index: 6; inset: auto 20px 20px auto; width: 400px; max-width: none; height: min(640px, 100dvh - 40px); max-height: none; margin: 0; padding: 0;
@@ -468,14 +466,11 @@ main > .example-note { margin-bottom: 16px; }
   display: flex; align-items: center; gap: 14px; padding: 12px 10px 12px 16px; border-bottom: 2px solid var(--brass);
   background: radial-gradient(90% 180% at 10% -20%, #8f1f38, transparent 65%), var(--velvet-dark);
 }
-.stylist-top img { width: 72px; height: 72px; }
-.stylist-top p { color: var(--cream); font-size: 0.9375rem; line-height: 1.35; }
 .stylist-top h2 { color: var(--gold-light); font-size: 1.75rem; font-weight: 600; }
 .stylist-top button { margin-left: auto; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--cream); font: inherit; font-size: 1rem; cursor: pointer; }
 .stylist-top :focus-visible { outline-color: var(--cream); }
 .stylist-log { position: relative; flex: 1; min-height: 0; padding: 18px; overflow-y: auto; overscroll-behavior: contain; }
 .stylist-log:focus-visible { outline-offset: -3px; }
-.stylist-promise { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); color: var(--stone); font-size: 0.9375rem; line-height: 1.5; }
 .stylist-line { width: fit-content; max-width: 88%; padding: 11px 16px; border: 1px solid var(--hairline); border-radius: 18px 18px 18px 5px; background: var(--white); font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
 .stylist-line[data-from="visitor"] { margin-left: auto; border-color: transparent; border-radius: 18px 18px 5px; background: #f0d9d0; }
 .stylist-turn, .stylist-turn + .stylist-line, .stylist-problem { margin-top: 14px; }
@@ -492,6 +487,7 @@ main > .example-note { margin-bottom: 16px; }
 .stylist-form textarea { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid var(--field-border); border-radius: 14px; background: var(--white); color: var(--ink); font: 400 1rem/1.45 var(--font-body); resize: none; }
 .stylist-form .button { padding: 0 22px; }
 .stylist-note { padding: 6px 16px 10px; color: var(--stone); font-size: 0.875rem; line-height: 1.5; }
+.stylist-note a { color: var(--velvet); }
 .stylist-note button { display: inline-block; margin-left: 8px; padding: 6px 0; border: 0; background: none; color: var(--velvet); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 @media (max-width: 960px) {
@@ -534,10 +530,8 @@ main > .example-note { margin-bottom: 16px; }
   body:has(.buy-bar) { padding-bottom: 77px; }
   .stylist { inset: 0; width: 100%; height: 100dvh; border: 0; border-radius: 0; }
   .stylist-note { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
-  .stylist-button { gap: 10px; padding: 4px 20px 4px 4px; }
-  .stylist-button img { width: 60px; height: 60px; }
-  .stylist-button strong { font-size: 1rem; }
-  .stylist-button strong + span { font-size: 0.875rem; }
+  .stylist-button { right: 16px; gap: 11px; padding: 4px 20px 4px 4px; font-size: 1.4375rem; }
+  .stylist-button img { width: 46px; height: 46px; }
   body:has(.buy-bar) .stylist-button { bottom: calc(91px + env(safe-area-inset-bottom)); }
   body:has(.stylist:modal) { overflow: hidden; }
   .bag-lines li { grid-template-columns: 72px 1fr; }

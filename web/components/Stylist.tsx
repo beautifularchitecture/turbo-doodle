@@ -5,13 +5,13 @@ import Link from "next/link";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import portrait from "@/images/stylist.svg";
-import { formatPrice, getProduct, hasExamples } from "@/lib/products";
+import { formatPrice, getProduct } from "@/lib/products";
 
 type Line = { from: "visitor" | "stylist"; text: string; pieces?: string[] };
 
 const KEY = "stylist";
 const MAX_LENGTH = 500;
-const HELLO = "Tell me how you would like to look or feel, or who it is for, and I will find a piece.";
+const HELLO = "How would you like to look or feel? Tell me, or say who it is for, and I will suggest a piece.";
 const IDEAS = ["I want to look taller", "Something calm for every day", "A gift under $30", "Earrings for a wedding"];
 const FAILED = "I could not reply just now. Please try again, or browse the shop.";
 
@@ -146,10 +146,7 @@ export function Stylist() {
     <>
       <button ref={opener} type="button" className="stylist-button" aria-haspopup="dialog" aria-expanded={open} hidden={open} onClick={show}>
         <Image src={portrait} alt="" />
-        <span>
-          <strong>Chat with me</strong>
-          <span>Personal advice, by AI</span>
-        </span>
+        Ask Akriti
       </button>
       <dialog
         ref={dialog}
@@ -163,17 +160,10 @@ export function Stylist() {
       >
         <div className="stylist-top">
           <Image src={portrait} alt="" />
-          <div>
-            <h2 id="stylist-title">Your stylist</h2>
-            <p>Personal advice, by AI</p>
-          </div>
+          <h2 id="stylist-title">Akriti</h2>
           <button type="button" onClick={() => dialog.current?.close()}>Close</button>
         </div>
         <div className="stylist-log" ref={log} role="log" aria-label="Chat" tabIndex={0}>
-          <p className="stylist-promise">
-            We do not store your chat, or use it for anything except replying to you.{" "}
-            <Link href="/privacy/#stylist" onClick={() => isPhone() && dialog.current?.close()}>How it works</Link>
-          </p>
           <p className="stylist-line" data-from="stylist">{HELLO}</p>
           {!lines.length && (
             <div className="stylist-ideas">
@@ -183,7 +173,7 @@ export function Stylist() {
           {lines.map((line, i) => (
             <div key={i} className="stylist-turn" data-from={line.from}>
               <p className="stylist-line" data-from={line.from}>
-                <span className="visually-hidden">{line.from === "visitor" ? "You: " : "Stylist: "}</span>{line.text}
+                <span className="visually-hidden">{line.from === "visitor" ? "You: " : "Akriti: "}</span>{line.text}
               </p>
               {line.pieces && <Pieces slugs={line.pieces} onOpen={() => isPhone() && dialog.current?.close()} />}
             </div>
@@ -199,13 +189,14 @@ export function Stylist() {
         <form className="stylist-form" onSubmit={submit}>
           <label className="visually-hidden" htmlFor="stylist-text">Your message</label>
           <textarea
-            id="stylist-text" ref={input} rows={2} maxLength={MAX_LENGTH} value={text} placeholder="How would you like to feel?"
+            id="stylist-text" ref={input} rows={2} maxLength={MAX_LENGTH} value={text} placeholder="Write to Akriti"
             onChange={(e) => setText(e.target.value)} onKeyDown={keys}
           />
           <button type="submit" className="button" aria-disabled={busy || !text.trim()}>Send</button>
         </form>
         <p className="stylist-note">
-          Your stylist is an AI and can make mistakes. {hasExamples && "Pieces are examples for now."}
+          Akriti is an AI and can make mistakes. We do not store your chat.{" "}
+          <Link href="/privacy/#stylist" onClick={() => isPhone() && dialog.current?.close()}>Privacy</Link>
           {lines.length > 0 && <button type="button" onClick={clear}>Clear chat</button>}
         </p>
       </dialog>

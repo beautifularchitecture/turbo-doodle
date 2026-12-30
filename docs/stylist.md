@@ -41,7 +41,7 @@ Each phase is approved on its own. Finishing one does not start the next.
 **Safeguards**
 
 - At most 10 messages a minute from one connection (approximate), 500 characters a message and three model calls a reply.
-- The stylist has a drawn portrait, not a photo. The button and chat say it is an AI and can make mistakes. Check details on the product page.
+- The stylist is called Akriti and has a drawn portrait, not a photo. The chat always says she is an AI and can make mistakes. Check details on the product page.
 - It never comments on someone's body, and says a piece "can" or "helps to" do something. It never promises.
 - It follows the [customer-facing copy rules](../AGENTS.md): no unproven claims, suppliers, costs or limits on Australian Consumer Law rights.
 - It understands other languages but replies only in English, because its Hindi had mistakes. Allow another language only after a fluent reader has checked real replies.
@@ -49,7 +49,7 @@ Each phase is approved on its own. Finishing one does not start the next.
 - It cannot take orders, payments or personal details, and asks people not to share them.
 - It is told only what is already public on the product pages, plus the tags below.
 
-**Privacy:** messages go to Cloudflare to write the reply. Cloudflare says it does not keep them after replying or train models on them. We do not store them, or use them for anything except the reply. The chat says so before anyone types. The [privacy page](https://akriti.thebeautifularchitecture.workers.dev/privacy/) says so.
+**Privacy:** messages go to Cloudflare to write the reply. Cloudflare says it does not keep them after replying or train models on them. We do not store them, or use them for anything except the reply. The chat says so under the message box. The [privacy page](https://akriti.thebeautifularchitecture.workers.dev/privacy/) says so.
 
 ## 3. Phase 2: shopping and dummy invoice
 
