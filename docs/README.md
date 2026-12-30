@@ -11,6 +11,8 @@ How we take an idea from a sentence to the live website and look after it. Each 
 | 5. Deploy | [deploy.md](deploy.md) | How does it go live, and how do we undo it? | Owner |
 | 6. Maintain | [maintain.md](maintain.md) | Is it still working? What should change? | Owner |
 
+**[status.md](status.md)** says what is live, what is closed, and what is next.
+
 Problems and ideas found in step 6 go back to step 1.
 
 **Small changes**, such as wording or a colour: say what you want, look at the preview, then approve the merge. Update a document only if the change makes it wrong.

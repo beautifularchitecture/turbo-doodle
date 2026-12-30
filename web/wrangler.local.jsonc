@@ -22,6 +22,9 @@
     "GOOGLE_CLIENT_SECRET": "not-real",
     "EMAIL_FROM": "shop@example.com",
     "SHOP_EMAIL": "orders@example.com",
+    // Sign in with this address to open /admin/.
+    "ADMIN_EMAILS": "admin@example.com",
+    "BUILD_KEY": "only-for-testing-on-this-computer-0000",
     "ORDERS_OPEN": "yes",
     "ALLOW_EXAMPLES": "yes"
   },

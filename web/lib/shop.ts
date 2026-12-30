@@ -14,10 +14,12 @@ export type Shop = {
   /** Lets the owner test with example products. Never on the live site. */
   examples: boolean;
   user: { name: string; email: string } | null;
+  /** Whether this person may open the admin page. The server checks again on every request. */
+  admin: boolean;
   details: Details | null;
 };
 
-export const CLOSED: Shop = { google: false, email: false, orders: false, payment: false, deliveryCents: null, examples: false, user: null, details: null };
+export const CLOSED: Shop = { google: false, email: false, orders: false, payment: false, deliveryCents: null, examples: false, user: null, admin: false, details: null };
 let shop: Shop | null = null;
 let asked = false;
 const listeners = new Set<() => void>();
@@ -47,7 +49,7 @@ export function useShop() {
 
 /** `message` is fit to show to the customer. */
 export class ShopError extends Error {
-  constructor(message: string, readonly status: number, readonly code = "") {
+  constructor(message: string, readonly status: number, readonly code = "", readonly problems: string[] = []) {
     super(message);
   }
 }
@@ -56,11 +58,11 @@ export async function call<T>(method: string, path: string, body?: unknown): Pro
   const response = await fetch(path, {
     method,
     headers: body === undefined ? {} : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(20000),
+    body: body === undefined ? undefined : typeof body === "string" ? body : JSON.stringify(body),
+    signal: AbortSignal.timeout(30000),
   });
-  const result = (await response.json().catch(() => null)) as (T & { message?: string; code?: string }) | null;
-  if (!response.ok || result === null) throw new ShopError(result?.message ?? "Something went wrong. Please try again.", response.status, result?.code);
+  const result = (await response.json().catch(() => null)) as (T & { message?: string; code?: string; problems?: string[] }) | null;
+  if (!response.ok || result === null) throw new ShopError(result?.message ?? "Something went wrong. Please try again.", response.status, result?.code, result?.problems);
   return result;
 }
 
@@ -72,4 +74,10 @@ export async function openSignInLink(token: string) {
   const response = await fetch(`/api/auth/magic-link/verify?token=${encodeURIComponent(token)}`, { signal: AbortSignal.timeout(20000) });
   if (response.redirected || !response.ok) throw new ShopError("This link has expired or was already used. Ask for a new one below.", 400);
   await refreshShop();
+}
+
+export async function uploadPhoto(name: string, photo: Blob) {
+  const response = await fetch(`/api/admin/photos/${name}`, { method: "PUT", body: photo, signal: AbortSignal.timeout(60000) });
+  const result = (await response.json().catch(() => null)) as { message?: string } | null;
+  if (!response.ok) throw new ShopError(result?.message ?? "The photo was not saved. Please try again.", response.status);
 }

@@ -22,13 +22,14 @@ Then open http://localhost:3000.
 
 ## Where things are
 
-- `data/products.csv`: every product, price and photo name. **Edit this to change the shop**; see [data/README.md](data/README.md)
+- `data/products.csv`: every product, price and photo name. **Edit this to change the shop** until the admin page is turned on; see [data/README.md](data/README.md)
 - `scripts/`: checks the product sheet, prepares photos into `generated/`, and can read them from Google
 - `lib/products.ts`: the product type and shop sections
 - `lib/taxonomy.ts`: collections, types, subtypes and the tags products can use, from `../docs/shop-structure-plan.md`
 - `lib/feelings.ts`: the feeling tags and the everyday words that match them, from `../docs/stylist.md`
 - `stylist/`: the chat's server code. **Edit `instructions.txt` to change how it speaks.** `chat.ts` checks each message and reply, `agent.ts` is the model-and-tools loop, `model.ts` connects to the AI model, `search.ts` is its catalogue search
 - `shop/`: accounts, orders and payment. `handle.ts` answers each request, `schema.ts` describes the database, `auth.ts` is sign-in, `orders.ts` checks and saves orders, `payment.ts` is the only file that knows about Stripe, `email.ts` writes the emails, `env.ts` lists the settings
+- `shop/admin.ts`, `components/Admin*.tsx`: the admin page. `scripts/database.ts` lets the build read what it published
 - `migrations/`: the steps that build the database. Made by `npm run migration`; never edit an old one
 - `components/Stylist.tsx`: the chat button and panel
 - `scripts/screenshots.mjs`: retakes the pictures in the main README
@@ -41,7 +42,7 @@ Then open http://localhost:3000.
 - `images/`: example photos. The number in a file name is its Pexels photo number; see `../docs/images/README.md` for the licence
 - `components/SilkBackground.tsx`, `HangingEarring.tsx`, `Tilt.tsx`, `PhotoLens.tsx`: the moving velvet, swinging earring with the changing shop name, 3D tilt and magnifying lens. They stop for visitors who ask for reduced motion, except the lens
 
-The cart is saved in the visitor's browser. To try ordering and signing in, run `npm run build`, then `npm run shop`. Emails are saved as files, and their place is printed in the window.
+The cart is saved in the visitor's browser. To try ordering, signing in and the admin page (as `admin@example.com`), run `npm run build`, then `npm run shop`. Emails are saved as files, and their place is printed in the window.
 
 ## Hosting
 

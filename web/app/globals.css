@@ -640,6 +640,58 @@ main > .example-note { margin-bottom: 16px; }
   .header > nav > :is(a, button) { font-size: 0.875rem; }
 }
 
+/* Admin page */
+.admin { padding-block: 40px var(--section); }
+.admin > [role="status"]:not(:empty) { margin-bottom: 20px; }
+.admin h2 { font-size: 1.875rem; }
+body:has(.admin) .stylist-button { display: none; }
+.admin .sheet { margin-top: 24px; }
+.admin .sheet p { margin-block: 10px 20px; }
+.admin .problem, .admin-problems { color: var(--problem); }
+.admin-tabs, .admin-bar, .admin-tools, .admin-ticks, .admin-save, .admin-add, .admin-sheet { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 20px; }
+.admin-tabs .pill[aria-pressed="true"], .admin-tags input:checked + .pill { border-color: var(--velvet); background: var(--velvet); color: var(--cream); }
+.admin :is(input:not([type="checkbox"], [type="file"]), textarea) { min-height: 50px; padding: 12px 18px; border: 1px solid var(--field-border); border-radius: 14px; background: var(--white); color: var(--ink); font: inherit; }
+.admin-tools input { flex: 1 1 220px; min-width: 0; }
+.admin-list, .admin-orders, .admin-orders ul { margin: 12px 0 40px; padding: 0; list-style: none; border-top: 1px solid var(--hairline); }
+.admin-list button { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 18px; width: 100%; padding: 12px 8px; border: 0; border-bottom: 1px solid var(--hairline); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.admin-list button:hover, .admin-orders summary:hover { background: var(--mist); }
+.admin-list :is(strong, .small, .problem), .admin-facts > span { display: block; }
+.admin-list strong, .admin-orders strong { font-weight: 500; }
+.admin-list img, .admin-list .admin-nophoto { width: 56px; height: 70px; border-radius: 10px; object-fit: cover; }
+.admin-nophoto { display: grid; place-items: center; padding: 4px; background: var(--mist); color: var(--stone); font-size: 0.75rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.admin-facts { text-align: right; }
+.admin-sheet h2, .admin-sheet p { width: 100%; }
+.admin-form { max-width: 860px; }
+.admin-form h2 { margin-block: 8px 20px; }
+.admin-form h3 { margin: 12px 0 16px; font-size: 1.5rem; }
+.admin-form .field .small { margin-top: 6px; }
+.admin-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.admin-tick input { width: 22px; height: 22px; margin: 0; accent-color: var(--velvet); }
+.admin-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 16px; }
+.admin-part { border-top: 1px solid var(--hairline); }
+.admin-part > summary, .admin-orders summary { cursor: pointer; }
+.admin-part > summary { padding: 18px 0; font: 500 1.625rem/1.2 var(--font-heading); }
+.admin-part[open] { padding-bottom: 20px; }
+.admin-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 24px 20px; }
+.admin-photos :is(img, .admin-nophoto) { width: 100%; max-width: 220px; aspect-ratio: 4 / 5; margin-bottom: 12px; border-radius: 14px; object-fit: contain; background: var(--mist); }
+.admin-choose { display: block; margin-bottom: 14px; font-weight: 500; }
+.admin-choose input { display: block; width: 100%; margin-top: 8px; font: 400 0.9375rem/1.4 var(--font-body); }
+.admin-tags { margin: 0 0 24px; padding: 0; border: 0; }
+.admin-tags legend { margin-bottom: 8px; font-weight: 500; }
+.admin-tags label { display: inline-block; position: relative; margin: 0 8px 8px 0; }
+.admin-tags input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.admin-tags input:focus-visible + .pill { outline: 2px solid var(--ink); outline-offset: 3px; }
+.admin-problems { margin-top: 24px; padding: 20px 24px; border: 1px solid currentColor; border-radius: 16px; background: var(--white); }
+.admin-save { position: sticky; bottom: 0; z-index: 2; margin: 24px 0 0; padding: 14px 0; background: var(--blush); }
+.admin-orders summary { display: grid; grid-template-columns: 110px 1.4fr 1fr 90px 1fr; gap: 4px 16px; padding: 16px 8px; }
+.admin-orders > li { border-bottom: 1px solid var(--hairline); }
+.admin-orders details[open] { padding: 0 8px 24px; }
+.admin-orders details ul { margin: 0 0 14px; border: 0; }
+.admin-orders details p { margin-bottom: 14px; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .admin-orders summary { grid-template-columns: 1fr auto; }
+}
+
 /* Printing an invoice */
 @page { margin: 18mm; }
 @media print {

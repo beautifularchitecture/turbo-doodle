@@ -1,0 +1,41 @@
+# Where things are
+
+Copilot, Claude and people all use this page. **Read it before you start. Update it before you stop.** Keep it to one screen: replace old lines, and leave history to git. This page is public, so no names, keys or customer details.
+
+*Updated 30 December 2026.*
+
+## Live now
+
+- The shop with 35 example products, search, filters, cart and care guide
+- Akriti, the AI stylist, phase 1
+
+## Built, but closed
+
+| Part | Opens when | Steps |
+|---|---|---|
+| Accounts | The database and Google sign-in are connected | [Turning it on](accounts-and-orders.md#6-turning-it-on) |
+| Admin page | The same, plus the list of people | [Admin steps](accounts-and-orders.md#turning-it-on) |
+| Orders and invoices | ABN, email sending, real products and policies are ready | [Turning it on](accounts-and-orders.md#orders) |
+| Online payment | Orders are open, with a Stripe account and a delivery price | [Turning it on](accounts-and-orders.md#online-payment) |
+
+## In progress
+
+Nothing. When you stop part way, write here: the branch, what works, what does not, and the next step.
+
+## Next
+
+The owner's list is in [plan.md](plan.md#now-ready-to-launch). Do not start a later stylist phase unless asked.
+
+## Not tested yet
+
+Real Google sign-in, real emails, a real Stripe payment, the "Publish" button on Cloudflare, Safari and real phones. Test each one when it opens.
+
+## Decisions worth knowing
+
+| Decision | Why |
+|---|---|
+| The `d1_databases` lines in `web/wrangler.jsonc` stay commented out until the owner adds D1 to the build token | Every deploy would fail |
+| Stripe is only in `web/shop/payment.ts` | The payment company can change without touching the shop |
+| The code says "bag" where the website says "cart" | Renaming it would empty saved carts |
+| The website is plain files, rebuilt by "Publish" | Fast, free and safe if the database has a problem |
+| `drizzle-kit` is not installed, only run with `npx` | Installing it brings a known security warning |

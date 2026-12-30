@@ -2,6 +2,7 @@
 import { eq } from "drizzle-orm";
 import { checkBuyer, checkDetails, isEmail, type Order, readBuyer } from "../lib/order.ts";
 import type { Piece } from "../stylist/search.ts";
+import { handleAdmin, handleBuild, isAdmin } from "./admin.ts";
 import { AUTH_PATHS, makeAuth } from "./auth.ts";
 import { customerEmail, shopEmail } from "./email.ts";
 import { openDatabase, type ShopEnv, whatIsOpen } from "./env.ts";
@@ -44,9 +45,12 @@ export async function handleShop(request: Request, env: ShopEnv, catalogue: Piec
     return json({ received: true });
   }
 
+  // From our own website build, which has its own key.
+  if (path.startsWith("build/")) return handleBuild(request, env, path.slice(6));
+
   // Only our own pages may change anything.
   if (method !== "GET" && request.headers.get("Origin") !== url.origin) return refuse(403, "This request did not come from our website.");
-  if (!open.accounts) return path === "shop" ? json({ ...status, user: null, details: null }) : refuse(503, "Accounts and orders are not open yet.");
+  if (!open.accounts) return path === "shop" ? json({ ...status, user: null, admin: false, details: null }) : refuse(503, "Accounts and orders are not open yet.");
 
   const from = request.headers.get("CF-Connecting-IP") ?? "local";
   const within = async (limit: ShopEnv["SHOP_LIMIT"], key: string) => !limit || (await limit.limit({ key })).success;
@@ -55,7 +59,8 @@ export async function handleShop(request: Request, env: ShopEnv, catalogue: Piec
 
   let body: Record<string, unknown> = {};
   let raw = "";
-  if (method !== "GET") {
+  // Photos and whole sheets are larger, so admin.ts reads them after checking who is asking.
+  if (method !== "GET" && !path.startsWith("admin/")) {
     raw = await request.text();
     if (raw.length > MAX_BODY) return refuse(413, "That is too long.");
     try {
@@ -91,7 +96,7 @@ export async function handleShop(request: Request, env: ShopEnv, catalogue: Piec
   if (path === "shop" && method === "GET") {
     const [found] = person ? await db.select().from(savedDetails).where(eq(savedDetails.userId, person.id)) : [];
     const details = found && { name: found.name, phone: found.phone, street: found.street, suburb: found.suburb, state: found.state, postcode: found.postcode };
-    return reply({ ...status, user: person && { name: session!.user.name, email: person.email }, details: details ?? null });
+    return reply({ ...status, user: person && { name: session!.user.name, email: person.email }, admin: isAdmin(env, person), details: details ?? null });
   }
 
   if (path === "orders" && method === "POST") {
@@ -114,6 +119,7 @@ export async function handleShop(request: Request, env: ShopEnv, catalogue: Piec
   }
 
   if (!person) return refuse(401, "Please sign in.");
+  if (path.startsWith("admin/")) return handleAdmin(request, env, db, { ...person, since: session!.session.createdAt }, path.slice(6), reply);
   if (path === "orders" && method === "GET") return reply(await myOrders(db, person));
   if (path.startsWith("orders/") && method === "GET") {
     const order = await myOrder(db, person, path.slice(7));

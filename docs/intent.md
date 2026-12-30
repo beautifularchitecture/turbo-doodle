@@ -88,7 +88,15 @@ Decision: go ahead / not now / no
 - **Why:** the owner asked for it. A form is easier and safer than a spreadsheet, and stock and orders can then work together.
 - **Limits:** only named people can open it. The same checks as today: a mistake must not reach the live site. No costs or supplier details, unless we decide that separately. The shop stays fast.
 - **How we will know:** a seller adds a real product with photos from a phone, and it goes live without touching a file.
-- **Decision:** go ahead, planned after accounts and orders because it uses the same database and sign-in. Replaces the product spreadsheet. See the [admin plan](accounts-and-orders.md#9-next-the-admin-page).
+- **Decision:** go ahead. Built, and closed until the database is connected. A spreadsheet can still be uploaded to add many pieces at once. See [the admin page](accounts-and-orders.md#9-the-admin-page).
+
+### Look after the website with Copilot or Claude
+
+- **What we want:** either AI helper can change the website, and each can see where the other stopped.
+- **Why:** the owner uses both.
+- **Limits:** one set of rules, so they cannot disagree. The owner still approves what goes live.
+- **How we will know:** one helper starts a change and the other finishes it without a new explanation.
+- **Decision:** go ahead. The shared rules are in [AGENTS.md](../AGENTS.md) and the shared state is in [status.md](status.md).
 
 ### Order requests by email
 
@@ -145,4 +153,4 @@ Decision: go ahead / not now / no
 - **Why:** the owner and sellers look after the range. An admin page for products is more than a small range needs.
 - **Limits:** no monthly cost. No costs, suppliers or customer details in the sheet. Mistakes must not reach the live site.
 - **How we will know:** a seller fills in a real product, and it goes live with no code changes.
-- **Decision:** live since 27 December 2026, until the admin page above replaces it. Google Sheets and Drive can be connected later. See the [product sheet guide](../web/data/README.md).
+- **Decision:** live since 27 December 2026, until the admin page above is turned on. Google Sheets and Drive can be connected later. See the [product sheet guide](../web/data/README.md).

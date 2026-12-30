@@ -1,8 +1,9 @@
 # AGENTS.md
 
-Planning documents for a small Sydney business selling India-made clothing, bags and fashion jewellery. The website code is in `web/` (Next.js static export plus one Cloudflare Worker for the chat; see `web/README.md`).
+Planning documents for a small Sydney business selling India-made clothing, bags and fashion jewellery. The website code is in `web/` (Next.js static export plus one Cloudflare Worker for the chat, accounts, orders, payment and admin page; see `web/README.md`).
 
-- `.github/`: short rules, skills and a reviewer for GitHub Copilot, and the checks that run on every pull request. This file is the main list of rules; keep `.github/copilot-instructions.md` in step with it. How to use them: `docs/maintain.md`.
+- `docs/status.md`: what is live, closed, in progress and next. **Read it before you start and update it before you stop**, so Copilot, Claude and people can take over from each other.
+- `.github/`: short rules, skills and a reviewer for Copilot and Claude, and the checks that run on every pull request. This file is the main list of rules; keep `.github/copilot-instructions.md` in step with it. `CLAUDE.md` only points here. How to use them: `docs/maintain.md`.
 - `README.md`: the public front page, with the live link and screenshots in `docs/images/website/`. Retake them after a visible design change with `web/scripts/screenshots.mjs`.
 - `docs/README.md`: start here. The lifecycle documents are `intent.md` (plan), `spec.md` (design), `plan.md` (build), `review.md` (test), `deploy.md` and `maintain.md`. For large changes, update them in that order; run `review.md` before every merge.
 - `docs/business/`: internal planning documents, not website copy. The next four entries are in it.
@@ -17,7 +18,8 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - `docs/images/jewellery/`: openly licensed example photos, not our stock. Keep the guide's photo credits in step with them.
 - `docs/shop-structure-plan.md`: collections, types, tags and search for the website shop. The working list is `web/lib/taxonomy.ts`.
 - `docs/stylist.md`: the AI stylist chat: phases, technology, safeguards and the feeling tags. The working tag list is `web/lib/feelings.ts`; keep the two in step. The copy rules below also apply to `web/stylist/instructions.txt` and the chat's replies.
-- `web/data/products.csv`: the shop's product sheet; see `web/data/README.md`. It is public, so never add costs, suppliers or customer details.
+- `docs/accounts-and-orders.md`: accounts, orders, invoices, payment and the admin page, and how to turn each on. The code is in `web/shop/`.
+- `web/data/products.csv`: the shop's product sheet, used until the admin page is turned on; see `web/data/README.md`. It is public, so never add costs, suppliers or customer details.
 - `web/`: run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build` after changes. Customer-facing copy rules below apply here too.
 - `docs/images/<product>/<type>/`: Pexels example photos, listed in `docs/images/sources.csv`. Not our stock. Read `docs/images/README.md` before using one.
 - `docs/images/brand/`: the Akriti logo supplied by the owner. The website versions are `web/images/logo*.webp`, `web/app/icon.png` and `web/app/apple-icon.png`.
@@ -26,7 +28,9 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 ## Working safely
 
 - Merging to `main` changes the live site. Work on a branch and open a pull request. Merge only when the owner says so.
-- The repository is public. Never commit keys, passwords, supplier details, costs, customer details, or the names or personal details of the people behind the business. The chat's AI needs no key.
+- The repository is public. Never commit keys, passwords, supplier details, costs, customer details, or the names or personal details of the people behind the business. Keys are Cloudflare secrets; the code only knows their names. The chat's AI needs no key.
+- Never edit an old file in `web/migrations/`, and never run anything against the real database without the owner's approval.
+- Save work to a branch on GitHub before you stop, even if it is unfinished.
 - Use Node.js 22 or later. Run `npm ci` in `web/` first.
 - Do not start a planned phase or feature unless the owner asks for it.
 

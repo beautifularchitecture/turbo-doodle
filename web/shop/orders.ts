@@ -1,5 +1,5 @@
 import { and, desc, eq, inArray, ne, or } from "drizzle-orm";
-import { type Buyer, newReference, type Order, type OrderLine } from "../lib/order.ts";
+import { type Buyer, newReference, type Order, type OrderLine, type OrderStatus } from "../lib/order.ts";
 import type { Piece } from "../stylist/search.ts";
 import type { Database } from "./env.ts";
 import { orderLines, orders } from "./schema.ts";
@@ -46,8 +46,8 @@ export async function saveOrder(db: Database, requestId: string, lines: OrderLin
   }
 }
 
-async function load(db: Database, where: ReturnType<typeof and>): Promise<Order[]> {
-  const rows = await db.select().from(orders).where(where).orderBy(desc(orders.createdAt)).limit(50);
+async function load(db: Database, where: ReturnType<typeof and>, limit = 50): Promise<Order[]> {
+  const rows = await db.select().from(orders).where(where).orderBy(desc(orders.createdAt)).limit(limit);
   if (!rows.length) return [];
   const lines = await db.select().from(orderLines).where(inArray(orderLines.orderId, rows.map((r) => r.id))).orderBy(orderLines.id);
   return rows.map((r) => ({
@@ -78,3 +78,21 @@ export async function markPaid(db: Database, news: { reference: string; paymentI
 }
 
 export const markRefunded = (db: Database, paymentId: string) => db.update(orders).set({ status: "refunded" }).where(eq(orders.paymentId, paymentId));
+
+/** For the admin page. The newest 90, because D1 allows 100 values in one question. */
+export const allOrders = (db: Database) => load(db, undefined, 90);
+
+/** Returns a message if the status cannot be changed. Money taken online is only refunded through the payment company. */
+export async function setStatus(db: Database, reference: string, status: OrderStatus): Promise<string | null> {
+  const [found] = await db.select({ status: orders.status, paymentId: orders.paymentId }).from(orders).where(eq(orders.reference, reference));
+  if (!found) return "We could not find this order.";
+  if (status === "unpaid" || found.status === "unpaid") return "This order is waiting for an online payment, so its status changes by itself.";
+  if (found.paymentId && (status === "refunded" || found.status === "refunded")) return "This was paid online. Use the refund button.";
+  await db.update(orders).set({ status }).where(eq(orders.reference, reference));
+  return null;
+}
+
+export async function paymentOf(db: Database, reference: string) {
+  const [found] = await db.select({ status: orders.status, paymentId: orders.paymentId }).from(orders).where(eq(orders.reference, reference));
+  return found?.paymentId && found.status !== "refunded" ? found.paymentId : null;
+}

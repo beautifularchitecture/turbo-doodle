@@ -1,5 +1,5 @@
 /**
- * The only file that knows about Stripe. To use another payment company, write the same two functions for it
+ * The only file that knows about Stripe. To use another payment company, write the same functions for it
  * and change the last line. Card details are typed on the company's own page and never reach us.
  */
 import type { Order } from "../lib/order.ts";
@@ -9,6 +9,8 @@ export type PaymentNews = { kind: "paid"; reference: string; paymentId: string; 
 export type PaymentCompany = {
   /** Returns the address of the page where the customer pays. `key` is the same when the same order is tried again. */
   start: (env: ShopEnv, order: Order, key: string, origin: string) => Promise<string>;
+  /** Gives back all the money for a payment. `key` stops a double refund. */
+  refund: (env: ShopEnv, paymentId: string, key: string) => Promise<void>;
   /** Reads a message sent to /api/payment-news. Null means it is not really from the company. "ignore" means it does not matter to us. */
   readNews: (env: ShopEnv, request: Request) => Promise<PaymentNews | "ignore" | null>;
 };
@@ -31,6 +33,19 @@ export async function signedByStripe(raw: string, header: string, secret: string
   return false;
 }
 
+async function ask(env: ShopEnv, path: string, form: URLSearchParams, key: string) {
+  const base = env.ALLOW_EXAMPLES === "yes" && env.STRIPE_TEST_ADDRESS ? env.STRIPE_TEST_ADDRESS : STRIPE;
+  const response = await fetch(`${base}/v1/${path}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": key },
+    body: form.toString(),
+    signal: AbortSignal.timeout(15_000),
+  });
+  const result = (await response.json()) as { url?: string; status?: string; error?: { type?: string; code?: string } };
+  if (!response.ok) throw new Error(`Stripe refused ${path}: ${response.status} ${result.error?.type ?? ""} ${result.error?.code ?? ""}`);
+  return result;
+}
+
 const stripe: PaymentCompany = {
   async start(env, order, key, origin) {
     const form = new URLSearchParams({
@@ -51,16 +66,14 @@ const stripe: PaymentCompany = {
       form.set(`line_items[${i}][price_data][unit_amount]`, String(item.cents));
       form.set(`line_items[${i}][price_data][product_data][name]`, item.name);
     });
-    const base = env.ALLOW_EXAMPLES === "yes" && env.STRIPE_TEST_ADDRESS ? env.STRIPE_TEST_ADDRESS : STRIPE;
-    const response = await fetch(`${base}/v1/checkout/sessions`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": key },
-      body: form.toString(),
-      signal: AbortSignal.timeout(15_000),
-    });
-    const result = (await response.json()) as { url?: string; error?: { type?: string; code?: string } };
-    if (!response.ok || !result.url) throw new Error(`Stripe refused order ${order.reference}: ${response.status} ${result.error?.type ?? ""} ${result.error?.code ?? ""}`);
-    return result.url;
+    const { url } = await ask(env, "checkout/sessions", form, key);
+    if (!url) throw new Error(`Stripe gave no payment page for order ${order.reference}`);
+    return url;
+  },
+
+  async refund(env, paymentId, key) {
+    const { status } = await ask(env, "refunds", new URLSearchParams({ payment_intent: paymentId }), key);
+    if (status === "failed" || status === "canceled") throw new Error(`Stripe could not refund ${paymentId}`);
   },
 
   async readNews(env, request) {

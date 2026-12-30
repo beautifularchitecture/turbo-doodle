@@ -8,7 +8,7 @@ import { buyer, makeShop, newId, order } from "./testing.ts";
 test("everything is closed until it is set up", async () => {
   const shop = makeShop({ DB: undefined });
   const { body } = await shop.browser().go("GET", "/api/shop");
-  assert.deepEqual(body, { google: false, email: false, orders: false, payment: false, deliveryCents: null, examples: true, user: null, details: null });
+  assert.deepEqual(body, { google: false, email: false, orders: false, payment: false, deliveryCents: null, examples: true, user: null, admin: false, details: null });
   assert.equal((await shop.browser().go("POST", "/api/orders", order(newId()))).status, 503);
   assert.equal(whatIsOpen({ ...makeShop().env, ALLOW_EXAMPLES: "" }, "[number]").orders, false, "no orders without an ABN");
   assert.equal(whatIsOpen({ ...makeShop().env, ALLOW_EXAMPLES: "" }, "12 345 678 901").orders, true);

@@ -47,6 +47,29 @@ const STOCK: Record<string, string> = { ready: "ready", "pre-order": "pre-order"
 const same = (a: string, b: string) => a.toLowerCase().replaceAll("’", "'") === b.toLowerCase().replaceAll("’", "'");
 const list = (text: string) => text.split(/[;,]/).map((s) => s.trim()).filter(Boolean);
 
+/** Every column, in the order of the sheet. "Detail: …" columns come after these. */
+export const SHEET = { columns: [...COLUMNS.slice(0, 13), "Feeling", ...COLUMNS.slice(13, 16), HEADLINE, ...STORY, TRADITION, ...COLUMNS.slice(16, 22), "Box photo", "Box photo description", ...COLUMNS.slice(22)], headline: HEADLINE, story: STORY, tradition: TRADITION, detail: "Detail: ",
+  /** The order of the usual lines in "Size and materials". New ones come after. */
+  details: ["Material", "Size", "Handle drop", "Closure", "Fabric", "Lining", "Border", "Length", "Length and width", "Chest", "Blouse piece", "Weight", "Base metal", "Finish", "Nickel", "Stones"] };
+
+/** One product as column names and what is in them. Empty cells are left out. */
+export type Cells = Record<string, string>;
+
+const quote = (cell: string) => (/[",\n\r]/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell);
+/** Turns products back into a sheet, the opposite of readCells. */
+export function toCsv(products: Cells[]) {
+  const used = new Set(products.flatMap((p) => Object.keys(p)));
+  const usual = SHEET.details.map((d) => SHEET.detail + d);
+  const extra = [...usual.filter((c) => used.has(c)), ...[...used].filter((c) => !usual.includes(c) && !SHEET.columns.includes(c))];
+  const columns = [...SHEET.columns, ...extra];
+  return [columns, ...products.map((p) => columns.map((c) => p[c] ?? ""))].map((row) => row.map(quote).join(",")).join("\n") + "\n";
+}
+export function readCells(text: string): Cells[] {
+  const [headings, ...rows] = parseCsv(text);
+  const names = headings.map((h) => SHEET.columns.find((c) => same(c, h)) ?? (h.toLowerCase().startsWith(DETAIL) ? SHEET.detail + h.slice(DETAIL.length).trim() : h));
+  return rows.filter((row) => row.some(Boolean)).map((row) => Object.fromEntries(names.map((n, i) => [n, row[i] ?? ""]).filter(([n, v]) => n && v)));
+}
+
 /** Splits CSV text into rows of cells. Cells in quotes can hold commas, quotes and new lines. */
 export function parseCsv(text: string): string[][] {
   const rows: string[][] = [[""]];

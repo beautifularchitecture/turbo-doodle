@@ -58,6 +58,7 @@ function Account({ shop, user }: { shop: Shop; user: NonNullable<Shop["user"]> }
     <div className="account">
       <p className="lead">Hello{user.name && `, ${user.name}`}.</p>
       <p className="small">{user.email}</p>
+      {shop.admin && <p><Link href="/admin/">Shop admin</Link></p>}
       <h2>Your orders</h2>
       {orders === null && !failed && <p role="status">One moment…</p>}
       {orders?.length === 0 && <p>No orders yet. <Link href="/shop/">Shop the collection</Link></p>}

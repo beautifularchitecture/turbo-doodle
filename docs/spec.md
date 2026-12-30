@@ -24,7 +24,7 @@ Products are examples with made-up prices and details. The shop and product page
 |---|---|
 | Next.js, saved as plain web pages | Fast, free to host and little to break |
 | Cloudflare hosting | Free for a site like this |
-| Products kept in one spreadsheet, `web/data/products.csv`, until the admin page is built | Anyone can edit it; no database needed for a small range; easy to import into a database later |
+| Products kept in one spreadsheet, `web/data/products.csv`, until the admin page is turned on. Then they are in the database | Anyone can edit either one. The same checks cover both |
 | The build checks the sheet | A mistake stops the build, and the live site stays as it is |
 | Can read a private Google Sheet and Drive folder | Ready to connect; see the [product sheet guide](../web/data/README.md) |
 | One small piece of server code, for the stylist chat, sign-in and orders | It keeps the AI model, prices and customer details away from the visitor's browser |
@@ -50,6 +50,13 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 - If sending fails, the cart and details stay, and the customer can try again without ordering twice.
 - Payment is on Stripe's own page. An order counts as paid only when Stripe confirms it.
 
+## Admin page
+
+- Only people on a private list can open it, after signing in with Google. The server checks every request.
+- It shows every piece, a form to add or change one, photos, a spreadsheet upload and copy, and orders.
+- A mistake can be saved in a draft but never published.
+- See [the admin page](accounts-and-orders.md#9-the-admin-page).
+
 ## AI stylist
 
 - The stylist is an AI called Akriti, with an AI-made portrait in the bottom right corner of every page. Clicking her opens the chat. The chat always says she is an AI.
@@ -71,7 +78,7 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 | Open online payment | Open orders; a Stripe account; the delivery price |
 | Group order form that sends requests | Where requests go, and a privacy notice |
 | Footwear collection | Samples passed, and real photos, sizes in cm and prices |
-| Admin page, with products moved from the spreadsheet to the database | Database and Google sign-in connected; see the [admin plan](accounts-and-orders.md#9-next-the-admin-page) |
+| Turn on the admin page | Database and Google sign-in connected; see [the steps](accounts-and-orders.md#turning-it-on) |
 
 A Python backend can be added later for stock.
 

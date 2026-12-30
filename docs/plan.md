@@ -15,6 +15,8 @@
 | Red velvet and gold design on every page | 29 December 2026 |
 | Front page for the repository, with the live link and screenshots | 29 December 2026 |
 | Accounts, guest checkout, saved orders, invoices and Stripe payment, built but closed | 30 December 2026 |
+| Admin page: products, photos, publishing and orders, built but closed | 30 December 2026 |
+| Rules, skills and one shared status page for Copilot and Claude | 30 December 2026 |
 | AI stylist phase 1: chat, 52 feeling tags on every product, and a privacy page | 30 December 2026 |
 
 ## Now: ready to launch
@@ -30,7 +32,7 @@
 | Fill in the [product sheet](../web/data/README.md): names, prices, sizes and materials | Sellers | [ ] |
 | Rewrite the product stories to match the real items; see [writing the story](../web/data/README.md) | Owner, Claude | [ ] |
 | Get quotes for boxes made to the 3D designs in `web/images/box-*.webp`, add the cost to each item, and photograph the real ones. Replace or remove the designs before selling | Owner, sellers | [ ] |
-| Decide whether to connect Google Sheets and Drive | Owner | [ ] |
+| Turn on the [admin page](accounts-and-orders.md#turning-it-on), after the database and Google sign-in below | Owner | [ ] |
 | Connect the database, then Google sign-in; see [turning it on](accounts-and-orders.md#6-turning-it-on) | Owner | [ ] |
 | Set up email sending, once we have our own web address | Owner | [ ] |
 | Decide the delivery price, and open a Stripe account once we have the ABN | Owner | [ ] |
@@ -45,12 +47,6 @@
 
 ## Next
 
-- Admin page and products in the database; see the [admin plan](accounts-and-orders.md#9-next-the-admin-page)
-  1. Product tables, and a one-time copy from the spreadsheet
-  2. List of all items, with search and stock
-  3. Add and edit form with photos, and the same checks as the spreadsheet
-  4. "Publish" button, then retire the spreadsheet
-  5. List of orders, with a status for each
 - AI stylist phase 2: "Add to cart" on suggested pieces; see the [stylist plan](stylist.md#3-phase-2-shopping)
 - Group order form that sends requests
 - Own web address connected
@@ -70,3 +66,4 @@
 3. Keep the change small and follow `AGENTS.md`.
 4. Update the preview so the owner can see it.
 5. Go to [review.md](review.md).
+6. Update [status.md](status.md), so the next person or AI helper knows where things are.

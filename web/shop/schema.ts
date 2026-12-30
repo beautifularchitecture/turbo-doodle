@@ -1,4 +1,4 @@
-/** The shop's tables. After a change here, make a migration: see ../../.github/skills/change-database/SKILL.md */
+/** The shop's tables. After a change here, make a migration: see ../../.github/skills/change-shop/SKILL.md */
 import { sql } from "drizzle-orm";
 import { ORDER_STATUSES } from "../lib/order.ts";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
@@ -103,3 +103,32 @@ export const orderLines = sqliteTable("order_lines", {
   priceCents: integer("price_cents").notNull(),
   preOrder: integer("pre_order", { mode: "boolean" }).notNull(),
 }, (t) => [index("order_lines_order").on(t.orderId)]);
+
+/** Products as they are being edited on the admin page. Customers see them after "Publish". */
+export const products = sqliteTable("products", {
+  code: text("code").primaryKey(),
+  /** The same columns as the product sheet, so scripts/sheet.ts checks both. */
+  cells: text("cells", { mode: "json" }).$type<Record<string, string>>().notNull(),
+  /** The order in the shop. Smaller comes first. */
+  position: integer("position").notNull(),
+  updatedAt: time("updated_at").notNull(),
+  updatedBy: text("updated_by").notNull(),
+});
+
+/** Each "Publish", kept as a whole sheet. The website is built from the newest one. */
+export const publishes = sqliteTable("publishes", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  sheet: text("sheet").notNull(),
+  publishedAt: time("published_at").notNull(),
+  publishedBy: text("published_by").notNull(),
+});
+
+/** Photos added on the admin page, already made smaller by the browser. */
+export const photos = sqliteTable("photos", {
+  name: text("name").primaryKey(),
+  type: text("type").notNull(),
+  /** The picture as base64 text. D1 hands back raw files one number at a time, which is far slower. */
+  data: text("data").notNull(),
+  addedAt: time("added_at").notNull(),
+  addedBy: text("added_by").notNull(),
+});
