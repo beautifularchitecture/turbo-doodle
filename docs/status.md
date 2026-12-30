@@ -20,7 +20,7 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 
 ## In progress
 
-Nothing. When you stop part way, write here: the branch, what works, what does not, and the next step.
+The database is connected and its tables are made. The owner has left [Google sign-in](accounts-and-orders.md#google-sign-in) for later. No code is half done. When you stop part way, write here: the branch, what works, what does not, and the next step.
 
 ## Next
 

@@ -64,21 +64,31 @@ The code is in `web/shop/`. It runs in the same Cloudflare Worker as the stylist
 
 Everything stays closed until its settings exist, and the pages say so. **Do the steps in this order.**
 
+**Where secrets go:** in Cloudflare, open the `akriti` project, then Settings, then **Runtime variables and secrets**. The other list, for builds, cannot be read by the live website. Use it only where a step says "build variable".
+
 ### Database
+
+Done on 30 December 2026. The steps are kept in case we need them again.
 
 1. In Cloudflare, open the API token used by the project's builds and add **Account, D1, Edit**. The standard one [does not include it](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token). Without it, every later deploy fails.
 2. In Cloudflare, create a D1 database called `akriti-shop`, choosing Oceania for its location.
 3. Put its ID in the `d1_databases` line in `web/wrangler.jsonc`. Done on 30 December 2026.
 4. Change the deploy command to `npx wrangler d1 migrations apply akriti-shop --remote && npx wrangler deploy`. It creates the tables, and updates them after later changes.
-5. Add a secret called `AUTH_SECRET` to the project: at least 32 random characters, from a password manager. Never put it in this repository.
+5. Add a secret called `AUTH_SECRET` to the project: at least 32 random characters, from a password generator. Nobody needs to remember it. If it is replaced, customers sign in again and nothing is lost. Never put it in this repository.
+6. Retry the last build. New settings do nothing until the website is built again. Then check that the database has tables.
 
 ### Google sign-in
 
-1. In [Google Cloud](https://console.cloud.google.com/), create an OAuth client of the type "Web application".
-2. Add this redirect address exactly: `https://akriti.thebeautifularchitecture.workers.dev/api/auth/callback/google`. Add a second one when we have our own web address.
-3. Save its two values in Cloudflare as the secrets `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+**Not done yet: left for later on 30 December 2026.** The shop works without it, and accounts stay closed.
 
-Google needs only the database, so it can open first.
+1. Sign in to [Google Cloud](https://console.cloud.google.com/auth/overview) with the shop's own Google account, not a personal one. Create a project called "Akriti" and choose "Get started". Use the shop's email address for support, because customers may see it, and choose "External". Leave the logo out, because Google must [check the app first](https://support.google.com/cloud/answer/13461325?hl=en).
+2. Under "Clients", create a client of the type "Web application".
+3. Add this redirect address exactly: `https://akriti.thebeautifularchitecture.workers.dev/api/auth/callback/google`. Add a second one when we have our own web address.
+4. Save its two values in Cloudflare as the secrets `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Google [shows the second one only once](https://support.google.com/cloud/answer/15549257?hl=en).
+5. Under "Audience", choose "Publish app". Until then, [only listed test users can sign in](https://support.google.com/cloud/answer/10311615).
+6. Sign in on the live site to test it. A new redirect address can take from five minutes to a few hours to work.
+
+Accounts open to customers as soon as the two secrets are saved. Orders and payment stay closed.
 
 ### Email links and invoices
 
