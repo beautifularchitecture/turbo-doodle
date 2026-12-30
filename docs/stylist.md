@@ -41,7 +41,7 @@ Each phase is approved on its own. Finishing one does not start the next.
 **Safeguards**
 
 - At most 10 messages a minute from one connection (approximate), 500 characters a message and three model calls a reply.
-- The stylist is called Akriti and has a drawn portrait, not a photo. The chat always says she is an AI and can make mistakes. Check details on the product page.
+- The stylist is called Akriti and has a portrait made with AI, not a photo of a real person. The privacy page says so. The chat always says she is an AI and can make mistakes. Check details on the product page.
 - It never comments on someone's body, and says a piece "can" or "helps to" do something. It never promises.
 - It follows the [customer-facing copy rules](../AGENTS.md): no unproven claims, suppliers, costs or limits on Australian Consumer Law rights.
 - It understands other languages but replies only in English, because its Hindi had mistakes. Allow another language only after a fluent reader has checked real replies.
