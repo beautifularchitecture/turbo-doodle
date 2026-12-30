@@ -31,13 +31,13 @@ Then open http://localhost:3000.
 - `lib/search.ts`, `lib/filters.ts`: search and the filter panel
 - `lib/shopNames.ts`: the shop name in each language for the homepage panel, made by `scripts/shop-names.py`
 - `lib/story.ts`: the titles shown above each part of a product's story
-- `lib/bag.ts`, `lib/order.ts`: the shopping bag and the order request
+- `lib/bag.ts`, `lib/order.ts`: the shopping cart (called "bag" in the code) and the order request
 - `lib/site.ts`: business name, ABN and contact details
 - `app/globals.css`: colours and layout, from `../docs/website-design-guide.md`
 - `images/`: example photos. The number in a file name is its Pexels photo number; see `../docs/images/README.md` for the licence
 - `components/SilkBackground.tsx`, `HangingEarring.tsx`, `Tilt.tsx`, `PhotoLens.tsx`: the moving velvet, swinging earring with the changing shop name, 3D tilt and magnifying lens. They stop for visitors who ask for reduced motion, except the lens
 
-The bag is saved in the visitor's browser. Its order request form is closed until `orderFormKey` is set in `lib/site.ts`. To try the form without sending anything, run `NEXT_PUBLIC_ORDER_PREVIEW=1 npm run dev`.
+The cart is saved in the visitor's browser. Its order request form is closed until `orderFormKey` is set in `lib/site.ts`. To try the form without sending anything, run `NEXT_PUBLIC_ORDER_PREVIEW=1 npm run dev`.
 
 ## Hosting
 

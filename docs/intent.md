@@ -67,7 +67,7 @@ Decision: go ahead / not now / no
 
 ### Order requests by email
 
-- **What we want:** a customer fills their bag, sends it with their contact details, and we get an email.
+- **What we want:** a customer fills their cart, sends it with their contact details, and we get an email.
 - **Why:** the owner asked for it. We can take orders before online payment or a backend exists.
 - **Limits:** no payment on the website and no monthly cost. Collect only what is needed to reply. Not open until products are real and there is a privacy notice.
 - **How we will know:** a test order arrives by email with the right items, total and contact details.
@@ -112,7 +112,7 @@ Decision: go ahead / not now / no
 - **Why:** people often know the feeling they want, not the name of the item. It is like asking a helpful person in a shop.
 - **Limits:** free to run. Suggests only our own pieces. No sign-in and no saved chats at first. Honest, kind and never promises an effect.
 - **How we will know:** visitors open the pieces it suggests, and every suggestion is really in the shop.
-- **Decision:** go ahead with phase 1, the chat. Phase 2 adds the bag, order requests and a dummy invoice; phase 3 accounts; phase 4 a stronger model. See the [stylist plan](stylist.md).
+- **Decision:** go ahead with phase 1, the chat. Phase 2 adds the cart, order requests and a dummy invoice; phase 3 accounts; phase 4 a stronger model. See the [stylist plan](stylist.md).
 
 ### Products from a spreadsheet
 

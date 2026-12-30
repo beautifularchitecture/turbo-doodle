@@ -86,7 +86,7 @@ export function OrderForm({ lines, total, onSent }: { lines: OrderLine[]; total:
       <input type="checkbox" name="botcheck" hidden tabIndex={-1} aria-hidden="true" />
       <p className="small">We use these details only to answer your request. They reach us by email through a form service, Web3Forms. [Link to privacy notice]</p>
       <button type="submit" className="button" aria-disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send order request"}</button>
-      <p role="alert" className="problem">{state === "failed" && "We could not confirm that your request was sent. Your bag and details are still here. Please try again."}</p>
+      <p role="alert" className="problem">{state === "failed" && "We could not confirm that your request was sent. Your cart and details are still here. Please try again."}</p>
     </form>
   );
 }
@@ -104,7 +104,7 @@ export function OrderSent({ sent, onBack }: { sent: Sent; onBack: () => void }) 
           <p className="small"><strong>Preview only: nothing was sent.</strong> This is the email the shop would receive.</p>
           <p><strong>{sent.email.subject}</strong></p>
           <pre>{sent.email.message}</pre>
-          <button type="button" className="button button--secondary" onClick={onBack}>Back to the bag</button>
+          <button type="button" className="button button--secondary" onClick={onBack}>Back to the cart</button>
         </div>
       )}
     </div>

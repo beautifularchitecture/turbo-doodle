@@ -147,7 +147,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 
 | Type | Look | Use |
 |---|---|---|
-| Primary | Gold fill, Dark Velvet text | One main action: "Add to bag" |
+| Primary | Gold fill, Dark Velvet text | One main action: "Add to cart" |
 | Secondary | White fill, gold outline, Velvet text | Second choice: "Request a group quote" |
 | Text link | Velvet, thin underline | Low-priority action: "View all" |
 | Disabled | Deep Blush fill, Stone text, clear reason | "Sold out" |
@@ -159,7 +159,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 - Fully rounded ends (26 px radius)
 - Medium weight text, not bold
 - A soft gold gradient and a light shadow on main buttons; no arrow
-- "Add to bag" fills its column. On phones it stays in a bar at the bottom of the screen, beside the price
+- "Add to cart" fills its column. On phones it stays in a bar at the bottom of the screen, beside the price
 
 ### States
 
@@ -169,7 +169,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 | Link hover | Text looks bolder and a thin gold line draws in; nothing beside it moves |
 | Press | The shadow disappears |
 | Keyboard focus | 2 px Warm Charcoal outline with a 3 px gap |
-| Done | "Added to bag. View bag" appears under the button |
+| Done | "Added to cart. View cart" appears under the button |
 | Sending an order request | The button fades and cannot send twice |
 
 ### Button words
@@ -177,7 +177,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 | Use | Avoid |
 |---|---|
 | Shop the collection | Discover more |
-| Add to bag | Buy now! Limited time! |
+| Add to cart | Buy now! Limited time! |
 | Request a group quote | Submit |
 | Send order request | Click here |
 
@@ -239,11 +239,11 @@ Help
   Returns
   Contact
 Privacy
-Bag
+Cart
 Stylist chat (on every page)
 ```
 
-**Menu bar:** Shop, Group orders, Care guide, About, Search, Bag. Shop opens a panel of collections and types; Search opens a panel with suggestions. On phones the four page links sit on a second line, so no menu button is needed, and Search shows as an icon.
+**Menu bar:** Shop, Group orders, Care guide, About, Search, Cart. Shop opens a panel of collections and types; Search opens a panel with suggestions. On phones the four page links sit on a second line, so no menu button is needed, and Search shows as an icon.
 
 **Footer:** full logo, collections, delivery, returns, care guide, contact, privacy and ABN.
 
@@ -259,7 +259,7 @@ A type shows once it has a product. Before launch, raise this to four products. 
 
 ```text
 +------------------------------------------------------------+
-|:( Logo    Shop  Group orders  Care  About  Search  Bag   ):|
+|:( Logo    Shop  Group orders  Care  About  Search  Cart  ):|
 |::::::::::::::::::::::::::::::::::::::::::::::::|:::::::::::|
 |:: Beautiful things,          +-----------------|--------+::|
 |:: quietly made               |  Akriti       [ear-      |::|
@@ -297,7 +297,7 @@ Areas marked `:` are Velvet with gold and Cream text. Areas marked `.` fade from
 
 ### Order on phones
 
-1. Logo, search and bag, then the four page links
+1. Logo, search and cart, then the four page links
 2. Headline and "Shop the collection"
 3. Hanging earring in front of the glass name panel
 4. Five collections in two columns; the fifth, Bags, is full width
@@ -356,7 +356,7 @@ Only show filters that have enough products to be useful.
 |                               | (note, if only an example) |
 |                               | Colour or size             |
 |                               | Ready to ship, or date     |
-|  [True size] |  [Worn] [Box]  | (       Add to bag       ) |
+|  [True size] |  [Worn] [Box]  | (       Add to cart      ) |
 |                               |                            |
 |                               | Size and materials         |
 |                               | (open, see table below)    |
@@ -384,7 +384,7 @@ Only show filters that have enough products to be useful.
 
 The full lists are in the product guides: [jewellery](domain/jewellery-guide.md), [women's clothing](domain/womens-clothing-guide.md), [festival wear](domain/festival-wear-guide.md), [T-shirts](domain/tshirts-guide.md) and [bags](domain/bags-guide.md). Those guides also hold private information, so do not send them to a designer without removing Part B.
 
-- Show price, options, stock status and "Add to bag" without a long scroll.
+- Show price, options, stock status and "Add to cart" without a long scroll.
 - Put a size chart link beside the size choice for clothing. **Not built yet.**
 - Show the true size photo only when there is one. The worn photo says "Photo to come" until it is added.
 - Keep the add button at the bottom of the screen on phones.
@@ -397,13 +397,13 @@ The full lists are in the product guides: [jewellery](domain/jewellery-guide.md)
 
 ---
 
-## 10. Bag and checkout
+## 10. Cart and checkout
 
-**Built now:** the bag shows each item's photo, option, price and quantity, then the total before delivery. The "Send order request" button is switched off, with the words "Orders are not open yet." When orders open, a short form asks for a name, email or phone, suburb and an optional note. No payment is taken on the site. See [order requests](spec.md#order-requests).
+**Built now:** the cart shows each item's photo, option, price and quantity, then the total before delivery. The "Send order request" button is switched off, with the words "Orders are not open yet." When orders open, a short form asks for a name, email or phone, suburb and an optional note. No payment is taken on the site. See [order requests](spec.md#order-requests).
 
 **Not built yet: online checkout.** When it is added:
 
-1. Bag shows a delivery estimate.
+1. Cart shows a delivery estimate.
 2. Guest checkout is available.
 3. Full costs appear before the final step.
 4. Ask only for details needed to deliver the order.
@@ -416,7 +416,7 @@ Do not use fake countdowns, false low-stock messages, pre-ticked extras or hidde
 
 ### AI stylist
 
-- **Button:** only the stylist's round portrait with a thin gold ring and a small gold chat mark, in the bottom right corner of every page. It stays in one place. On mouse-over she appears in full, standing on the bottom edge of the screen, with "Talk to Akriti" across the front. With the keyboard, the round portrait grows and the words appear beside it. A click or tap opens the chat. Screen readers always hear the name. On phones it sits above the "Add to bag" bar.
+- **Button:** only the stylist's round portrait with a thin gold ring and a small gold chat mark, in the bottom right corner of every page. It stays in one place. On mouse-over she appears in full, standing on the bottom edge of the screen, with "Talk to Akriti" across the front. With the keyboard, the round portrait grows and the words appear beside it. A click or tap opens the chat. Screen readers always hear the name. On phones it sits above the "Add to cart" bar.
 - **Portrait:** `web/images/akriti-portrait.webp` and, in full, `akriti-full.webp`: a persona made with Google Gemini for this shop, wearing gold-tone jhumkas on a velvet red background. She is not a real person, and the privacy page says so. Do not use a real person's photo here: it would suggest that they are replying.
 - **Panel:** 400 px wide on a computer, so the shop stays in view; the full screen on a phone. A velvet top with the gold title, then the chat on Blush.
 - **Messages:** the visitor's on Deep Blush, to the right. The stylist's on white, to the left. Suggested pieces follow as small cards with a photo, name, detail and price.
@@ -490,7 +490,7 @@ Check the AI tool's terms allow business use. Do not make an image of a real per
 
 ## 13. Icons and movement
 
-**Icons:** simple 1.5 px outlines, 24 px size, Warm Charcoal. The site uses one, for Search. Bag, Close and the menu links are words. Avoid emoji and decorative icons.
+**Icons:** simple 1.5 px outlines, 24 px size, Warm Charcoal. The site uses two: Search, and a small shopping bag filled with gold for the Cart, with the number of items in a velvet circle. It says "Cart", not "Bag", because the shop sells bags. Close and the menu links are words. Avoid emoji and decorative icons.
 
 **Movement**
 - The Shop and Search panels drop down in 220 ms.
@@ -508,12 +508,12 @@ Clear, warm and unhurried. Sound like a helpful person at a market stall. Use sh
 
 | Moment | Write |
 |---|---|
-| Empty bag | "Your bag is empty. Shop the collection" |
+| Empty cart | "Your cart is empty. Shop the collection" |
 | No results in the shop | "No pieces match. Try fewer filters or a simpler word, such as “earrings” or “saree”." |
 | Nothing found in search | "Nothing found yet. Try a simpler word, such as “earrings”." |
 | Sold out | "This piece is sold out." |
 | Wrong email or phone | "Enter an email like name@example.com, or a phone number with its area code." |
-| Order request not sent | "We could not confirm that your request was sent. Your bag and details are still here. Please try again." |
+| Order request not sent | "We could not confirm that your request was sent. Your cart and details are still here. Please try again." |
 | Stylist, first message | "Tell me how you would like to look or feel, or who it is for, and I will find a piece." |
 | Stylist cannot be reached | "I could not reply just now. Please try again, or browse the shop." |
 | Payment fails (not built yet) | "Payment did not go through. Check your card details or try another method." |
@@ -631,9 +631,9 @@ The site is our own code in `web/`, saved as plain web pages and hosted free on 
 
 ## 18. Build order
 
-**Done:** Home, Shop, Product, Bag, Group orders, Care guide, About, Help, Privacy and the stylist chat, all with example content.
+**Done:** Home, Shop, Product, Cart, Group orders, Care guide, About, Help, Privacy and the stylist chat, all with example content.
 
-**Before launch:** follow "Now: ready to launch" in the [build plan](plan.md). Also ask five people to find a gift under [A$ amount], check its size and add it to the bag. Fix anything that makes them stop or ask for help.
+**Before launch:** follow "Now: ready to launch" in the [build plan](plan.md). Also ask five people to find a gift under [A$ amount], check its size and add it to the cart. Fix anything that makes them stop or ask for help.
 
 ## 19. Final check
 

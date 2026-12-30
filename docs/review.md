@@ -29,7 +29,7 @@ npm run build
 ## Look and use
 
 - [ ] Checked at 320, 390 and 1280 px wide, with nothing cut off or scrolling sideways
-- [ ] Menu, search, filters, product page and bag still work
+- [ ] Menu, search, filters, product page and cart still work
 - [ ] Works with a keyboard
 - [ ] Still calm: one main button in each view
 

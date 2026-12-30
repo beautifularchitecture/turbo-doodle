@@ -28,7 +28,7 @@ export function BuyBox({ slug, priceCents, stock, option }: Props) {
         setAdded(true);
       }}
     >
-      {soldOut ? "Sold out" : "Add to bag"}
+      {soldOut ? "Sold out" : "Add to cart"}
     </button>
   );
 
@@ -60,7 +60,7 @@ export function BuyBox({ slug, priceCents, stock, option }: Props) {
         {button}
       </div>
       <p role="status" className="added">
-        {added && <>Added to bag. <Link href="/bag/">View bag</Link></>}
+        {added && <>Added to cart. <Link href="/cart/">View cart</Link></>}
       </p>
     </>
   );

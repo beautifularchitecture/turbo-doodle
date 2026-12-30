@@ -42,8 +42,8 @@
 ## Next
 
 - AI stylist phase 2; see the [stylist plan](stylist.md#3-phase-2-shopping-and-dummy-invoice)
-  1. "Add to bag" on suggested pieces
-  2. Send the bag as an order request, once orders are open
+  1. "Add to cart" on suggested pieces
+  2. Send the cart as an order request, once orders are open
   3. A dummy invoice to view and print, with the ABN left as [ ]
 - Group order form that sends requests
 - Online payment
