@@ -17,9 +17,10 @@ export default function Page() {
         <p className="lead">We collect as little as we can. You can browse the whole shop without telling us who you are.</p>
         <h2 id="stylist">The AI stylist</h2>
         <ul>
-          <li>The stylist is an AI, not a person. It can make mistakes, so check the details on the product page.</li>
+          <li>We do not store your chat, and we do not use it for anything except replying to you.</li>
+          <li>The stylist is an AI, not a person, and her portrait is a drawing. It can make mistakes, so check the details on the product page.</li>
           <li>When you send a message, it and the last few messages in the chat go to Cloudflare, the company that hosts this website and runs the AI model. Cloudflare may process them outside Australia.</li>
-          <li>We do not keep or read your messages. <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Cloudflare says</a> it does not keep them after replying, or use them to train AI models.</li>
+          <li><a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Cloudflare says</a> it does not keep them after replying, or use them to train AI models.</li>
           <li>Your internet address is used for a short time to limit how many messages can be sent each minute.</li>
           <li>The chat stays in your browser tab until you choose “Clear chat” or close the tab.</li>
           <li>Please do not type names, addresses, health details or payment details into the chat.</li>
