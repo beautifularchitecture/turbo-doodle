@@ -7,6 +7,7 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 ## Live now
 
 - The shop with 35 example products, search, filters, cart and care guide
+- A sample payment page, opened from the cart. It takes no card and no order, and goes away by itself when orders open
 - Akriti, the AI stylist, phase 1
 
 ## Built, but closed
@@ -20,7 +21,7 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 
 ## In progress
 
-The database is connected and its tables are made. The owner has left [Google sign-in](accounts-and-orders.md#google-sign-in) for later. No code is half done. When you stop part way, write here: the branch, what works, what does not, and the next step.
+The database is connected and its tables are made. The owner has left [Google sign-in](accounts-and-orders.md#google-sign-in) and connecting Stripe for later. No code is half done. When you stop part way, write here: the branch, what works, what does not, and the next step.
 
 ## Next
 

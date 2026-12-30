@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Checkout } from "@/components/Checkout";
 import { Invoice } from "@/components/Invoice";
+import { SamplePayment } from "@/components/SamplePayment";
 import { MAX_QUANTITY, setQuantity, useBag } from "@/lib/bag";
 import { formatPrice, getProduct } from "@/lib/products";
 import type { Order } from "@/lib/order";
@@ -12,6 +13,7 @@ import { useShop } from "@/lib/shop";
 
 export function BagView() {
   const [placed, setPlaced] = useState<Order | null>(null);
+  const [sample, setSample] = useState(false);
   const shop = useShop();
   const lines = useBag().flatMap((item) => {
     const product = getProduct(item.slug);
@@ -28,6 +30,8 @@ export function BagView() {
   // Examples and products without a price can never be ordered.
   const canOrder = shop?.orders && priced && (shop.examples || !lines.some((line) => line.product.isExample));
   const mixed = new Set(lines.map((line) => line.product.stock)).size > 1;
+
+  if (sample) return <SamplePayment total={priced ? formatPrice(total) : "[total]"} onBack={() => setSample(false)} />;
 
   return (
     <>
@@ -71,7 +75,9 @@ export function BagView() {
         <Checkout items={lines.map(({ slug, option, quantity }) => ({ slug, option, quantity }))} shop={shop} onPlaced={setPlaced} />
       ) : (
         <>
-          <button type="button" className="button" disabled>Place order</button>
+          {shop && !shop.orders
+            ? <button type="button" className="button" onClick={() => setSample(true)}>See a sample payment</button>
+            : <button type="button" className="button" disabled>Place order</button>}
           <p className="small">{shop?.orders ? "Your cart has an example product, which cannot be ordered. Remove it to continue." : "Orders are not open yet."}</p>
         </>
       )}
