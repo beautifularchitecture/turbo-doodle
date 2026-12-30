@@ -7,8 +7,8 @@ A chat on the website that helps people find a piece by how they want to look or
 | Phase | What the customer gets | What it needs | Status |
 |---|---|---|---|
 | 1. Chat | Ask in their own words and see matching pieces, with a reason for each. No sign-in | Free Cloudflare AI model, a feeling tag on every product, a privacy page | Built |
-| 2. Shopping | Add suggested pieces to the cart from the chat, send them as an order request, and get a dummy invoice | Order requests open; see [spec.md](spec.md#order-requests) | Planned |
-| 3. Accounts | Sign in, save favourites, and let the stylist remember tastes | A database, a sign-in method and a wider privacy notice | Planned |
+| 2. Shopping | Add suggested pieces to the cart from the chat | Orders open; see [accounts and orders](accounts-and-orders.md) | Planned |
+| 3. Favourites | Save favourites, and let the stylist remember tastes | Accounts open, and a wider privacy notice | Planned |
 | 4. Stronger model | Better conversation, if many people use the chat | A paid model and a monthly spending limit | Only if needed |
 
 Each phase is approved on its own. Finishing one does not start the next.
@@ -28,7 +28,7 @@ Each phase is approved on its own. Finishing one does not start the next.
 | Part | Choice | Why |
 |---|---|---|
 | Model | `@cf/zai-org/glm-4.7-flash` on Cloudflare Workers AI | On the free plan, can use tools, and among the cheapest there |
-| Server code | One small Cloudflare Worker in `web/stylist/`. Every other page stays a plain file | Free, and nothing extra to host |
+| Server code | `web/stylist/`, in the site's one small Cloudflare Worker. Every other page stays a plain file | Free, and nothing extra to host |
 | Agent loop | Our own short TypeScript loop: model, tools, reply. It works like LangChain or Deep Agents without adding either | One tool does not need a framework. The model and tools can be swapped |
 | Tool | One: search the catalogue | The model can only suggest what the search finds |
 | Instructions | `web/stylist/instructions.txt`, in plain English | The owner can change how the stylist speaks without touching code |
@@ -51,33 +51,17 @@ Each phase is approved on its own. Finishing one does not start the next.
 
 **Privacy:** messages go to Cloudflare to write the reply. Cloudflare says it does not keep them after replying or train models on them. We do not store them, or use them for anything except the reply. The chat says so under the message box. The [privacy page](https://akriti.thebeautifularchitecture.workers.dev/privacy/) says so.
 
-## 3. Phase 2: shopping and dummy invoice
+## 3. Phase 2: shopping
 
 - An "Add to cart" button on each suggested piece. The customer picks any size first.
-- "Send as an order request" uses the existing form. No payment is taken.
-- A **dummy invoice** the customer can view and print. It is a sample, not a tax invoice.
+- Checkout and the invoice are the shop's own; see [accounts and orders](accounts-and-orders.md). They replaced the dummy invoice first planned here.
 
-| On the dummy invoice | Value |
-|---|---|
-| Title | Dummy invoice |
-| Note | "This is not a tax invoice. No payment is due." |
-| Business name | Akriti |
-| ABN | [ ] |
-| Number and date | A sample number and the day it was made |
-| Items | Name, size, quantity, price each and line total |
-| Total | Before delivery, in A$. No GST line, because we are not registered |
+## 4. Phase 3: favourites and tastes
 
-Leave the ABN brackets empty until the ABN is registered. Replace the dummy invoice with a real one, checked by an accountant, before taking money.
-
-**To decide:** whether to send a confirmation email. It needs our own web address and an email service.
-
-## 4. Phase 3: accounts
-
-- Sign-in is optional. The chat and cart keep working without it.
+- For signed-in customers only. The chat and cart keep working without an account.
 - Save favourites and a short list of tastes, such as "likes silver tone, small earrings". Do not save whole chats.
 - The customer can see, change and delete everything saved.
-- Never save card details.
-- Suggested storage: Cloudflare D1, a small database. **To decide:** the sign-in method.
+- Sign-in and the database are already built; see [accounts and orders](accounts-and-orders.md).
 
 ## 5. Phase 4: stronger model
 

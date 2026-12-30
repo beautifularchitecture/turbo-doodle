@@ -16,6 +16,8 @@ export type Piece = {
   detail: string;
   description: string;
   choices?: string[];
+  /** Made-up details, so it cannot be ordered. */
+  example?: boolean;
   flatters?: string;
   goesWith?: string;
 };

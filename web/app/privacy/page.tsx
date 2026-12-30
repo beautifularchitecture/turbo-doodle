@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTop } from "@/components/PageTop";
-import { ordersOpen, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Privacy" };
 
@@ -26,11 +26,23 @@ export default function Page() {
           <li>Please do not type names, addresses, health details or payment details into the chat.</li>
         </ul>
         <h2>Your cart</h2>
-        <p>Your cart is saved in your own browser, not with us. Remove the items, or clear your browser’s data, to delete it.</p>
-        <h2>Orders</h2>
-        <p>{ordersOpen ? "[What happens to order details]" : "Orders are not open yet, so we do not ask for your name, contact details or payment."}</p>
+        <p>Your cart is saved in your own browser, not with us, until you place an order. Remove the items, or clear your browser’s data, to delete it.</p>
+        <h2>Accounts and orders</h2>
+        <p>Accounts and orders are not open yet, so we do not hold any customer details. When they open, this is what we will keep.</p>
+        <ul>
+          <li><strong>An account is optional.</strong> You can order as a guest.</li>
+          <li><strong>If you sign in,</strong> we save your name and email, and the time, internet address and browser of each sign-in. With Google, Google shares your name, email and profile picture address with us. We never see your Google password.</li>
+          <li><strong>Delivery details</strong> are saved to your account only if you choose “Save details”.</li>
+          <li><strong>If you order,</strong> we save the items, your name, email, delivery address, and any phone number or note you give. We use them to deliver your order, answer you and give refunds.</li>
+          <li>We keep orders for five years, because tax rules ask us to. Guest orders appear in an account made later with the same email.</li>
+          <li>You can delete your account at any time on the <Link href="/account/">account page</Link>. That removes your sign-in and saved details.</li>
+          <li>We never store passwords or card details, and we do not sell your details or send advertising.</li>
+          <li><strong>If you pay online,</strong> you type your card details on a page run by Stripe, our payment company. We send Stripe your email, order number and items. <a href="https://stripe.com/au/privacy">Stripe’s privacy policy</a> covers what it does with them.</li>
+          <li>Cloudflare stores these records and sends our emails for us. It may handle them outside Australia.</li>
+          <li>To see, correct or ask about your details, contact us.</li>
+        </ul>
         <h2>Hosting</h2>
-        <p>Like most websites, this one is delivered by a hosting company, Cloudflare. It handles technical details such as your internet address to show you the pages and keep the site safe. We do not use advertising or tracking cookies.</p>
+        <p>Like most websites, this one is delivered by a hosting company, Cloudflare. It handles technical details such as your internet address to show you the pages and keep the site safe. We do not use advertising or tracking cookies. Signing in sets one cookie, which keeps you signed in.</p>
         <h2>Questions</h2>
         <p>Contact us at {site.contact}. See also <Link href="/help/">Help</Link>.</p>
         <p className="small">Last changed 30 December 2026.</p>

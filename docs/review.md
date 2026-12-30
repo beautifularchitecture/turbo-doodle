@@ -61,6 +61,16 @@ Skip if the change does not touch the chat, its instructions or the tags.
 - [ ] Asked in another language, it replies in English
 - [ ] The privacy page still says exactly what happens to messages
 
+## Accounts and orders
+
+Skip if the change does not touch sign-in, checkout or the database.
+
+- [ ] Guest checkout works without signing in
+- [ ] Signing in with the same email shows earlier guest orders, and never someone else's
+- [ ] A changed price in the browser does not change the order
+- [ ] Any database change has its own new file in `web/migrations/`; old files are never edited
+- [ ] The privacy page still lists everything we save
+
 ## Safety
 
 - [ ] No passwords, keys, names, family details or personal finances in the public repository

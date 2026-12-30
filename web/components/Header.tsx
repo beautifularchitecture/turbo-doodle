@@ -33,6 +33,12 @@ export function Header() {
         ))}
       </nav>
       <SearchBox />
+      <Link href="/account/" className="account-link" title="Account" aria-current={path.startsWith("/account/") ? "page" : undefined}>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" /><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+        </svg>
+        <span className="visually-hidden">Account</span>
+      </Link>
       <Link href="/cart/" className="cart-link" title="Cart">
         <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
           <linearGradient id="cart-gold" x1="0" y1="0" x2="1" y2="1">

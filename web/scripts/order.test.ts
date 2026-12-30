@@ -1,32 +1,27 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkCustomer, newReference, orderEmail } from "../lib/order.ts";
+import { checkBuyer, newReference, readBuyer } from "../lib/order.ts";
 
-const customer = { name: "Test Person", contact: "test@example.com", suburb: "Parramatta 2150", note: "" };
-const line = { slug: "a-kurti", name: "A kurti", option: "Size M", quantity: 2, price: "A$49", preOrder: false };
+const given = { name: " Test  Person ", email: "Test@Example.com", phone: "", street: "1 Sample St", suburb: "Parramatta", state: "nsw", postcode: "2150", note: "" };
 
-test("the email holds the items, total and customer details", () => {
-  const { subject, message, replyTo } = orderEmail("ACDEFG", [line, { ...line, option: null, preOrder: true }], "A$196", customer);
-  assert.equal(subject, "Order request ACDEFG from Test Person");
-  assert.equal(replyTo, "test@example.com");
-  for (const text of ["2 x A kurti, Size M", "A$49 each (a-kurti)", "A$49 each, pre-order", "Total before delivery: A$196", "Suburb: Parramatta 2150", "Note: None", "Not paid."])
-    assert.ok(message.includes(text), text);
-});
-
-test("a phone number works, but is not a reply address", () => {
-  const phone = { ...customer, contact: "0400 000 000" };
-  assert.deepEqual(checkCustomer(phone), {});
-  assert.equal(orderEmail("ACDEFG", [line], "A$98", phone).replyTo, undefined);
+test("details are tidied and accepted", () => {
+  const buyer = readBuyer(given);
+  assert.equal(buyer.name, "Test Person");
+  assert.equal(buyer.email, "test@example.com");
+  assert.deepEqual(checkBuyer(buyer), {});
+  assert.deepEqual(checkBuyer({ ...buyer, phone: "0400 000 000" }), {});
 });
 
 test("missing or wrong details are named", () => {
-  assert.deepEqual(checkCustomer(customer), {});
-  assert.deepEqual(Object.keys(checkCustomer({ name: " ", contact: "test@", suburb: "", note: "" })), ["name", "contact", "suburb"]);
-  assert.ok(checkCustomer({ ...customer, contact: "12345" }).contact);
+  assert.deepEqual(Object.keys(checkBuyer(readBuyer(null))).sort(), ["email", "name", "postcode", "state", "street", "suburb"]);
+  assert.ok(checkBuyer(readBuyer({ ...given, phone: "12" })).phone);
+  assert.ok(checkBuyer(readBuyer({ ...given, postcode: "21500x", state: "XX" })).state);
+  assert.ok(checkBuyer(readBuyer({ ...given, email: "a@b.com,c@d.com" })).email);
 });
 
-test("a name cannot add lines to the subject", () => {
-  assert.ok(!orderEmail("ACDEFG", [line], "A$98", { ...customer, name: "A\nBcc: b" }).subject.includes("\n"));
+test("a name cannot carry a link or code into an email", () => {
+  for (const name of ["Win at http://a.co", "www.a.co", "<b>Hi</b>", "a@b.co"]) assert.ok(checkBuyer(readBuyer({ ...given, name })).name, name);
+  assert.ok(!readBuyer({ ...given, name: "A\nBcc: b" }).name.includes("\n"));
 });
 
-test("references are six clear characters", () => assert.match(newReference(), /^[ACDEFGHJKMNPQRTUVWXY34679]{6}$/));
+test("order numbers are eight clear characters", () => assert.match(newReference((max) => Math.floor(Math.random() * max)), /^[ACDEFGHJKMNPQRTUVWXY34679]{8}$/));

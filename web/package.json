@@ -9,7 +9,9 @@
     "prebuild": "npm run -s products",
     "build": "next build",
     "preview": "npx --yes serve@14 out",
-    "test": "node --no-warnings --experimental-strip-types --test scripts/*.test.ts stylist/*.test.ts",
+    "shop": "npx --yes wrangler@4 d1 migrations apply akriti-local --local -c wrangler.local.jsonc && npx --yes wrangler@4 dev -c wrangler.local.jsonc",
+    "migration": "npx --yes drizzle-kit@0.31.11 generate --dialect sqlite --schema ./shop/schema.ts --out ./migrations",
+    "test": "node --no-warnings --experimental-strip-types --test scripts/*.test.ts stylist/*.test.ts shop/*.test.ts",
     "lint": "eslint .",
     "pretypecheck": "npm run -s products",
     "typecheck": "next typegen && tsc --noEmit"
@@ -17,6 +19,8 @@
   "dependencies": {
     "@fontsource-variable/figtree": "^6.0.0",
     "@fontsource/cormorant-garamond": "^6.0.0",
+    "better-auth": "^1.7.32",
+    "drizzle-orm": "^0.45.4",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
