@@ -40,4 +40,4 @@ For a visible change, also look at it at 320, 390 and 1280 px wide.
 - Make no unproven claims, such as hypoallergenic, waterproof, tarnish-proof, handmade or real gold. Say a piece "can" or "helps to" do something, never that it will.
 - Nothing may limit Australian Consumer Law rights.
 - Keep the design calm: one main gold button in each view, no pop-ups, no fake urgency.
-- Update a document in `docs/` if your change makes it wrong.
+- Update the documents in the same pull request as the feature: `docs/spec.md`, `docs/accounts-and-orders.md`, the matching skill, and the privacy page if anything new is saved. `npm test` fails if a page, setting, admin tab or payment event is not written up.

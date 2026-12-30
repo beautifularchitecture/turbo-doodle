@@ -5,32 +5,15 @@ import { checkPiece, type Count, photoAddress, type Saved } from "@/components/A
 import { feelings } from "@/lib/feelings";
 import { getProduct } from "@/lib/products";
 import { call, ShopError, uploadPhoto } from "@/lib/shop";
+import { shrink } from "@/lib/shrink";
 import { collections, type Section, tags } from "@/lib/taxonomy";
 import { type Cells, SHEET } from "@/scripts/sheet";
 
 const list = (text = "") => text.split(/[;,]/).map((s) => s.trim()).filter(Boolean);
-const codeFrom = (name: string) => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+export const codeFrom = (name: string) => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 const PHOTOS = [["Photo", "Main photo, upright"], ["Worn photo", "Someone wearing it (optional)"], ["True size photo", "Beside a measuring line (optional)"], ["Box photo", "The box it comes in (optional)"]] as const;
 const TAGS = [["Colour", tags.colour], ["Style", tags.style], ["Occasion", tags.occasion], ["Materials", tags.material], ["Feeling", feelings.map((f) => f.name)]] as const;
 const BLANK: Cells = { Show: "No", "New arrival": "No", Example: "No", Stock: "Ready" };
-
-/** Makes a phone photo small enough to store, and turns it the right way up. */
-async function shrink(file: File): Promise<Blob> {
-  const picture = await createImageBitmap(file, { imageOrientation: "from-image" });
-  const scale = Math.min(1, 1600 / Math.max(picture.width, picture.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(picture.width * scale);
-  canvas.height = Math.round(picture.height * scale);
-  const pen = canvas.getContext("2d")!;
-  pen.fillStyle = "#fff"; // JPG has no see-through parts.
-  pen.fillRect(0, 0, canvas.width, canvas.height);
-  pen.drawImage(picture, 0, 0, canvas.width, canvas.height);
-  for (const quality of [0.88, 0.75, 0.6, 0.4]) {
-    const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/jpeg", quality));
-    if (blob && blob.size < 1_300_000) return blob;
-  }
-  throw new Error("Too large");
-}
 
 export function AdminForm({ saved, codes, counts, photos, onClose }: { saved: Saved | null; codes: string[]; counts: Count[]; photos: string[]; onClose: (message?: string) => void }) {
   const [cells, setCells] = useState<Cells>(saved?.cells ?? BLANK);

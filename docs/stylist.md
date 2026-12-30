@@ -11,7 +11,7 @@ A chat on the website that helps people find a piece by how they want to look or
 | 3. Favourites | Save favourites, and let the stylist remember tastes | Accounts open, and a wider privacy notice | Planned |
 | 4. Stronger model | Better conversation, if many people use the chat | A paid model and a monthly spending limit | Only if needed |
 
-Each phase is approved on its own. Finishing one does not start the next.
+Phases 1 and 2 are live, and so is saving a piece for later. Each later phase is approved on its own.
 
 ## 2. Phase 1: chat
 

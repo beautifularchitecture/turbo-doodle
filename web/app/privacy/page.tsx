@@ -39,9 +39,11 @@ export default function Page() {
           <li><strong>Delivery details</strong> are saved to your account only if you choose “Save details”.</li>
           <li><strong>If you order,</strong> we save the items, your name, email, delivery address, and any phone number or note you give. We use them to deliver your order, answer you and give refunds, and add the tracking number when it is sent.</li>
           <li>We keep orders for five years, because tax rules ask us to. Guest orders appear in an account made later with the same email.</li>
-          <li>You can delete your account at any time on the <Link href="/account/">account page</Link>. That removes your sign-in and saved details.</li>
+          <li><strong>If you review a piece,</strong> everyone can see the name you choose, your stars and your words. Deleting your account deletes your reviews.</li>
+          <li><strong>If you buy a gift card,</strong> we save your name and email, the amount and what is left on it. We cannot see the code after we send it.</li>
+          <li>You can delete your account at any time on the <Link href="/account/">account page</Link>. That removes your sign-in, saved details and reviews.</li>
           <li>We never store passwords or card details, and we do not sell your details or send advertising.</li>
-          <li><strong>If you pay online,</strong> you type your card details on a page run by Stripe, our payment company. We send Stripe your email, order number and items. <a href="https://stripe.com/au/privacy">Stripe’s privacy policy</a> covers what it does with them.</li>
+          <li><strong>If you pay online,</strong> you type your card details on a page run by Stripe, our payment company. We send Stripe your email, order number and what you are buying. <a href="https://stripe.com/au/privacy">Stripe’s privacy policy</a> covers what it does with them.</li>
           <li>Cloudflare stores these records and sends our emails for us. It may handle them outside Australia.</li>
           <li>To see, correct or ask about your details, contact us.</li>
         </ul>
@@ -49,7 +51,7 @@ export default function Page() {
         <p>Like most websites, this one is delivered by a hosting company, Cloudflare. It handles technical details such as your internet address to show you the pages and keep the site safe. We do not use advertising or tracking cookies. Signing in sets one cookie, which keeps you signed in.</p>
         <h2>Questions</h2>
         <p>Contact us at {site.contact}. See also <Link href="/help/">Help</Link>.</p>
-        <p className="small">Last changed 30 December 2026.</p>
+        <p className="small">Last changed 31 December 2026.</p>
       </div>
     </>
   );

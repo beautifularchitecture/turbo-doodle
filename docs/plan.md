@@ -18,6 +18,7 @@
 | Sample payment page, until Stripe is connected | 30 December 2026 |
 | Admin page: products, photos, publishing and orders, built but closed | 30 December 2026 |
 | Rules, skills and one shared status page for Copilot and Claude | 30 December 2026 |
+| Festival pages, reviews, discount codes and gift cards built, closed until the admin page and orders open | 31 December 2026 |
 | AI stylist phase 1: chat, 52 feeling tags on every product, and a privacy page | 30 December 2026 |
 
 ## Now: ready to launch
@@ -40,10 +41,12 @@
 | Set up email sending, once we have our own web address | Owner | [ ] |
 | Decide the delivery price, and open a Stripe account once we have the ABN | Owner | [ ] |
 | Read the privacy page and confirm it says what we do | Owner | [ ] |
-| Ask an accountant to check the invoice | Owner | [ ] |
+| Ask an accountant to check the invoice, and how to record gift cards | Owner | [ ] |
 | Try the stylist with real questions, and check its daily use and the plan in the Cloudflare dashboard | Owner | [ ] |
 | Send a test order as a guest and signed in, then open orders | Claude, owner | [ ] |
 | Replace example products and photos in the sheet | Owner, sellers | [ ] |
+| Set up the first festival page, for Vishu, with real pieces by early March 2027 | Owner | [ ] |
+| Decide the gift card amounts | Owner | [ ] |
 | Raise the smallest type page to 4 products | Claude | [ ] |
 | Ask a fluent reader to check the shop name in each language on the homepage panel | Owner | [ ] |
 | Test in Safari and on real phones | Owner, sellers | [ ] |
@@ -57,9 +60,8 @@
 
 - Footwear collection, if the trial works
 - AI stylist phase 3: tastes and saved pieces in an account
-- Reviews, discount codes and gift cards, once there are real customers
 - AI stylist phase 4: a stronger paid model, only if the chat is popular
-- Festival pages and "New in"
+- "New in" page
 
 ## How each change is built
 

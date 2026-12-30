@@ -1,6 +1,6 @@
 import Image from "next/image";
 import feather from "@/images/logo-feather.webp";
-import { money, niceDate, type Order, wasPaid } from "@/lib/order";
+import { dueCents, fullCents, money, niceDate, type Order, wasPaid } from "@/lib/order";
 import { site } from "@/lib/site";
 
 export function Invoice({ order }: { order: Order }) {
@@ -30,8 +30,10 @@ export function Invoice({ order }: { order: Order }) {
             ))}
           </tbody>
           <tfoot>
+            {order.discountCents > 0 && <tr className="delivery"><th scope="row" colSpan={3}>Discount {order.discountCode}</th><td>−{money(order.discountCents)}</td></tr>}
             {order.deliveryCents !== null && <tr className="delivery"><th scope="row" colSpan={3}>Delivery</th><td>{money(order.deliveryCents)}</td></tr>}
-            <tr><th scope="row" colSpan={3}>{order.deliveryCents === null ? "Total before delivery" : "Total"}</th><td>{money(order.totalCents + (order.deliveryCents ?? 0))}</td></tr>
+            <tr><th scope="row" colSpan={3}>{order.deliveryCents === null ? "Total before delivery" : "Total"}</th><td>{money(fullCents(order))}</td></tr>
+            {order.giftCents > 0 && <><tr className="delivery"><th scope="row" colSpan={3}>Paid by gift card</th><td>−{money(order.giftCents)}</td></tr><tr><th scope="row" colSpan={3}>{wasPaid(order) ? "Paid by card" : "Left to pay"}</th><td>{money(dueCents(order))}</td></tr></>}
           </tfoot>
         </table>
         <p className="small">{order.status === "refunded" ? "Refunded." : order.status === "cancelled" ? "Cancelled." : wasPaid(order) ? "Paid. Thank you." : "Not paid yet. We will confirm stock, the delivery cost and how to pay."} No GST has been charged.</p>

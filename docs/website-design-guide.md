@@ -2,7 +2,7 @@
 
 For an online store in Sydney selling India-made jewellery, clothing, festival wear and bags. Give this file to a web designer, or use it as a brief for building the site.
 
-**See it live:** [sample website](https://akriti.thebeautifularchitecture.workers.dev/). This guide was checked against it on 29 December 2026. The working values are in `web/app/globals.css`. Parts marked **Not built yet** are plans.
+**See it live:** [sample website](https://akriti.thebeautifularchitecture.workers.dev/). This guide was checked against it on 31 December 2026. The working values are in `web/app/globals.css`. Parts marked **Not built yet** are plans.
 
 > Text in [brackets] still needs your decision. Example products and prices are placeholders.
 
@@ -232,6 +232,8 @@ Shop
   Bags (totes, slings, potlis and pouches, handbags, baskets)
 Product (one page for each item)
 Group orders
+Festival (one page for each, only between its dates)
+Gift cards (once online payment is open)
 Care guide (one page for everything)
 About
 Help
@@ -241,14 +243,22 @@ Help
   Contact
 Privacy
 Cart
+Saved pieces
+Account
 Stylist chat (on every page)
 ```
 
 **Menu bar:** Shop, Group orders, Care guide, About, Search, Cart. Shop opens a panel of collections and types; Search opens a panel with suggestions. On phones the four page links sit on a second line, so no menu button is needed, and Search shows as an icon.
 
-**Footer:** full logo, collections, delivery, returns, care guide, contact, privacy and ABN.
+**Footer:** full logo, collections, any festival showing now, gift cards when they are on sale, delivery, returns, saved pieces, care guide, contact, privacy and ABN.
 
-**Not built yet:** festival edits (Vishu, Onam, Navratri, Diwali) and a care page for each product type.
+**Festival band:** while a festival is showing, the homepage has one photo and one gold button on the velvet, between the top and the collections. No countdowns.
+
+**Reviews:** white cards under the product story, with thin brass stars. Show the average and the number of reviews in words. Nothing shows without a review.
+
+**Codes:** the cart keeps "Discount code or gift card" folded away, so people without one do not feel they are missing out.
+
+**Not built yet:** a care page for each product type.
 
 A type shows once it has a product. Before launch, raise this to four products. The [shop structure plan](shop-structure-plan.md) has the full list of types, tags and filters.
 
@@ -449,7 +459,7 @@ This page could be your strongest difference from other stores. It covers matchi
 
 **Built now:** the steps above, then contact details and a list of what to send us.
 
-**Not built yet: the form.**
+**The form is built, and opens with the admin page.**
 
 **Form fields:** name, email or phone, group type, product, quantity, date needed, budget and optional photo.
 
@@ -525,7 +535,7 @@ Clear, warm and unhurried. Sound like a helpful person at a market stall. Use sh
 | Order not sent | "We could not confirm that your order was sent. Your cart and details are still here. Please try again." |
 | Stylist, first message | "Tell me how you would like to look or feel, or who it is for, and I will find a piece." |
 | Stylist cannot be reached | "I could not reply just now. Please try again, or browse the shop." |
-| Payment fails (not built yet) | "Payment did not go through. Check your card details or try another method." |
+| Payment fails | Stripe's own page says so. The order stays unpaid, and can be paid again from the cart |
 
 Avoid "luxury", "authentic", "hypoallergenic", "tarnish-proof", "eco-friendly" and "handmade" unless you can support them.
 

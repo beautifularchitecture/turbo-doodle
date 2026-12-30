@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { money, niceDate, type Order, ORDER_STATUSES, type OrderStatus } from "@/lib/order";
+import { dueCents, fullCents, money, niceDate, type Order, ORDER_STATUSES, type OrderStatus, wasPaid } from "@/lib/order";
 import { call, ShopError } from "@/lib/shop";
 
 const names: Record<OrderStatus, string> = { unpaid: "Payment not finished", new: "New", confirmed: "Confirmed", paid: "Paid", sent: "Sent", refunded: "Refunded", cancelled: "Cancelled" };
@@ -42,10 +42,11 @@ export function AdminOrders({ canRefund }: { canRefund: boolean }) {
           return (
             <li key={reference}>
               <details>
-                <summary><strong>{reference}</strong><span>{buyer.name}</span><span className="small">{niceDate(order.date)}</span><span className="price">{money(order.totalCents + (order.deliveryCents ?? 0))}</span><span className="small">{names[order.status]}</span></summary>
+                <summary><strong>{reference}</strong><span>{buyer.name}</span><span className="small">{niceDate(order.date)}</span><span className="price">{money(fullCents(order))}</span><span className="small">{names[order.status]}</span></summary>
                 <ul>{order.lines.map((l) => <li key={`${l.slug} ${l.option}`}>{l.quantity} x {l.name}{l.option && `, ${l.option}`}{l.preOrder && " (pre-order)"}: {money(l.priceCents * l.quantity)}</li>)}</ul>
                 <p>{buyer.street}, {buyer.suburb} {buyer.state} {buyer.postcode}<br /><a href={`mailto:${buyer.email}?subject=Your order ${reference}`}>{buyer.email}</a>{buyer.phone && <><br />{buyer.phone}</>}</p>
                 {buyer.note && <p>Note: {buyer.note}</p>}
+                {(order.discountCents > 0 || order.giftCents > 0) && <p>{order.discountCents > 0 && `Discount ${order.discountCode}: ${money(order.discountCents)}. `}{order.giftCents > 0 && `Gift card: ${money(order.giftCents)}. `}{wasPaid(order) ? "Paid by card" : "Left to pay"}: {money(dueCents(order))}.</p>}
                 {order.tracking && <p>Tracking: {order.tracking}</p>}
                 {!["unpaid", "cancelled", "refunded"].includes(order.status) && (
                   <label>Status{" "}
@@ -64,13 +65,13 @@ export function AdminOrders({ canRefund }: { canRefund: boolean }) {
                   <div className="admin-choice">
                     {choice.status === "sent"
                       ? <><label htmlFor={`t-${reference}`}>Delivery company and tracking number (optional). We email them to the customer</label><input id={`t-${reference}`} maxLength={120} value={tracking} onChange={(e) => setTracking(e.target.value)} /></>
-                      : <p>{choice.status === "cancelled" ? "Cancel" : "Mark as refunded"}? This cannot be undone.{order.status !== "sent" && " Its pieces go back on sale."}</p>}
+                      : <p>{choice.status === "cancelled" ? "Cancel" : "Mark as refunded"}? This cannot be undone.{order.status !== "sent" && " Its pieces go back on sale."}{order.giftCents > 0 && ` ${money(order.giftCents)} goes back on the gift card.`}</p>}
                     <button type="button" className="button" disabled={busy} onClick={() => change(reference, () => call("PUT", `/api/admin/orders/${reference}`, { status: choice.status, tracking }))}>{choice.status === "sent" ? "Mark as sent" : "Yes"}</button>
                     <button type="button" className="text-link" onClick={() => setChoice(null)}>Not yet</button>
                   </div>
                 )}
-                {canRefund && order.deliveryCents !== null && !["unpaid", "refunded", "cancelled"].includes(order.status) && (asking === reference
-                  ? <p>Give back {money(order.totalCents + order.deliveryCents)} to {buyer.name}? <button type="button" className="text-link" disabled={busy} onClick={() => change(reference, () => call("POST", `/api/admin/orders/${reference}/refund`, {}))}>Yes, refund it</button> <button type="button" className="text-link" onClick={() => setAsking("")}>No</button></p>
+                {canRefund && order.deliveryCents !== null && dueCents(order) > 0 && !["unpaid", "refunded", "cancelled"].includes(order.status) && (asking === reference
+                  ? <p>Give back {money(dueCents(order))} to {buyer.name}{order.giftCents > 0 && ` and ${money(order.giftCents)} to the gift card`}? <button type="button" className="text-link" disabled={busy} onClick={() => change(reference, () => call("POST", `/api/admin/orders/${reference}/refund`, {}))}>Yes, refund it</button> <button type="button" className="text-link" onClick={() => setAsking("")}>No</button></p>
                   : <button type="button" className="text-link" onClick={() => setAsking(reference)}>Refund in full</button>)}
               </details>
             </li>

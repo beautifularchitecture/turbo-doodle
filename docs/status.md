@@ -2,7 +2,7 @@
 
 Copilot, Claude and people all use this page. **Read it before you start. Update it before you stop.** Keep it to one screen: replace old lines, and leave history to git. This page is public, so no names, keys or customer details.
 
-*Updated 30 December 2026.*
+*Updated 31 December 2026.*
 
 ## Live now
 
@@ -18,8 +18,9 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 | Accounts | Google sign-in is connected | [Turning it on](accounts-and-orders.md#6-turning-it-on) |
 | Admin page | The same, plus the list of people | [Admin steps](accounts-and-orders.md#turning-it-on) |
 | Contact and group order forms | The admin page is on | Nothing more to do |
-| Orders, invoices, stock numbers and "on its way" emails | ABN, email sending, real products and policies are ready | [Turning it on](accounts-and-orders.md#orders) |
-| Online payment | Orders are open, with a Stripe account and a delivery price | [Turning it on](accounts-and-orders.md#online-payment) |
+| Festival pages | The admin page is on | "Festivals" on the admin page |
+| Orders, invoices, stock numbers, "on its way" emails, discount codes, reviews and using gift cards | ABN, email sending, real products and policies are ready | [Turning it on](accounts-and-orders.md#orders) |
+| Online payment, and buying gift cards | Orders are open, with a Stripe account and a delivery price | [Turning it on](accounts-and-orders.md#online-payment) |
 
 ## In progress
 
@@ -37,6 +38,9 @@ Real Google sign-in, real emails, a real Stripe payment, the "Publish" button on
 
 | Decision | Why |
 |---|---|
+| `npm test` fails if a page, setting, admin tab or payment event is missing from the documents | So the documents stay true, whoever makes the change |
+| Festival pages are read from the database, not built in | They must open and close by themselves |
+| A gift card code is shown or emailed once, and kept scrambled | A code is as good as cash |
 | Numbers in stock are in their own table, not with the product | Every order changes them, and they must not wait for "Publish" |
 | The build token needs the D1 permission, and the deploy command updates the database first | Without them, every deploy fails |
 | Stripe is only in `web/shop/payment.ts` | The payment company can change without touching the shop |

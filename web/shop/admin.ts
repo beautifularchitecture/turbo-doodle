@@ -7,6 +7,9 @@ import { type Database, openDatabase, type ShopEnv, whatIsOpen } from "./env.ts"
 import { allOrders, markRefunded, paymentOf, type Person, setStatus } from "./orders.ts";
 import { payments } from "./payment.ts";
 import { sentEmail } from "./email.ts";
+import { allFestivals, removeFestival, saveFestival } from "./festivals.ts";
+import { allOffers, cancelGiftCard, giftCardById, giveGiftCard, holdUnusedCard, releaseCard, removeDiscount, replaceCode, saveDiscount } from "./offers.ts";
+import { allReviews, decideReview } from "./reviews.ts";
 import { messages, photos, products, publishes, stock } from "./schema.ts";
 
 /** D1 holds at most 2 MB in one row. */
@@ -165,12 +168,51 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
     await db.delete(messages).where(eq(messages.id, Number(name)));
     return reply({ deleted: true });
   }
+  // The rest take small JSON.
+  const given = async () => {
+    const read: unknown = await request.json().catch(() => null);
+    return (typeof read === "object" && read !== null && !Array.isArray(read) ? read : {}) as Record<string, unknown>;
+  };
+  const answer = (problem: string | null) => (problem ? refuse(400, problem) : reply({ saved: true }));
+  if (area === "festivals" && !name && method === "GET") return reply(await allFestivals(db));
+  if (area === "festivals" && name && method === "PUT") return answer(await saveFestival(db, name, await given()));
+  if (area === "festivals" && name && method === "DELETE") return removeFestival(db, name).then(() => reply({ deleted: true }));
+  if (area === "reviews" && !name && method === "GET") return reply(await allReviews(db));
+  if (area === "reviews" && /^\d+$/.test(name) && method === "PUT") return answer(await decideReview(db, Number(name), await given()));
+  if (area === "offers" && !name && method === "GET") return reply(await allOffers(db));
+  if (area === "discounts" && name && method === "PUT") return answer(await saveDiscount(db, name, await given()));
+  if (area === "discounts" && name && method === "DELETE") return removeDiscount(db, name).then(() => reply({ deleted: true }));
+  if (area === "gift-cards" && !name && method === "POST") {
+    const made = await giveGiftCard(db, await given());
+    return typeof made === "string" ? refuse(400, made) : reply(made);
+  }
+  if (area === "gift-cards" && name && method === "POST") {
+    const card = await giftCardById(db, name);
+    if (!card) return refuse(404, "This card is not in use.");
+    if (action === "new-code") return reply(await replaceCode(db, name));
+    if (action === "cancel") return cancelGiftCard(db, name).then(() => reply({ cancelled: true }));
+    if (action === "refund") {
+      if (!card.paymentId || !whatIsOpen(env).payment) return refuse(400, "This card was not paid for online.");
+      const held = await holdUnusedCard(db, name);
+      if (!held) return refuse(400, "Some of this card has been spent, so it cannot be refunded here.");
+      try {
+        await payments.refund(env, card.paymentId, `refund-${name}`);
+      } catch (error) {
+        await releaseCard(db, held);
+        throw error;
+      }
+      await cancelGiftCard(db, name);
+      return reply({ cancelled: true });
+    }
+  }
   return refuse(404, "Not found.");
 }
 
 async function onePhoto(db: Database, name: string) {
   const [photo] = await db.select().from(photos).where(eq(photos.name, name));
-  if (!photo) return refuse(404, "Not found.");
+  return photo ? sendPhoto(photo) : refuse(404, "Not found.");
+}
+export function sendPhoto(photo: { type: string; data: string }) {
   return new Response(Buffer.from(photo.data, "base64"), { headers: { "Content-Type": photo.type, "X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=60" } });
 }
 

@@ -68,7 +68,7 @@ export async function call<T>(method: string, path: string, body?: unknown): Pro
   return result;
 }
 
-export const placeOrder = (body: { requestId: string; lines: { slug: string; option: string | null; quantity: number }[]; buyer: unknown }) =>
+export const placeOrder = (body: { requestId: string; lines: { slug: string; option: string | null; quantity: number }[]; buyer: unknown; codes: string[] }) =>
   call<{ order: Order; payUrl: string | null }>("POST", "/api/orders", body);
 
 /** Uses the one-time code from an emailed link. A used or old code sends the browser elsewhere instead. */
