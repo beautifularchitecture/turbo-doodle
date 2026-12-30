@@ -146,7 +146,8 @@ export function Stylist() {
     <>
       <button ref={opener} type="button" className="stylist-button" aria-haspopup="dialog" aria-expanded={open} hidden={open} onClick={show}>
         <Image src={portrait} alt="" />
-        Ask Akriti
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z" /></svg>
+        <span>Ask Akriti</span>
       </button>
       <dialog
         ref={dialog}
