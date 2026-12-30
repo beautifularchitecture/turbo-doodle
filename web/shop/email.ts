@@ -1,4 +1,4 @@
-import { money, niceDate, type Order, wasPaid } from "../lib/order.ts";
+import { dueCents, fullCents, money, niceDate, type Order, wasPaid } from "../lib/order.ts";
 import { site } from "../lib/site.ts";
 import type { Message, ShopEnv } from "./env.ts";
 
@@ -31,7 +31,9 @@ const itemList = (order: Order) =>
 
 const totals = (order: Order) => [
   `Items: ${money(order.totalCents)}`,
-  ...(order.deliveryCents === null ? ["Delivery: we will confirm the cost"] : [`Delivery: ${money(order.deliveryCents)}`, `Total: ${money(order.totalCents + order.deliveryCents)}`]),
+  ...(order.discountCents ? [`Discount ${order.discountCode}: -${money(order.discountCents)}`] : []),
+  ...(order.deliveryCents === null ? ["Delivery: we will confirm the cost"] : [`Delivery: ${money(order.deliveryCents)}`, `Total: ${money(fullCents(order))}`]),
+  ...(order.giftCents ? [`Gift card: -${money(order.giftCents)}`, `Left to pay${order.deliveryCents === null ? " before delivery" : ""}: ${money(dueCents(order))}`] : []),
 ].join("\n");
 
 /** Never repeats what the customer typed: someone could enter a stranger's email address and use the form to send them messages. */
@@ -41,7 +43,7 @@ export const customerEmail = (env: ShopEnv, order: Order): Message => ({
     `Invoice ${order.reference}\n${niceDate(order.date)}\n${site.name}, ABN ${site.abn}`,
     itemList(order),
     `${totals(order)}\nNo GST has been charged.`,
-    wasPaid(order) ? "Paid. We will email you when your order is on its way." : "Nothing has been charged yet. We will email you to confirm stock, the delivery cost and how to pay.",
+    wasPaid(order) ? "Paid. We will email you when your order is on its way." : `${order.giftCents ? "Your gift card has been used. Nothing else" : "Nothing"} has been charged yet. We will email you to confirm stock, the delivery cost and how to pay.`,
     "If you did not place this order, reply and tell us.",
   ]),
   replyTo: env.SHOP_EMAIL,
@@ -55,7 +57,7 @@ export const shopEmail = (env: ShopEnv, order: Order): Message => {
       totals(order),
       `${b.name}\n${b.email}\n${b.phone || "No phone number"}\n${b.street}\n${b.suburb} ${b.state} ${b.postcode}`,
       `Note: ${b.note || "None"}`,
-      wasPaid(order) ? "Paid online. Check stock, then pack and send it." : "Not paid. Check stock, then reply with the delivery cost and how to pay.",
+      wasPaid(order) ? "Paid. Check stock, then pack and send it." : "Not paid. Check stock, then reply with the delivery cost and how to pay.",
     ]),
     replyTo: b.email,
   };
@@ -70,3 +72,18 @@ export const sentEmail = (env: ShopEnv, order: Order): Message => ({
   ]),
   replyTo: env.SHOP_EMAIL,
 });
+
+/** To the buyer only, who passes it on. A form that emails strangers would be misused. */
+export const giftCardEmail = (env: ShopEnv, card: { id: string; email: string; startCents: number }, code: string): Message => ({
+  ...build(env, card.email, `Your ${site.name} gift card`, [
+    `Thank you. Here is your gift card for ${money(card.startCents)}.`,
+    `Code: ${code}`,
+    "Give the code to anyone you like. They type it in at checkout, and anything left over stays on the card.",
+    "This gift card does not expire, and has no fees. Look after the code, because anyone who has it can use it.",
+    `Receipt ${card.id}\n${site.name}, ABN ${site.abn}\nPaid: ${money(card.startCents)}. No GST has been charged.`,
+  ]),
+  replyTo: env.SHOP_EMAIL,
+});
+
+export const reviewEmail = (env: ShopEnv, piece: string): Message =>
+  build(env, env.SHOP_EMAIL!, "A new review to read", [`Someone reviewed: ${piece}.`, "Customers see it after you choose “Show it” on the admin page, under Reviews."]);

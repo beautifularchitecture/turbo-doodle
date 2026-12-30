@@ -4,7 +4,7 @@
 
 ## Automatic checks
 
-GitHub runs these on every pull request that changes `web/`. To run them yourself, use these in `web/`. All must pass.
+GitHub runs these on every pull request that changes `web/` or a document. To run them yourself, use these in `web/`. All must pass.
 
 ```bash
 npm run products
@@ -48,6 +48,13 @@ npm run build
 - [ ] "Example" is No for real products only, and nothing marked as an example can be bought
 - [ ] Price, size in cm or mm, materials, care and stock are correct
 - [ ] Photos and designs are ours or licensed
+
+## Festivals, reviews and offers
+
+- [ ] A festival page has real pieces and photos, and its last day to order is one we can keep
+- [ ] No honest review was hidden, and nobody was paid or asked to write only a good one
+- [ ] A discount code's full terms are given wherever it is shared, and the old price was a real one
+- [ ] An order with a code and a gift card adds up on the cart, the invoice, the emails and Stripe
 
 ## AI stylist
 

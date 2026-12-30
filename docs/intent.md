@@ -90,6 +90,14 @@ Decision: go ahead / not now / no
 - **How we will know:** a seller adds a real product with photos from a phone, and it goes live without touching a file.
 - **Decision:** go ahead. Built, and closed until the database is connected. A spreadsheet can still be uploaded to add many pieces at once. See [the admin page](accounts-and-orders.md#9-the-admin-page).
 
+### Festival pages, reviews, discount codes and gift cards
+
+- **What we want:** a page for each festival that opens and closes by itself, reviews from real customers, discount codes and gift cards.
+- **Why:** the owner asked for it. People shop for an occasion, trust other buyers, and like to give a choice.
+- **Limits:** no fake urgency. Reviews only from people who bought the piece, and honest bad ones stay. Gift cards never expire. Nothing shows until there is something real to show.
+- **How we will know:** a festival page opens on its day without help, and a test order with a code and a gift card adds up, then gives both back when cancelled.
+- **Decision:** go ahead. Built. Each part opens with the admin page, orders or online payment. See [the specification](spec.md#festival-pages).
+
 ### Look after the website with Copilot or Claude
 
 - **What we want:** either AI helper can change the website, and each can see where the other stopped.

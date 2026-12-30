@@ -8,8 +8,8 @@ export type Problems = Partial<Record<keyof Buyer, string>>;
 export const ORDER_STATUSES = ["unpaid", "new", "confirmed", "paid", "sent", "refunded", "cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 export type OrderLine = { slug: string; name: string; option: string | null; quantity: number; priceCents: number; preOrder: boolean };
-/** `totalCents` is before delivery. `deliveryCents` is null when we confirm delivery by email. */
-export type Order = { reference: string; date: string; status: OrderStatus; totalCents: number; deliveryCents: number | null; lines: OrderLine[]; buyer: Buyer; tracking: string | null };
+/** `totalCents` is the items, before any discount and delivery. `giftCents` is what a gift card pays. `deliveryCents` is null when we confirm delivery by email. */
+export type Order = { reference: string; date: string; status: OrderStatus; totalCents: number; deliveryCents: number | null; lines: OrderLine[]; buyer: Buyer; tracking: string | null; discountCode: string | null; discountCents: number; giftCents: number };
 
 const LIMITS: Record<keyof Buyer, number> = { name: 80, email: 120, phone: 30, street: 120, suburb: 80, state: 3, postcode: 4, note: 500 };
 
@@ -49,14 +49,23 @@ export function checkBuyer(buyer: Buyer): Problems {
 }
 
 /** Leaves out letters and numbers that are easy to mix up when read aloud. */
-export function newReference(random: (max: number) => number) {
+export function newReference(random: (max: number) => number, length = 8) {
   const letters = "ACDEFGHJKMNPQRTUVWXY34679";
-  return Array.from({ length: 8 }, () => letters[random(letters.length)]).join("");
+  return Array.from({ length }, () => letters[random(letters.length)]).join("");
 }
 
 const aud = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" });
 export const money = (cents: number) => aud.format(cents / 100);
 export const niceDate = (date: string) =>
   new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Sydney" }).format(new Date(date));
+/** A day such as 2027-04-08, written out. Noon, so it is the same day in every season. */
+export const niceDay = (day: string) => niceDate(`${day}T02:00:00Z`);
 export const wasPaid = (order: Order) => order.status === "paid" || order.status === "sent";
+type Sums = Pick<Order, "totalCents" | "discountCents" | "deliveryCents" | "giftCents">;
+/** What the order costs, after any discount and with delivery if we know it. */
+export const fullCents = (o: Sums) => o.totalCents - o.discountCents + (o.deliveryCents ?? 0);
+/** What is left to pay after a gift card. */
+export const dueCents = (o: Sums) => fullCents(o) - o.giftCents;
+/** Today in Sydney, such as 2027-04-08. */
+export const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney" }).format(new Date());
 export const countItems = (lines: OrderLine[]) => lines.reduce((sum, line) => sum + line.quantity, 0);

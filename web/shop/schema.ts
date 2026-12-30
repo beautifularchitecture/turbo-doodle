@@ -1,8 +1,9 @@
 /** The shop's tables. After a change here, make a migration: see ../../.github/skills/change-shop/SKILL.md */
 import { sql } from "drizzle-orm";
+import { REVIEW_STATUSES } from "../lib/review.ts";
 import { MESSAGE_KINDS } from "../lib/message.ts";
 import { ORDER_STATUSES } from "../lib/order.ts";
-import { check, index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { check, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 const time = (name: string) => integer(name, { mode: "timestamp_ms" });
 const now = sql`(unixepoch() * 1000)`;
@@ -92,7 +93,12 @@ export const orders = sqliteTable("orders", {
   paymentId: text("payment_id"),
   /** The delivery company and its number, once sent. */
   tracking: text("tracking"),
-  /** Whether its pieces are taken out of the stock counts. */
+  discountCode: text("discount_code"),
+  discountCents: integer("discount_cents").notNull().default(0),
+  giftCardId: text("gift_card_id"),
+  /** How much the gift card paid. */
+  giftCents: integer("gift_cents").notNull().default(0),
+  /** Whether its pieces are taken out of the stock counts, and its codes are used. */
   stockHeld: integer("stock_held", { mode: "boolean" }).notNull().default(false),
   createdAt: time("created_at").notNull(),
 }, (t) => [index("orders_payment").on(t.paymentId), index("orders_email").on(t.email), index("orders_user").on(t.userId)]);
@@ -156,3 +162,71 @@ export const messages = sqliteTable("messages", {
   done: integer("done", { mode: "boolean" }).notNull().default(false),
   createdAt: time("created_at").notNull(),
 });
+
+/** A page for one festival. Dates are days in Sydney, such as 2027-04-08. */
+export const festivals = sqliteTable("festivals", {
+  slug: text("slug").primaryKey(),
+  name: text("name").notNull(),
+  intro: text("intro").notNull(),
+  /** The name of a picture in photos. Empty to use the first piece's photo. */
+  photo: text("photo"),
+  photoAlt: text("photo_alt").notNull(),
+  /** Product codes, in the order they show. */
+  pieces: text("pieces", { mode: "json" }).$type<string[]>().notNull(),
+  startsOn: text("starts_on").notNull(),
+  endsOn: text("ends_on").notNull(),
+  orderBy: text("order_by"),
+  on: integer("is_on", { mode: "boolean" }).notNull().default(false),
+});
+
+/** Deleted with the customer's account. */
+export const reviews = sqliteTable("reviews", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  slug: text("slug").notNull(),
+  orderId: text("order_id").notNull().references(() => orders.id, { onDelete: "cascade" }),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  /** The name they chose to show. */
+  name: text("name").notNull(),
+  stars: integer("stars").notNull(),
+  text: text("text").notNull(),
+  status: text("status", { enum: REVIEW_STATUSES }).notNull().default("waiting"),
+  /** Why it was hidden. */
+  reason: text("reason").notNull().default(""),
+  /** Our public answer. */
+  reply: text("reply").notNull().default(""),
+  createdAt: time("created_at").notNull(),
+}, (t) => [uniqueIndex("reviews_once").on(t.orderId, t.slug), index("reviews_slug").on(t.slug), index("reviews_user").on(t.userId)]);
+
+export const discounts = sqliteTable("discounts", {
+  code: text("code").primaryKey(),
+  kind: text("kind", { enum: ["percent", "amount"] }).notNull(),
+  /** A percentage, or Australian cents. */
+  value: integer("value").notNull(),
+  /** The smallest order, before delivery. */
+  minCents: integer("min_cents").notNull().default(0),
+  startsOn: text("starts_on"),
+  endsOn: text("ends_on"),
+  /** Empty for no limit. */
+  maxUses: integer("max_uses"),
+  used: integer("used").notNull().default(0),
+  /** One use for each email address. */
+  once: integer("once", { mode: "boolean" }).notNull().default(false),
+  on: integer("is_on", { mode: "boolean" }).notNull().default(false),
+}, (t) => [check("discounts_not_overused", sql`${t.maxUses} is null or ${t.used} <= ${t.maxUses}`)]);
+
+/** Never expire. We keep a scrambled copy of the code, not the code. */
+export const giftCards = sqliteTable("gift_cards", {
+  id: text("id").primaryKey(),
+  requestId: text("request_id").notNull().unique(),
+  codeHash: text("code_hash").unique(),
+  /** The last four letters, to tell cards apart. */
+  ending: text("ending").notNull().default(""),
+  status: text("status", { enum: ["unpaid", "active", "cancelled"] }).notNull(),
+  startCents: integer("start_cents").notNull(),
+  leftCents: integer("left_cents").notNull(),
+  /** Who bought it, or a note about a card we gave. */
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  paymentId: text("payment_id"),
+  createdAt: time("created_at").notNull(),
+}, (t) => [index("gift_cards_payment").on(t.paymentId), check("gift_cards_not_negative", sql`${t.leftCents} >= 0`)]);

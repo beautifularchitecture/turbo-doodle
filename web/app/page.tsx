@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { FestivalBand } from "@/components/FestivalView";
 import { HangingEarring } from "@/components/HangingEarring";
 import { ProductCard } from "@/components/ProductCard";
 import { SilkBackground } from "@/components/SilkBackground";
@@ -32,6 +33,8 @@ export default function Home() {
         </div>
         <HangingEarring />
       </section>
+
+      <FestivalBand />
 
       <section className="section home-collections gutter">
         <h2>Our collections</h2>

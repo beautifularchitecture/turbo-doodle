@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/images/logo.webp";
+import { FooterExtras } from "@/components/FooterExtras";
 import { sectionsIn } from "@/lib/products";
 import { site } from "@/lib/site";
 
@@ -21,6 +22,7 @@ export function Footer() {
             {sectionsIn("").map((c) => (
               <Link key={c.slug} href={`/shop/${c.slug}/`}>{c.name}</Link>
             ))}
+            <FooterExtras />
           </nav>
           <nav aria-label="Help">
             <strong>Help</strong>

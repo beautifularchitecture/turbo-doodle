@@ -2,13 +2,14 @@
  * The only file that knows about Stripe. To use another payment company, write the same functions for it
  * and change the last line. Card details are typed on the company's own page and never reach us.
  */
-import type { Order } from "../lib/order.ts";
 import type { ShopEnv } from "./env.ts";
 
 export type PaymentNews = { kind: "paid"; reference: string; paymentId: string; cents: number } | { kind: "refunded"; paymentId: string } | { kind: "unfinished"; reference: string };
+/** Something to pay for: an order or a gift card. */
+export type Sale = { reference: string; date: string; email: string; items: { name: string; cents: number; quantity: number }[]; donePage: string; backPage: string };
 export type PaymentCompany = {
-  /** Returns the address of the page where the customer pays. `key` is the same when the same order is tried again. */
-  start: (env: ShopEnv, order: Order, key: string, origin: string) => Promise<string>;
+  /** Returns the address of the page where the customer pays. `key` is the same when the same sale is tried again. */
+  start: (env: ShopEnv, sale: Sale, key: string, origin: string) => Promise<string>;
   /** Gives back all the money for a payment. `key` stops a double refund. */
   refund: (env: ShopEnv, paymentId: string, key: string) => Promise<void>;
   /** Reads a message sent to /api/payment-news. Null means it is not really from the company. "ignore" means it does not matter to us. */
@@ -47,29 +48,25 @@ async function ask(env: ShopEnv, path: string, form: URLSearchParams, key: strin
 }
 
 const stripe: PaymentCompany = {
-  async start(env, order, key, origin) {
+  async start(env, sale, key, origin) {
     const form = new URLSearchParams({
       mode: "payment",
-      client_reference_id: order.reference,
-      customer_email: order.buyer.email,
-      "payment_intent_data[description]": `Order ${order.reference}`,
-      success_url: `${origin}/order-paid/?number=${order.reference}`,
-      cancel_url: `${origin}/cart/`,
+      client_reference_id: sale.reference,
+      customer_email: sale.email,
+      "payment_intent_data[description]": `Order ${sale.reference}`,
+      success_url: `${origin}${sale.donePage}`,
+      cancel_url: `${origin}${sale.backPage}`,
       // An hour to pay, then the pieces go back on sale. Counted from the order, because a repeat with the same key must be identical.
-      expires_at: String(Math.floor(new Date(order.date).getTime() / 1000) + 3600),
+      expires_at: String(Math.floor(new Date(sale.date).getTime() / 1000) + 3600),
     });
-    const items = [
-      ...order.lines.map((l) => ({ name: l.option ? `${l.name}, ${l.option}` : l.name, cents: l.priceCents, quantity: l.quantity })),
-      ...(order.deliveryCents ? [{ name: "Delivery", cents: order.deliveryCents, quantity: 1 }] : []),
-    ];
-    items.forEach((item, i) => {
+    sale.items.forEach((item, i) => {
       form.set(`line_items[${i}][quantity]`, String(item.quantity));
       form.set(`line_items[${i}][price_data][currency]`, "aud");
       form.set(`line_items[${i}][price_data][unit_amount]`, String(item.cents));
       form.set(`line_items[${i}][price_data][product_data][name]`, item.name);
     });
     const { url } = await ask(env, "checkout/sessions", form, key);
-    if (!url) throw new Error(`Stripe gave no payment page for order ${order.reference}`);
+    if (!url) throw new Error(`Stripe gave no payment page for ${sale.reference}`);
     return url;
   },
 

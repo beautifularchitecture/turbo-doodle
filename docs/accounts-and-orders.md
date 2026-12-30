@@ -44,6 +44,8 @@ If the email fails, the order is still saved and the customer still sees the inv
 | Name and email | To sign in and send order messages | The customer deletes the account |
 | Delivery details | To fill in the next checkout | The customer removes them or deletes the account |
 | Orders: items, prices, name, email, phone, address, note | To deliver, refund and keep tax records | Five years, the [ATO's general rule](https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business). Old orders are removed by hand for now |
+| Reviews: the name they choose, stars and words | To show on the product page | The customer deletes the account |
+| Gift cards: the buyer's name and email, the amount and what is left. The code is scrambled, so even we cannot read it | So the card can be used, replaced or refunded | Not removed yet, because cards never expire |
 | Messages from the contact and group order forms | To answer them | One year, or sooner if deleted on the admin page |
 | Sign-in records: time, internet address and browser | To keep the account safe | Signing out, or 30 days without a visit |
 
@@ -115,6 +117,27 @@ Accounts open to customers as soon as the two secrets are saved. Orders and paym
 
 **Refunds:** use "Refund in full" on the [admin page](#9-the-admin-page), or refund in Stripe. Either way the order is marked as refunded. A part refund does not change the order.
 
+### Discount codes, gift cards and reviews
+
+There is nothing extra to switch on.
+
+- **Discount codes** and gift cards made on the admin page can be used as soon as orders are open.
+- **Buying a gift card online** opens with online payment. The amounts are `giftCardCents` in `web/lib/site.ts`.
+- **Reviews** can be written once an order is marked as sent. Customers need to sign in.
+
+**To decide:** the gift card amounts, now $25, $50 and $100. **Ask the accountant** how to record gift cards, because the money arrives before the sale.
+
+### Settings for testing only
+
+These are in `web/wrangler.local.jsonc` or typed on the command line. Never set the first three on the live site.
+
+| Setting | What it does |
+|---|---|
+| `ALLOW_EXAMPLES` | Lets example products be ordered, and skips the ABN check |
+| `TEST_DELIVERY_CENTS` | A pretend delivery price |
+| `STRIPE_TEST_ADDRESS` | A stand-in for Stripe |
+| `SHOP_LIMIT`, `EMAIL_LIMIT` | How many tries one visitor gets each minute. These are also on the live site |
+
 ### Contact and group order forms
 
 They open by themselves when the admin page can be used, because that is where messages appear. They are also emailed to the shop once email is on.
@@ -151,6 +174,9 @@ A private page at `/admin/` where we see every item, change it, and follow order
 | How many we have | One number for each piece or size. Orders take from it, and at 0 the shop shows "Sold out". It changes at once, without publishing. Leave it empty for no limit |
 | Publish | Nothing else changes for customers until you press it. If something needs fixing, it says what, and the live site stays as it is |
 | Spreadsheet | Upload one to add many pieces at once. Download a copy of everything at any time |
+| Festivals | A page for one festival, with dates, a photo and pieces. It opens and closes by itself, and changes at once |
+| Reviews | Read each one, then show it. Reply in public if you like. Hide one only for the reasons listed |
+| Offers | Discount codes, and gift cards. Make a gift card for a stall sale or a thank you; its code shows only once. Replace a lost code, or refund an unused card bought online |
 | Orders | The newest 90, with address, status and a full refund for online payments. "Sent" takes a tracking number and emails the customer once. Cancelled and refunded are final, and put unsent pieces back on sale |
 | Messages | From the contact and group order forms. Reply by email, mark as answered, or delete |
 

@@ -30,6 +30,7 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - Merging to `main` changes the live site. Work on a branch and open a pull request. Merge only when the owner says so.
 - The repository is public. Never commit keys, passwords, supplier details, costs, customer details, or the names or personal details of the people behind the business. Keys are Cloudflare secrets; the code only knows their names. The chat's AI needs no key.
 - Never edit an old file in `web/migrations/`, and never run anything against the real database without the owner's approval.
+- Update the documents in the same pull request as the feature: `docs/spec.md` for what it does, `docs/accounts-and-orders.md` for settings and the admin page, the matching skill, and the privacy page if anything new is saved. `npm test` fails if a page, setting, admin tab or payment event is not written up.
 - Save work to a branch on GitHub before you stop, even if it is unfinished.
 - Use Node.js 22 or later. Run `npm ci` in `web/` first.
 - Do not start a planned phase or feature unless the owner asks for it.

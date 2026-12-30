@@ -2,7 +2,7 @@ name: Check website
 
 on:
   pull_request:
-    paths: ["web/**", ".github/workflows/check-website.yml"]
+    paths: ["web/**", "docs/**", "**/*.md", ".github/workflows/check-website.yml"]
   workflow_dispatch:
 
 permissions:

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 import { DetailFields, Field, focusFirst } from "@/components/DetailFields";
 import { SignIn } from "@/components/SignIn";
-import { checkDetails, countItems, money, niceDate, type Order, type Problems, readBuyer } from "@/lib/order";
+import { checkDetails, countItems, fullCents, money, niceDate, type Order, type Problems, readBuyer } from "@/lib/order";
 import { call, openSignInLink, refreshShop, type Shop, ShopError, useShop } from "@/lib/shop";
 
 export function AccountView() {
@@ -70,7 +70,7 @@ function Account({ shop, user }: { shop: Shop; user: NonNullable<Shop["user"]> }
                 <Link href={`/account/order/?number=${order.reference}`}>{order.lines[0].name}{order.lines.length > 1 && ` and ${order.lines.length - 1} more`}</Link>
                 <div className="small">{niceDate(order.date)}. {countItems(order.lines)} {countItems(order.lines) === 1 ? "item" : "items"}. {order.reference}</div>
               </div>
-              <span className="price">{money(order.totalCents)}</span>
+              <span className="price">{money(fullCents(order))}</span>
             </li>
           ))}
         </ul>

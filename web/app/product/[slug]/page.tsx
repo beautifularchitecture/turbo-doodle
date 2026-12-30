@@ -7,6 +7,7 @@ import { BuyBox } from "@/components/BuyBox";
 import { PageTop } from "@/components/PageTop";
 import { PhotoLens } from "@/components/PhotoLens";
 import { ProductCard } from "@/components/ProductCard";
+import { Reviews } from "@/components/Reviews";
 import { stories } from "@/generated/stories";
 import { collectionOf, formatPrice, getProduct, products } from "@/lib/products";
 import { storyTitles } from "@/lib/story";
@@ -103,6 +104,7 @@ export default async function Page({ params }: Props) {
           </div>
         </section>
       )}
+      <Reviews slug={product.slug} />
       <section className="section section--last gutter">
         <h2>Beautiful together</h2>
         <div className="grid grid--four">{related.map((p) => <ProductCard key={p.slug} product={p} />)}</div>

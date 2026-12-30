@@ -12,6 +12,10 @@ Read `docs/accounts-and-orders.md` and `.github/instructions/shop.instructions.m
 | What we save | `web/shop/schema.ts`, then the database steps below |
 | Rules for name, address, phone | `web/lib/order.ts`, used by both the page and the server |
 | Checking and saving orders | `web/shop/orders.ts` |
+| Discount codes and gift cards | `web/shop/offers.ts`. Gift cards must never expire or have later fees |
+| Reviews | `web/shop/reviews.ts`, and the rules in `web/lib/review.ts`. Never add a way to hide a review for being unhappy |
+| Festival pages | `web/shop/festivals.ts` |
+| Stock counts | `web/shop/stock.ts` |
 | Emails | `web/shop/email.ts` |
 | Invoice | `web/components/Invoice.tsx`. It must not say "Tax invoice" while we are not registered for GST |
 | Sign-in | `web/shop/auth.ts` |
@@ -26,7 +30,7 @@ Read `docs/accounts-and-orders.md` and `.github/instructions/shop.instructions.m
 ## A different payment company
 
 1. Ask the owner which one, and check on its website that it accepts our products and what it charges.
-2. In `web/shop/payment.ts`, write `start`, `refund` and `readNews` for it, and point `payments` at it. Checking that a message really came from the company is the part that must be right.
+2. In `web/shop/payment.ts`, write `start` (it takes an order or a gift card), `refund` and `readNews` for it, and point `payments` at it. Checking that a message really came from the company is the part that must be right.
 3. Change the names of the keys in `web/shop/env.ts`, the name on the checkout and privacy pages, and the steps in `docs/accounts-and-orders.md`.
 4. Copy the Stripe tests in `web/shop/shop.test.ts` and `admin.test.ts`: wrong signature, old message, wrong amount, same message twice, refund twice.
 

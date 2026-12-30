@@ -28,7 +28,7 @@ Then open http://localhost:3000.
 - `lib/taxonomy.ts`: collections, types, subtypes and the tags products can use, from `../docs/shop-structure-plan.md`
 - `lib/feelings.ts`: the feeling tags and the everyday words that match them, from `../docs/stylist.md`
 - `stylist/`: the chat's server code. **Edit `instructions.txt` to change how it speaks.** `chat.ts` checks each message and reply, `agent.ts` is the model-and-tools loop, `model.ts` connects to the AI model, `search.ts` is its catalogue search
-- `shop/`: accounts, orders and payment. `handle.ts` answers each request, `schema.ts` describes the database, `auth.ts` is sign-in, `orders.ts` checks and saves orders, `payment.ts` is the only file that knows about Stripe, `email.ts` writes the emails, `env.ts` lists the settings
+- `shop/`: accounts, orders and payment. `handle.ts` answers each request, `schema.ts` describes the database, `auth.ts` is sign-in, `orders.ts` checks and saves orders, `stock.ts` counts pieces, `offers.ts` is discount codes and gift cards, `reviews.ts` and `festivals.ts` are what they say, `payment.ts` is the only file that knows about Stripe, `email.ts` writes the emails, `env.ts` lists the settings
 - `shop/admin.ts`, `components/Admin*.tsx`: the admin page. `scripts/database.ts` lets the build read what it published
 - `migrations/`: the steps that build the database. Made by `npm run migration`; never edit an old one
 - `components/Stylist.tsx`: the chat button and panel

@@ -7,7 +7,7 @@ import { type BagItem, clearBag } from "@/lib/bag";
 import { checkBuyer, type Order, type Problems, readBuyer } from "@/lib/order";
 import { placeOrder, type Shop, ShopError } from "@/lib/shop";
 
-export function Checkout({ items, shop, onPlaced }: { items: BagItem[]; shop: Shop; onPlaced: (order: Order) => void }) {
+export function Checkout({ items, codes, payOnline, shop, onPlaced }: { items: BagItem[]; codes: string[]; payOnline: boolean; shop: Shop; onPlaced: (order: Order) => void }) {
   const [problems, setProblems] = useState<Problems>({});
   const [state, setState] = useState<"ready" | "sending">("ready");
   const [failed, setFailed] = useState("");
@@ -38,11 +38,11 @@ export function Checkout({ items, shop, onPlaced }: { items: BagItem[]; shop: Sh
     setFailed("");
     if (focusFirst(event.currentTarget, found)) return;
     const lines = items.map(({ slug, option, quantity }) => ({ slug, option, quantity }));
-    const cart = JSON.stringify([lines, buyer]);
+    const cart = JSON.stringify([lines, buyer, codes]);
     if (request.current.cart !== cart) remember(cart, crypto.randomUUID());
     setState("sending");
     try {
-      const { order, payUrl } = await placeOrder({ requestId: request.current.id, lines, buyer });
+      const { order, payUrl } = await placeOrder({ requestId: request.current.id, lines, buyer, codes });
       // The cart is emptied after payment, on the thank-you page.
       if (payUrl) return window.location.assign(payUrl);
       remember("", "");
@@ -69,8 +69,8 @@ export function Checkout({ items, shop, onPlaced }: { items: BagItem[]; shop: Sh
         <label htmlFor="f-note">Note, such as a date you need it by (optional)</label>
         <textarea id="f-note" name="note" rows={3} maxLength={500} />
       </div>
-      <p className="small">{shop.payment ? "You pay on the next page, run by Stripe. We never see your card details." : "You do not pay now. We will email you to confirm stock, the delivery cost and how to pay."} See <Link href="/privacy/">Privacy</Link>.</p>
-      <button type="submit" className="button" aria-disabled={state === "sending"}>{state === "sending" ? "One moment…" : shop.payment ? "Continue to payment" : "Place order"}</button>
+      <p className="small">{payOnline ? "You pay on the next page, run by Stripe. We never see your card details." : shop.payment ? "Your gift card pays for everything." : "You do not pay now. We will email you to confirm stock, the delivery cost and how to pay."} See <Link href="/privacy/">Privacy</Link>.</p>
+      <button type="submit" className="button" aria-disabled={state === "sending"}>{state === "sending" ? "One moment…" : payOnline ? "Continue to payment" : "Place order"}</button>
       <p role="alert" className="problem">{failed}</p>
     </form>
   );
