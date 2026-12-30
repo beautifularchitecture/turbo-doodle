@@ -122,10 +122,10 @@ Accounts open to customers as soon as the two secrets are saved. Orders and paym
 There is nothing extra to switch on.
 
 - **Discount codes** and gift cards made on the admin page can be used as soon as orders are open.
-- **Buying a gift card online** opens with online payment. The amounts are `giftCardCents` in `web/lib/site.ts`.
+- **Buying a gift card online** opens with online payment. The amounts are $5, $10 and $15, chosen by the owner. They are `giftCardCents` in `web/lib/site.ts`.
 - **Reviews** can be written once an order is marked as sent. Customers need to sign in.
 
-**To decide:** the gift card amounts, now $25, $50 and $100. **Ask the accountant** how to record gift cards, because the money arrives before the sale.
+**Ask the accountant** how to record gift cards, because the money arrives before the sale.
 
 ### Settings for testing only
 
