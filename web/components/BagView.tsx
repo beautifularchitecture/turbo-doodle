@@ -17,7 +17,7 @@ export function BagView() {
 
   if (sent) return <OrderSent sent={sent} onBack={() => setSent(null)} />;
   if (lines.length === 0) {
-    return <p>Your bag is empty. <Link href="/shop/">Shop the collection</Link></p>;
+    return <p>Your cart is empty. <Link href="/shop/">Shop the collection</Link></p>;
   }
 
   const priced = lines.every((line) => line.product.priceCents !== null);
@@ -56,7 +56,7 @@ export function BagView() {
           );
         })}
       </ul>
-      {mixed && <p className="small">Your bag has ready stock and pre-order items. [Say whether they ship together.]</p>}
+      {mixed && <p className="small">Your cart has ready stock and pre-order items. [Say whether they ship together.]</p>}
       <p className="bag-total">
         <span>Total before delivery</span>
         <span className="price">{priced ? formatPrice(total) : "[total]"}</span>
@@ -72,7 +72,7 @@ export function BagView() {
       ) : (
         <>
           <button type="button" className="button" disabled>Send order request</button>
-          <p className="small">{ordersOpen ? "Your bag has an example product, which cannot be ordered. Remove it to continue." : "Orders are not open yet."}</p>
+          <p className="small">{ordersOpen ? "Your cart has an example product, which cannot be ordered. Remove it to continue." : "Orders are not open yet."}</p>
         </>
       )}
     </>

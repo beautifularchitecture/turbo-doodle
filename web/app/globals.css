@@ -130,7 +130,10 @@ select.pill:hover { background-color: var(--mist); }
 .footer-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
 .footer-logo { width: 148px; height: auto; }
 .header > nav { display: flex; gap: inherit; }
-.header > nav > a, .bag-link { padding: 10px 0; font-size: 1rem; white-space: nowrap; }
+.header > nav > a, .cart-link { padding: 10px 0; font-size: 1rem; white-space: nowrap; }
+.cart-link { position: relative; display: flex; align-items: center; gap: 7px; }
+.cart-link svg { flex: none; }
+.cart-count { position: absolute; left: -8px; top: 3px; min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--velvet); color: var(--cream); font-size: 0.75rem; font-weight: 600; line-height: 20px; text-align: center; }
 .footer { padding-block: 72px 44px; border-top: 2px solid var(--brass); color: var(--cream);
   background: radial-gradient(80% 130% at 12% -10%, #8f1f38, transparent 60%), radial-gradient(70% 120% at 95% 115%, #7d182e, transparent 62%), var(--velvet-dark);
 }
@@ -167,7 +170,7 @@ select.pill:hover { background-color: var(--mist); }
 
 /* Pointing at a link: a brass line draws in and the text thickens.
    The outline thickens it, not font-weight, so nothing beside it moves. */
-.header > .bag-link, .header > nav > a, .menu-button, .search-button, .footer nav a, .shop-menu nav a, .card-name {
+.header > .cart-link, .header > nav > a, .menu-button, .search-button, .footer nav a, .shop-menu nav a, .card-name {
   background: linear-gradient(var(--brass), var(--brass)) no-repeat 0 calc(100% - var(--line, 6px)) / 0 1.5px;
   transition: background-size 320ms ease-out, -webkit-text-stroke-width 200ms ease;
 }
@@ -176,8 +179,8 @@ select.pill:hover { background-color: var(--mist); }
 .card-name { --line: 0px; }
 .text-link, .tabs a, .types a, .collections h3 { transition: -webkit-text-stroke-width 200ms ease, color 200ms ease, text-decoration-color 200ms ease, border-color 200ms ease, background-color 200ms ease; }
 @media (hover: hover) {
-  .header > .bag-link:hover, .header > nav > a:hover, .menu-button:hover, .search-button:hover, .footer nav a:hover, .shop-menu nav a:hover, .card:hover .card-name { background-size: 100% 1.5px; }
-  .header > .bag-link:hover, .header > nav > a:hover, .menu-button:hover, .search-button:hover, .footer nav a:hover, .shop-menu nav a:hover, .card:hover .card-name,
+  .header > .cart-link:hover, .header > nav > a:hover, .menu-button:hover, .search-button:hover, .footer nav a:hover, .shop-menu nav a:hover, .card:hover .card-name { background-size: 100% 1.5px; }
+  .header > .cart-link:hover, .header > nav > a:hover, .menu-button:hover, .search-button:hover, .footer nav a:hover, .shop-menu nav a:hover, .card:hover .card-name,
   .text-link:hover, .tabs a:hover, .types a:hover, .collections a:hover h3 { -webkit-text-stroke-width: 0.45px; }
   .text-link:hover { text-decoration-color: var(--brass); }
   .tabs a:not([aria-current]):hover { border-color: var(--brass); color: var(--ink); }
@@ -410,7 +413,7 @@ main > .example-note { margin-bottom: 16px; }
 .story-parts p { white-space: pre-line; }
 .story-parts h3 { margin-bottom: 10px; font: 500 1.625rem/1.2 var(--font-heading); }
 
-/* Reading pages and bag */
+/* Reading pages and cart */
 .reading { padding-bottom: var(--section); }
 .reading > :first-child { margin-top: 0; }
 .reading > * { max-width: 680px; }
@@ -572,7 +575,7 @@ main > .example-note { margin-bottom: 16px; }
   .mirror { display: none; }
 }
 
-/* Narrow phones: keep the logo, search and bag on one line */
+/* Narrow phones: keep the logo, search and cart on one line */
 @media (max-width: 430px) {
   .header .logo { gap: 8px; font-size: 1.75rem; }
   .logo-feather { height: 38px; }

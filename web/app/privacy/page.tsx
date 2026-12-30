@@ -25,8 +25,8 @@ export default function Page() {
           <li>The chat stays in your browser tab until you choose “Clear chat” or close the tab.</li>
           <li>Please do not type names, addresses, health details or payment details into the chat.</li>
         </ul>
-        <h2>Your bag</h2>
-        <p>Your bag is saved in your own browser, not with us. Remove the items, or clear your browser’s data, to delete it.</p>
+        <h2>Your cart</h2>
+        <p>Your cart is saved in your own browser, not with us. Remove the items, or clear your browser’s data, to delete it.</p>
         <h2>Orders</h2>
         <p>{ordersOpen ? "[What happens to order details]" : "Orders are not open yet, so we do not ask for your name, contact details or payment."}</p>
         <h2>Hosting</h2>

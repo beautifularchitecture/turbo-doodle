@@ -22,7 +22,7 @@ On a phone:
 ## What works now
 
 - 35 example products, each with its own story, sizes and materials
-- Search, filters and a shopping bag
+- Search, filters and a shopping cart
 - The shop name on the homepage in 10 languages, starting with Ākṛti in English, then Hindi and Punjabi
 - Akriti, an AI stylist: tell her how you want to look or feel, and she suggests pieces from the shop. She is not a real person, and we do not store the chat
 - A care guide and a page for group orders
