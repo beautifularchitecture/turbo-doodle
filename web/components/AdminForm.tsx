@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useState } from "react";
-import { checkPiece, photoAddress, type Saved } from "@/components/AdminProducts";
+import { checkPiece, type Count, photoAddress, type Saved } from "@/components/AdminProducts";
 import { feelings } from "@/lib/feelings";
 import { getProduct } from "@/lib/products";
 import { call, ShopError, uploadPhoto } from "@/lib/shop";
@@ -32,8 +32,10 @@ async function shrink(file: File): Promise<Blob> {
   throw new Error("Too large");
 }
 
-export function AdminForm({ saved, codes, photos, onClose }: { saved: Saved | null; codes: string[]; photos: string[]; onClose: (message?: string) => void }) {
+export function AdminForm({ saved, codes, counts, photos, onClose }: { saved: Saved | null; codes: string[]; counts: Count[]; photos: string[]; onClose: (message?: string) => void }) {
   const [cells, setCells] = useState<Cells>(saved?.cells ?? BLANK);
+  const before = (option: string) => String(counts.find((c) => c.option === option)?.left ?? "");
+  const [have, setHave] = useState<Record<string, string>>({});
   const [uploaded, setUploaded] = useState(photos);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -42,7 +44,9 @@ export function AdminForm({ saved, codes, photos, onClose }: { saved: Saved | nu
   const live = saved && getProduct(saved.code);
   const code = saved?.code ?? codeFrom(cells.Name ?? "");
   const problems = checkPiece({ ...cells, Code: code });
-  const changed = JSON.stringify(cells) !== JSON.stringify(saved?.cells ?? BLANK);
+  const options = cells["Choice name"] && list(cells.Choices).length ? list(cells.Choices) : [""];
+  const newCounts = options.filter((o) => (have[o] ?? before(o)) !== before(o));
+  const changed = JSON.stringify(cells) !== JSON.stringify(saved?.cells ?? BLANK) || newCounts.length > 0;
 
   // The braces matter: newer browsers return a value from scrollTo, which React would try to run on closing.
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, []);
@@ -94,7 +98,9 @@ export function AdminForm({ saved, codes, photos, onClose }: { saved: Saved | nu
   const save = () => run(async () => {
     if (!saved && codes.includes(code)) return setMessage("Another piece already has this name. Change the name a little.");
     if (!code) return setMessage("Give the piece a name first.");
-    await call("PUT", `/api/admin/products/${code}`, { cells, seen: saved?.updatedAt ?? null });
+    if (newCounts.some((o) => !/^\d{0,5}$/.test(have[o]))) return setMessage("How many you have must be a whole number, or empty.");
+    const number = (text: string) => (text === "" ? null : Number(text));
+    await call("PUT", `/api/admin/products/${code}`, { cells, seen: saved?.updatedAt ?? null, counts: newCounts.map((option) => ({ option, was: number(before(option)), now: number(have[option]) })) });
     onClose(`${cells.Name} is saved.${cells.Show === "Yes" ? " Customers see it after you publish." : " It is a draft."}`);
   });
   const addPhoto = (name: string, file: File) => run(async () => {
@@ -118,6 +124,20 @@ export function AdminForm({ saved, codes, photos, onClose }: { saved: Saved | nu
         {text("Price", "Price in A$", { inputMode: "decimal", placeholder: "35 or 35.50" })}
         {choose("Stock", ["Ready", "Pre-order", "Sold out"])}
       </div>
+      {cells.Stock !== "Pre-order" && (
+        <fieldset className="admin-counts">
+          <legend>How many you have</legend>
+          <p className="small">Goes down by itself with each order, and shows “Sold out” at 0. Leave it empty if you do not want to count. This changes in the shop at once, without publishing.</p>
+          <div className="admin-three">
+            {options.map((o) => (
+              <div className="field" key={o}>
+                <label htmlFor={`count-${o}`}>{o || "Number"}</label>
+                <input id={`count-${o}`} inputMode="numeric" maxLength={5} value={have[o] ?? before(o)} onChange={(e) => setHave({ ...have, [o]: e.target.value.trim() })} />
+              </div>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <div className="admin-three">
         {choose("Collection", collections.map((c) => c.name), ["Type", "Subtype"])}
         {types && choose("Type", types.map((t) => t.name), ["Subtype"])}

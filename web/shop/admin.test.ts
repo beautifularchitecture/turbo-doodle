@@ -12,7 +12,7 @@ const admin = async (settings = {}) => {
   const list = async () => (await boss.go("GET", "/api/admin/products")).body as { products: Piece[]; changed: boolean };
   return { shop, boss, list };
 };
-const ALL: [string, string][] = [["GET", "products"], ["PUT", "products/x"], ["DELETE", "products/x"], ["POST", "import"], ["GET", "export"], ["POST", "publish"], ["PUT", "photos/x.jpg"], ["GET", "photos/x.jpg"], ["GET", "orders"], ["PUT", "orders/X"], ["POST", "orders/X/refund"]];
+const ALL: [string, string][] = [["GET", "products"], ["PUT", "products/x"], ["DELETE", "products/x"], ["POST", "import"], ["GET", "export"], ["POST", "publish"], ["PUT", "photos/x.jpg"], ["GET", "photos/x.jpg"], ["GET", "orders"], ["PUT", "orders/X"], ["POST", "orders/X/refund"], ["GET", "messages"], ["PUT", "messages/1"], ["DELETE", "messages/1"]];
 
 test("only the people on the list can use the admin page", async () => {
   const { shop, boss } = await admin();

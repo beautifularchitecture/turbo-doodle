@@ -8,7 +8,7 @@ import { buyer, makeShop, newId, order } from "./testing.ts";
 test("everything is closed until it is set up", async () => {
   const shop = makeShop({ DB: undefined });
   const { body } = await shop.browser().go("GET", "/api/shop");
-  assert.deepEqual(body, { google: false, email: false, orders: false, payment: false, deliveryCents: null, examples: true, user: null, admin: false, details: null });
+  assert.deepEqual(body, { google: false, email: false, orders: false, payment: false, deliveryCents: null, examples: true, messages: false, user: null, admin: false, details: null });
   assert.equal((await shop.browser().go("POST", "/api/orders", order(newId()))).status, 503);
   assert.equal(whatIsOpen({ ...makeShop().env, ALLOW_EXAMPLES: "" }, "[number]").orders, false, "no orders without an ABN");
   assert.equal(whatIsOpen({ ...makeShop().env, ALLOW_EXAMPLES: "" }, "12 345 678 901").orders, true);
@@ -157,11 +157,11 @@ test("an online payment is taken, confirmed once and refunded", async () => {
     await me.signIn("me@example.com");
     shop.sent.length = 0;
     const id = newId();
-    await assert.rejects(me.go("POST", "/api/orders", order(id)), /Stripe refused/);
+    assert.equal((await me.go("POST", "/api/orders", order(id))).status, 409);
     working = true;
-    const { body } = await me.go("POST", "/api/orders", order(id));
+    assert.equal((await me.go("POST", "/api/orders", order(id))).status, 409, "a closed order is not reused");
+    const { body } = await me.go("POST", "/api/orders", order(newId()));
     assert.equal(body.payUrl, "https://checkout.stripe.com/pay");
-    assert.equal(asked[0].key, asked[1].key);
     assert.equal(asked[1].form.get("line_items[0][price_data][unit_amount]"), "3500");
     assert.equal(asked[1].form.get("line_items[1][price_data][unit_amount]"), "1000");
     assert.equal(shop.sent.length, 0, "no email before the money is confirmed");
@@ -172,7 +172,7 @@ test("an online payment is taken, confirmed once and refunded", async () => {
       return me.go("POST", "/api/payment-news", message, sign(JSON.stringify(message), secret));
     };
     const paid = { client_reference_id: body.order.reference, payment_intent: "pi_1", amount_total: 8000, currency: "aud", payment_status: "paid" };
-    const status = () => shop.db.query("SELECT status FROM orders")[0].status;
+    const status = () => shop.db.query("SELECT status FROM orders ORDER BY rowid DESC")[0].status;
     assert.equal((await news("checkout.session.completed", paid, "forged")).status, 400);
     await news("checkout.session.completed", { ...paid, payment_status: "unpaid" });
     await news("checkout.session.completed", { ...paid, amount_total: 1 });

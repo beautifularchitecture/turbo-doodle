@@ -1,7 +1,8 @@
 /** The shop's tables. After a change here, make a migration: see ../../.github/skills/change-shop/SKILL.md */
 import { sql } from "drizzle-orm";
+import { MESSAGE_KINDS } from "../lib/message.ts";
 import { ORDER_STATUSES } from "../lib/order.ts";
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { check, index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 const time = (name: string) => integer(name, { mode: "timestamp_ms" });
 const now = sql`(unixepoch() * 1000)`;
@@ -89,6 +90,10 @@ export const orders = sqliteTable("orders", {
   deliveryCents: integer("delivery_cents"),
   /** The payment company's own number for the payment, for refunds. */
   paymentId: text("payment_id"),
+  /** The delivery company and its number, once sent. */
+  tracking: text("tracking"),
+  /** Whether its pieces are taken out of the stock counts. */
+  stockHeld: integer("stock_held", { mode: "boolean" }).notNull().default(false),
   createdAt: time("created_at").notNull(),
 }, (t) => [index("orders_payment").on(t.paymentId), index("orders_email").on(t.email), index("orders_user").on(t.userId)]);
 
@@ -131,4 +136,23 @@ export const photos = sqliteTable("photos", {
   data: text("data").notNull(),
   addedAt: time("added_at").notNull(),
   addedBy: text("added_by").notNull(),
+});
+
+/** How many are left, changed by every order at once. Kept apart from products, which wait for "Publish". */
+export const stock = sqliteTable("stock", {
+  slug: text("slug").notNull(),
+  /** The size or colour. Empty when there is nothing to choose. */
+  option: text("option").notNull().default(""),
+  left: integer("left").notNull(),
+}, (t) => [primaryKey({ columns: [t.slug, t.option] }), check("stock_not_negative", sql`${t.left} >= 0`)]);
+
+/** From the contact and group order forms. Deleted after a year. */
+export const messages = sqliteTable("messages", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  kind: text("kind", { enum: MESSAGE_KINDS }).notNull(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  message: text("message").notNull(),
+  done: integer("done", { mode: "boolean" }).notNull().default(false),
+  createdAt: time("created_at").notNull(),
 });

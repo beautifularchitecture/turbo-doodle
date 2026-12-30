@@ -16,6 +16,7 @@
 | Collection, Type, Subtype | Where it sits in the shop. Subtype is empty if the type has none |
 | Price | A number such as 15 or 15.50, in A$. TBC shows [price] |
 | Stock | Ready, Pre-order or Sold out |
+| Quantity | Optional, and only for uploads on the admin page: how many we have, such as `5`, or `S 2; M 3` when there are choices. Leave it empty to keep the number already there. It is not in the downloaded copy, so an old copy cannot undo a sale |
 | Colour, Style, Occasion, Materials | From the lists in `lib/taxonomy.ts`. Put ; between two or more |
 | Feeling | What the piece can help someone feel or achieve, from the list in `../../docs/stylist.md`. Put ; between them. The stylist chat uses it; shoppers do not see it. Choose about 5 to 11, and only what the product page supports |
 | Short detail | One useful fact shown under the name |

@@ -5,7 +5,7 @@
 import type { Order } from "../lib/order.ts";
 import type { ShopEnv } from "./env.ts";
 
-export type PaymentNews = { kind: "paid"; reference: string; paymentId: string; cents: number } | { kind: "refunded"; paymentId: string };
+export type PaymentNews = { kind: "paid"; reference: string; paymentId: string; cents: number } | { kind: "refunded"; paymentId: string } | { kind: "unfinished"; reference: string };
 export type PaymentCompany = {
   /** Returns the address of the page where the customer pays. `key` is the same when the same order is tried again. */
   start: (env: ShopEnv, order: Order, key: string, origin: string) => Promise<string>;
@@ -55,6 +55,8 @@ const stripe: PaymentCompany = {
       "payment_intent_data[description]": `Order ${order.reference}`,
       success_url: `${origin}/order-paid/?number=${order.reference}`,
       cancel_url: `${origin}/cart/`,
+      // An hour to pay, then the pieces go back on sale. Counted from the order, because a repeat with the same key must be identical.
+      expires_at: String(Math.floor(new Date(order.date).getTime() / 1000) + 3600),
     });
     const items = [
       ...order.lines.map((l) => ({ name: l.option ? `${l.name}, ${l.option}` : l.name, cents: l.priceCents, quantity: l.quantity })),
@@ -85,6 +87,7 @@ const stripe: PaymentCompany = {
       if (about.payment_status !== "paid" || about.currency !== "aud") return "ignore";
       return { kind: "paid", reference: String(about.client_reference_id), paymentId: String(about.payment_intent), cents: Number(about.amount_total) };
     }
+    if (type === "checkout.session.expired") return { kind: "unfinished", reference: String(about.client_reference_id) };
     // `refunded` is true only when all of the money has gone back.
     if (type === "charge.refunded" && about.refunded === true) return { kind: "refunded", paymentId: String(about.payment_intent) };
     return "ignore";

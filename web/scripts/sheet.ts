@@ -40,8 +40,10 @@ const HEADLINE = "Headline";
 const STORY = ["Who it is for", "How it feels", "What makes it special", "Signs of fine work", "How it is made", "Types to know", "How it flatters", "The story behind it", "When and where", "Colours that go with it"];
 /** One more part of the write-up, for items with a festival or family custom behind them. */
 const TRADITION = "The tradition it belongs to";
+/** How many we have. The admin page keeps it apart from the rest, because every order changes it. */
+const QUANTITY = "Quantity";
 /** Columns a sheet can leave out. */
-const OPTIONAL = ["Feeling", "Box photo", "Box photo description", HEADLINE, ...STORY, TRADITION];
+const OPTIONAL = [QUANTITY, "Feeling", "Box photo", "Box photo description", HEADLINE, ...STORY, TRADITION];
 const DETAIL = "detail: ";
 const STOCK: Record<string, string> = { ready: "ready", "pre-order": "pre-order", "sold out": "sold-out" };
 const same = (a: string, b: string) => a.toLowerCase().replaceAll("’", "'") === b.toLowerCase().replaceAll("’", "'");
@@ -66,8 +68,21 @@ export function toCsv(products: Cells[]) {
 }
 export function readCells(text: string): Cells[] {
   const [headings, ...rows] = parseCsv(text);
-  const names = headings.map((h) => SHEET.columns.find((c) => same(c, h)) ?? (h.toLowerCase().startsWith(DETAIL) ? SHEET.detail + h.slice(DETAIL.length).trim() : h));
+  const names = headings.map((h) => [...SHEET.columns, QUANTITY].find((c) => same(c, h)) ?? (h.toLowerCase().startsWith(DETAIL) ? SHEET.detail + h.slice(DETAIL.length).trim() : h));
   return rows.filter((row) => row.some(Boolean)).map((row) => Object.fromEntries(names.map((n, i) => [n, row[i] ?? ""]).filter(([n, v]) => n && v)));
+}
+
+/** Reads "5", or "S 2; M 3" when there are choices. Returns each choice and its number, or what is wrong. */
+export function readQuantity(text = "", choices = ""): [string, number][] | string {
+  if (!text.trim()) return [];
+  const names = list(choices);
+  if (!names.length) return /^\d{1,5}$/.test(text.trim()) ? [["", Number(text)]] : "Quantity must be a whole number.";
+  const found = list(text).map((part) => {
+    const [, name = "", count = ""] = part.match(/^(.*\S)\s+(\d{1,5})$/) ?? [];
+    return [names.find((n) => same(n, name)), Number(count)] as const;
+  });
+  if (found.some(([name]) => !name) || new Set(found.map(([name]) => name)).size !== found.length) return `Quantity needs a number for each choice, such as "${names.slice(0, 2).map((n, i) => `${n} ${i + 2}`).join("; ")}".`;
+  return found as [string, number][];
 }
 
 /** Splits CSV text into rows of cells. Cells in quotes can hold commas, quotes and new lines. */
@@ -176,6 +191,9 @@ export function readSheet(text: string) {
     const values = list(get("Choices"));
     if (Boolean(values.length) !== Boolean(get("Choice name"))) problem("fill in both Choice name and Choices, or neither.");
     if (new Set(values).size !== values.length) problem("Choices has the same choice twice.");
+
+    const quantity = readQuantity(get(QUANTITY), get("Choices"));
+    if (typeof quantity === "string") problem(quantity);
 
     const mainPhoto = photo("Photo");
     if (!mainPhoto) problem("Photo is empty.");

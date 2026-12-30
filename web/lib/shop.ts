@@ -13,13 +13,15 @@ export type Shop = {
   deliveryCents: number | null;
   /** Lets the owner test with example products. Never on the live site. */
   examples: boolean;
+  /** The contact and group order forms. */
+  messages: boolean;
   user: { name: string; email: string } | null;
   /** Whether this person may open the admin page. The server checks again on every request. */
   admin: boolean;
   details: Details | null;
 };
 
-export const CLOSED: Shop = { google: false, email: false, orders: false, payment: false, deliveryCents: null, examples: false, user: null, admin: false, details: null };
+export const CLOSED: Shop = { google: false, email: false, orders: false, payment: false, deliveryCents: null, examples: false, messages: false, user: null, admin: false, details: null };
 let shop: Shop | null = null;
 let asked = false;
 const listeners = new Set<() => void>();

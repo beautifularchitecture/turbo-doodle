@@ -21,6 +21,11 @@ export const signInEmail = (env: ShopEnv, to: string, url: string, minutes: numb
 export const adminSignInEmail = (env: ShopEnv, to: string, url: string) =>
   build(env, to, `Sign in to ${site.name} with Google`, ["This address can open the shop's admin page, so it can only sign in with Google.", "If you did not ask to sign in, you can ignore this email."], { label: "Go to sign in", url });
 
+export const messageEmail = (env: ShopEnv, message: { kind: string; name: string; email: string; message: string }): Message => ({
+  ...build(env, env.SHOP_EMAIL!, message.kind === "group" ? "New group order request" : "New question from the website", [`${message.name}\n${message.email}`, message.message, "Reply to this email to answer. It is also on the admin page."]),
+  replyTo: message.email,
+});
+
 const itemList = (order: Order) =>
   order.lines.map((l) => `${l.quantity} x ${l.name}${l.option ? `, ${l.option}` : ""}${l.preOrder ? " (pre-order)" : ""}: ${money(l.priceCents * l.quantity)}`).join("\n");
 
@@ -55,3 +60,13 @@ export const shopEmail = (env: ShopEnv, order: Order): Message => {
     replyTo: b.email,
   };
 };
+
+export const sentEmail = (env: ShopEnv, order: Order): Message => ({
+  ...build(env, order.buyer.email, `Your ${site.name} order ${order.reference} is on its way`, [
+    "Good news: your order is on its way.",
+    order.lines.map((l) => `${l.quantity} x ${l.name}${l.option ? `, ${l.option}` : ""}`).join("\n"),
+    ...(order.tracking ? [`Tracking: ${order.tracking}`] : []),
+    "If anything is not right when it arrives, reply to this email with your order number.",
+  ]),
+  replyTo: env.SHOP_EMAIL,
+});

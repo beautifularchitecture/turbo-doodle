@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { DetailFields, Field, focusFirst } from "@/components/DetailFields";
 import { type BagItem, clearBag } from "@/lib/bag";
 import { checkBuyer, type Order, type Problems, readBuyer } from "@/lib/order";
@@ -11,8 +11,23 @@ export function Checkout({ items, shop, onPlaced }: { items: BagItem[]; shop: Sh
   const [problems, setProblems] = useState<Problems>({});
   const [state, setState] = useState<"ready" | "sending">("ready");
   const [failed, setFailed] = useState("");
-  // The same for every retry of the same cart, so trying again cannot order twice.
+  // The same for every retry of the same cart, so trying again cannot order twice, even after going back from the payment page.
   const request = useRef({ cart: "", id: "" });
+  useEffect(() => {
+    try {
+      request.current = JSON.parse(sessionStorage.getItem("order") ?? "null") ?? request.current;
+    } catch {
+      // Storage is blocked: a new number is made.
+    }
+  }, []);
+  function remember(cart: string, id: string) {
+    request.current = { cart, id };
+    try {
+      sessionStorage.setItem("order", JSON.stringify(id ? { id, cart } : null));
+    } catch {
+      // Storage is blocked.
+    }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,15 +39,18 @@ export function Checkout({ items, shop, onPlaced }: { items: BagItem[]; shop: Sh
     if (focusFirst(event.currentTarget, found)) return;
     const lines = items.map(({ slug, option, quantity }) => ({ slug, option, quantity }));
     const cart = JSON.stringify([lines, buyer]);
-    if (request.current.cart !== cart) request.current = { cart, id: crypto.randomUUID() };
+    if (request.current.cart !== cart) remember(cart, crypto.randomUUID());
     setState("sending");
     try {
       const { order, payUrl } = await placeOrder({ requestId: request.current.id, lines, buyer });
       // The cart is emptied after payment, on the thank-you page.
       if (payUrl) return window.location.assign(payUrl);
+      remember("", "");
       clearBag();
       onPlaced(order);
     } catch (error) {
+      // That order is closed, so the next try is a new one.
+      if (error instanceof ShopError && error.status === 409) remember("", "");
       setFailed(error instanceof ShopError && error.status < 500 ? error.message : "We could not confirm that your order was sent. Your cart and details are still here. Please try again.");
       setState("ready");
     }

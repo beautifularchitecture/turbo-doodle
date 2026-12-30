@@ -27,13 +27,17 @@ export default function Page() {
         </ul>
         <h2>Your cart</h2>
         <p>Your cart is saved in your own browser, not with us, until you place an order. Remove the items, or clear your browser’s data, to delete it.</p>
+        <h2>Saved pieces</h2>
+        <p>Pieces you save for later are kept in your own browser, not with us. Choose “Saved” on the piece again to remove it.</p>
+        <h2>Messages to us</h2>
+        <p>If you use the contact or group order form, we save your name, email and message so we can answer you. We delete them within about a year. Please do not include payment or health details.</p>
         <h2>Accounts and orders</h2>
-        <p>Accounts and orders are not open yet, so we do not hold any customer details. When they open, this is what we will keep.</p>
+        <p>Accounts and orders are not open yet, so we do not hold any order details. When they open, this is what we will keep.</p>
         <ul>
           <li><strong>An account is optional.</strong> You can order as a guest.</li>
           <li><strong>If you sign in,</strong> we save your name and email, and the time, internet address and browser of each sign-in. With Google, Google shares your name, email and profile picture address with us. We never see your Google password.</li>
           <li><strong>Delivery details</strong> are saved to your account only if you choose “Save details”.</li>
-          <li><strong>If you order,</strong> we save the items, your name, email, delivery address, and any phone number or note you give. We use them to deliver your order, answer you and give refunds.</li>
+          <li><strong>If you order,</strong> we save the items, your name, email, delivery address, and any phone number or note you give. We use them to deliver your order, answer you and give refunds, and add the tracking number when it is sent.</li>
           <li>We keep orders for five years, because tax rules ask us to. Guest orders appear in an account made later with the same email.</li>
           <li>You can delete your account at any time on the <Link href="/account/">account page</Link>. That removes your sign-in and saved details.</li>
           <li>We never store passwords or card details, and we do not sell your details or send advertising.</li>

@@ -44,9 +44,12 @@ export function whatIsOpen(env: ShopEnv, abn = site.abn) {
   const orders = accounts && canEmail && Boolean(env.SHOP_EMAIL) && env.ORDERS_OPEN === "yes" && (examples || !abn.includes("["));
   const deliveryCents = examples && env.TEST_DELIVERY_CENTS ? Number(env.TEST_DELIVERY_CENTS) : site.deliveryCents;
   const payment = orders && deliveryCents !== null && Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET);
+  const google = accounts && Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
   return {
     accounts,
-    google: accounts && Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+    google,
+    // Only when someone can open the admin page and read them.
+    messages: Boolean(env.ADMIN_EMAILS) && (google || examples) && accounts,
     email: accounts && canEmail,
     orders,
     payment,

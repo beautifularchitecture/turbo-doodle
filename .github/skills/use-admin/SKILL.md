@@ -13,6 +13,9 @@ Read section 9 of `docs/accounts-and-orders.md` first. An AI helper cannot open 
 | Let customers see it | Tick "Show in the shop", save, then "Publish". It takes a few minutes |
 | Add many pieces | "Upload a spreadsheet". The columns are in `web/data/README.md` |
 | Hide a piece | Untick "Show in the shop", save, publish |
+| Set how many we have | Open the piece, "How many you have", "Save". No need to publish |
+| Send an order | "Orders", open it, choose "Sent", add the tracking number, then "Mark as sent". The customer is emailed once email is on |
+| Answer a message | "Messages", reply by email, then "Mark as answered" |
 | Refund an online payment | "Orders", open it, "Refund in full" |
 | Let someone in, or remove them | The owner changes `ADMIN_EMAILS` in Cloudflare, and the Access list |
 

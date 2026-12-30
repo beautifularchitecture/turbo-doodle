@@ -22,10 +22,10 @@ On a phone:
 ## What works now
 
 - 35 example products, each with its own story, sizes and materials
-- Search, filters and a shopping cart
+- Search, filters, saved pieces and a shopping cart
 - The shop name on the homepage in 10 languages, starting with Ākṛti in English, then Hindi and Punjabi
-- Akriti, an AI stylist: tell her how you want to look or feel, and she suggests pieces from the shop. She is not a real person, and we do not store the chat
-- Accounts with Google or an emailed link, guest checkout, invoices, card payment and a private admin page are built. They stay closed until the business is ready
+- Akriti, an AI stylist: tell her how you want to look or feel, and she suggests pieces you can add to your cart. She is not a real person, and we do not store the chat
+- Accounts with Google or an emailed link, guest checkout, invoices, stock numbers, card payment, contact forms and a private admin page are built. They stay closed until the business is ready
 - A care guide and a page for group orders
 
 ## What is in this repository
