@@ -197,7 +197,7 @@ The full-size file is `docs/images/brand/akriti-logo.webp` (1,024 px). Ask for a
 ### What makes it feel special
 
 1. **Red velvet:** slow-moving folds behind the top of the homepage and the collections. It fades to a light blush (`#FBF1EA`) beside the festival photo. The pointer presses into the cloth.
-2. **Hanging earring:** one cut-out earring swings side to side, without turning, on a fine thread in front of a frosted glass panel holding the shop name. The name changes language every 4 seconds with a one-second fade, so more of Sydney feels welcome. Every name has the same gold letters and starts at the same left edge. Its reflection copies its movement: soft in the panel, clear in the letters.
+2. **Hanging earring:** one cut-out earring swings side to side, without turning, on a fine thread in front of a frosted glass panel holding the shop name. The name changes language every 4 seconds with a one-second fade, so more of Sydney feels welcome. Every name has the same gold letters and is centred on the panel. Its reflection copies its movement: soft in the panel, clear in the letters.
 3. **Staggered collections:** the second and fourth photos sit up to 52 px lower than the others. Each photo tilts in 3D and its glass label floats above it.
 4. **Curved row:** new arrivals turn towards the shopper as they scroll sideways.
 5. **Magnifying lens:** on a product page, a round glass lens shows fine detail.
@@ -416,11 +416,13 @@ Do not use fake countdowns, false low-stock messages, pre-ticked extras or hidde
 
 ### AI stylist
 
-- **Button:** a dark velvet "Ask the stylist" button with gold text in the bottom right corner of every page. It is not gold, so "Add to bag" stays the one main button. On phones it sits above the "Add to bag" bar.
+- **Button:** the stylist's round portrait on dark velvet, with "Chat with me" in gold and "Personal advice, by AI", in the bottom right corner of every page. It is not gold, so "Add to bag" stays the one main button. On phones it sits above the "Add to bag" bar.
+- **Portrait:** our own drawing, `web/images/stylist.svg`: hair up with white flowers, jhumkas and a cream saree. It is a drawing because a real face would suggest that a real person is replying.
 - **Panel:** 400 px wide on a computer, so the shop stays in view; the full screen on a phone. A velvet top with the gold title, then the chat on Blush.
 - **Messages:** the visitor's on Deep Blush, to the right. The stylist's on white, to the left. Suggested pieces follow as small cards with a photo, name, detail and price.
 - **To start:** four example questions to tap, such as "I want to look taller".
-- **Always visible:** "AI stylist. It can make mistakes." with a link to the privacy page, and a way to clear the chat.
+- **Privacy promise:** the first line of the chat, before anyone types: "We do not store your chat, or use it for anything except replying to you", with a link to the privacy page.
+- **Always visible:** that the stylist is an AI and can make mistakes, and a way to clear the chat.
 - **Waiting:** "Looking through the collection…" in words. No sound, no pop-up and no opening by itself.
 - Works with a keyboard. Escape closes it.
 

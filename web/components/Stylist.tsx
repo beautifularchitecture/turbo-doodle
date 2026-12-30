@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import portrait from "@/images/stylist.svg";
 import { formatPrice, getProduct, hasExamples } from "@/lib/products";
 
 type Line = { from: "visitor" | "stylist"; text: string; pieces?: string[] };
@@ -143,8 +144,12 @@ export function Stylist() {
 
   return (
     <>
-      <button ref={opener} type="button" className="button stylist-button" aria-haspopup="dialog" aria-expanded={open} hidden={open} onClick={show}>
-        Ask the stylist
+      <button ref={opener} type="button" className="stylist-button" aria-haspopup="dialog" aria-expanded={open} hidden={open} onClick={show}>
+        <Image src={portrait} alt="" />
+        <span>
+          <strong>Chat with me</strong>
+          <span>Personal advice, by AI</span>
+        </span>
       </button>
       <dialog
         ref={dialog}
@@ -157,10 +162,18 @@ export function Stylist() {
         onKeyDown={(e) => e.key === "Escape" && dialog.current?.close()}
       >
         <div className="stylist-top">
-          <h2 id="stylist-title">Your stylist</h2>
+          <Image src={portrait} alt="" />
+          <div>
+            <h2 id="stylist-title">Your stylist</h2>
+            <p>Personal advice, by AI</p>
+          </div>
           <button type="button" onClick={() => dialog.current?.close()}>Close</button>
         </div>
         <div className="stylist-log" ref={log} role="log" aria-label="Chat" tabIndex={0}>
+          <p className="stylist-promise">
+            We do not store your chat, or use it for anything except replying to you.{" "}
+            <Link href="/privacy/#stylist" onClick={() => isPhone() && dialog.current?.close()}>How it works</Link>
+          </p>
           <p className="stylist-line" data-from="stylist">{HELLO}</p>
           {!lines.length && (
             <div className="stylist-ideas">
@@ -192,8 +205,7 @@ export function Stylist() {
           <button type="submit" className="button" aria-disabled={busy || !text.trim()}>Send</button>
         </form>
         <p className="stylist-note">
-          AI stylist. It can make mistakes. {hasExamples && "Pieces are examples for now. "}
-          <Link href="/privacy/#stylist" onClick={() => isPhone() && dialog.current?.close()}>Privacy</Link>
+          Your stylist is an AI and can make mistakes. {hasExamples && "Pieces are examples for now."}
           {lines.length > 0 && <button type="button" onClick={clear}>Clear chat</button>}
         </p>
       </dialog>
