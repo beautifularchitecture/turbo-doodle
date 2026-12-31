@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sampleOffer } from "@/lib/sample";
 import { call, ShopError } from "@/lib/shop";
 
 export type Offer = { codes: string[]; discountCents: number; giftCents: number };
 const NONE: Offer = { codes: [], discountCents: 0, giftCents: 0 };
 
-/** The codes a customer typed, and what the server says they are worth on this cart. */
-export function useOffer(lines: { slug: string; option: string | null; quantity: number }[]) {
+/** The codes a customer typed, and what the server says they are worth on this cart.
+ *  Until orders open, `sampleCents` is the cart's total, and only sample codes work. */
+export function useOffer(lines: { slug: string; option: string | null; quantity: number }[], sampleCents: number | null) {
   const [offer, setOffer] = useState<Offer>(NONE);
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
@@ -15,6 +17,13 @@ export function useOffer(lines: { slug: string; option: string | null; quantity:
 
   async function check(codes: string[]) {
     if (!codes.length) return setOffer(NONE);
+    if (sampleCents !== null) {
+      const worth = sampleOffer(codes, sampleCents);
+      setProblem(typeof worth === "string" ? worth : "");
+      if (typeof worth === "string") return false;
+      setOffer(worth);
+      return true;
+    }
     setBusy(true);
     try {
       const worth = await call<Omit<Offer, "codes">>("POST", "/api/codes", { codes, lines: JSON.parse(cart) });

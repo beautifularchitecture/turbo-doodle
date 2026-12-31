@@ -10,7 +10,7 @@
 | Home, `/` | Main message on moving red velvet with a swinging earring and the shop name shown in one language after another, any festival showing now, five collections, group orders, new arrivals, and a close-up with real measurements |
 | Shop, `/shop/` | A page for each collection, type and subtype, with filters, sorting and search |
 | Product, `/product/` | Photos with a magnifier, the gift box, options, materials, measurements and care, then a write-up: who it is for, how it feels, what makes it special, signs of fine work, how it is made, types to know, how it flatters, its story, when and where, matching colours and, for some items, the tradition it belongs to |
-| Cart, `/cart/` | Saves choices in the visitor's own browser. While orders are closed it opens a sample payment page. Checkout, as a guest or signed in, is built but closed |
+| Cart, `/cart/` | Saves choices in the visitor's own browser. While orders are closed, sample codes work and a sample checkout shows made-up details, payment, an invoice and a review. It sends nothing. Checkout, as a guest or signed in, is built but closed |
 | Payment done, `/order-paid/` | Where Stripe sends the customer after paying. Built but closed |
 | Saved pieces, `/favourites/` | Pieces the visitor saved for later, in their own browser |
 | Festival, `/festival/` | One page for each festival, shown only between its dates. None is set up yet |
@@ -99,7 +99,7 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 
 - Only a signed-in customer whose order was sent can review a piece in it, once for each order.
 - A person reads each review before it shows. It can be hidden only for rude or unlawful words, private details, or not being about the piece. Being unhappy is not a reason, because the ACCC says [not to remove genuine negative reviews](https://www.accc.gov.au/business/advertising-and-promotions/online-reviews-for-product-and-services). We can answer in public instead.
-- A product page shows nothing about reviews until it has one. Deleting an account deletes its reviews.
+- A product page says so when it has no reviews yet. Deleting an account deletes its reviews.
 
 ## Discount codes and gift cards
 

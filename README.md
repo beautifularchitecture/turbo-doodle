@@ -26,7 +26,7 @@ This is a start-up business idea for a group of elders in Sydney: a small shop f
 
 ### Buying a piece
 
-Orders are not open on the live website yet. These pictures come from a test copy, and the customer, order and review are made up.
+Orders are not open yet. You can [try every step](https://akriti.thebeautifularchitecture.workers.dev/cart/) on the live website as a sample: add a piece to the cart, use the code `SAMPLE10`, and go to the checkout. Nothing is ordered or charged. These pictures come from a test copy, and the customer, order and review are made up.
 
 | | |
 |---|---|

@@ -106,7 +106,7 @@ Accounts open to customers as soon as the two secrets are saved. Orders and paym
 
 ### Online payment
 
-**Not connected yet: left for later on 30 December 2026.** Until orders open, the cart leads to a sample payment page, `web/components/SamplePayment.tsx`. Its boxes hold a made-up card and cannot be changed, so nobody can type in a real one. Keep it that way. Real card details are only ever typed on Stripe's own page.
+**Not connected yet: left for later on 30 December 2026.** Until orders open, the cart leads to a sample checkout, `web/components/SampleCheckout.tsx`, with a sample payment, `web/components/SamplePayment.tsx`. The sample codes are in `web/lib/sample.ts`. Its boxes hold a made-up card and cannot be changed, so nobody can type in a real one. Keep it that way. Real card details are only ever typed on Stripe's own page.
 
 1. Do everything under "Orders" first. A Stripe account asks for business details such as the ABN.
 2. In Stripe, create a webhook to `https://akriti.thebeautifularchitecture.workers.dev/api/payment-news` for these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` and `charge.refunded`. The third one puts pieces back on sale when nobody pays within an hour.

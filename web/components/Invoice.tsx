@@ -3,7 +3,7 @@ import feather from "@/images/logo-feather.webp";
 import { dueCents, fullCents, money, niceDate, type Order, wasPaid } from "@/lib/order";
 import { site } from "@/lib/site";
 
-export function Invoice({ order }: { order: Order }) {
+export function Invoice({ order, sample = false }: { order: Order; sample?: boolean }) {
   const { buyer } = order;
   return (
     <>
@@ -11,7 +11,7 @@ export function Invoice({ order }: { order: Order }) {
         <header>
           <p className="logo"><Image src={feather} alt="" className="logo-feather" /><span>{site.name}</span></p>
           <div>
-            <h2>Invoice</h2>
+            <h2>{sample ? "Sample invoice" : "Invoice"}</h2>
             <p className="small">{order.reference}<br />{niceDate(order.date)}</p>
           </div>
         </header>
@@ -36,7 +36,7 @@ export function Invoice({ order }: { order: Order }) {
             {order.giftCents > 0 && <><tr className="delivery"><th scope="row" colSpan={3}>Paid by gift card</th><td>−{money(order.giftCents)}</td></tr><tr><th scope="row" colSpan={3}>{wasPaid(order) ? "Paid by card" : "Left to pay"}</th><td>{money(dueCents(order))}</td></tr></>}
           </tfoot>
         </table>
-        <p className="small">{order.status === "refunded" ? "Refunded." : order.status === "cancelled" ? "Cancelled." : wasPaid(order) ? "Paid. Thank you." : "Not paid yet. We will confirm stock, the delivery cost and how to pay."} No GST has been charged.</p>
+        <p className="small">{sample ? "Sample only. Nothing was bought." : order.status === "refunded" ? "Refunded." : order.status === "cancelled" ? "Cancelled." : wasPaid(order) ? "Paid. Thank you." : "Not paid yet. We will confirm stock, the delivery cost and how to pay."} No GST has been charged.</p>
       </article>
       <button type="button" className="text-link no-print" onClick={() => window.print()}>Print or save as PDF</button>
     </>
