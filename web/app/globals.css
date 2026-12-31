@@ -686,6 +686,9 @@ main > .example-note { margin-bottom: 16px; }
 .review-reply { padding-left: 14px; border-left: 1px solid var(--brass); }
 .reviews strong { font-weight: 500; }
 .code-box, .review-form { margin-bottom: 20px; }
+.code-box > .small { margin-bottom: 10px; }
+.code-box strong { white-space: nowrap; }
+.invoice td:last-child { white-space: nowrap; }
 .code-box summary, .review-form summary { padding: 10px 0; color: var(--velvet); font-weight: 500; cursor: pointer; }
 .code-row { display: flex; gap: 12px; max-width: 420px; }
 .code-row input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 16px; border: 1px solid var(--field-border); border-radius: 14px; background: var(--white); color: var(--ink); font: inherit; text-transform: uppercase; }

@@ -8,15 +8,23 @@ import { site } from "@/lib/site";
 
 export const Stars = ({ count }: { count: number }) => <span className="stars" role="img" aria-label={`${count} out of 5 stars`}>{"★".repeat(count)}<span>{"★".repeat(5 - count)}</span></span>;
 
-/** On a product page. Nothing shows until there is a review. */
+/** On a product page. */
 export function Reviews({ slug }: { slug: string }) {
-  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviews, setReviews] = useState<Review[] | null>(null);
   useEffect(() => {
     let here = true;
     call<Review[]>("GET", `/api/reviews?piece=${slug}`).then((found) => here && Array.isArray(found) && setReviews(found), () => {});
     return () => { here = false; };
   }, [slug]);
-  if (!reviews.length) return null;
+  if (!reviews) return null;
+  if (!reviews.length) {
+    return (
+      <section className="reviews gutter">
+        <h2>What our customers say</h2>
+        <p>No reviews yet. Only someone who bought this piece here can write one.</p>
+      </section>
+    );
+  }
   const average = (reviews.reduce((sum, r) => sum + r.stars, 0) / reviews.length).toFixed(1);
   return (
     <section className="reviews gutter">
@@ -38,14 +46,15 @@ export function Reviews({ slug }: { slug: string }) {
 }
 
 /** On a customer's own order, after it is sent. */
-export function ReviewForm({ reference, slug, piece, name }: { reference: string; slug: string; piece: string; name: string }) {
+export function ReviewForm({ reference, slug, piece, name, sample = false }: { reference: string; slug: string; piece: string; name: string; sample?: boolean }) {
   const [state, setState] = useState<"ready" | "sending" | "sent">("ready");
   const [failed, setFailed] = useState("");
   const [stars, setStars] = useState(0);
-  if (state === "sent") return <p role="status">Thank you. Your review of the {piece} will show after we have read it.</p>;
+  if (state === "sent") return <p role="status">Thank you. {sample ? "This was a sample, so your review was not sent or saved." : `Your review of the ${piece} will show after we have read it.`}</p>;
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (state === "sending") return;
+    if (sample) return setState("sent");
     const given = Object.fromEntries(new FormData(event.currentTarget));
     setState("sending");
     setFailed("");

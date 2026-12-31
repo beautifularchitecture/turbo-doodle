@@ -2,16 +2,18 @@
 
 import { useState } from "react";
 import type { useOffer } from "@/lib/offer";
+import { SAMPLE_CODES } from "@/lib/sample";
 
-export function CodeBox({ state }: { state: ReturnType<typeof useOffer> }) {
+export function CodeBox({ state, sample }: { state: ReturnType<typeof useOffer>; sample: boolean }) {
   const [code, setCode] = useState("");
   const { offer, problem, busy } = state;
   const apply = async () => {
     if (code.trim() && !busy && (await state.add(code.trim()))) setCode("");
   };
   return (
-    <details className="code-box" open={offer.codes.length > 0 || undefined}>
+    <details className="code-box" open={sample || offer.codes.length > 0 || undefined}>
       <summary>Discount code or gift card</summary>
+      {sample && <p className="small">Try a sample: <strong>{SAMPLE_CODES.discount}</strong> for 10% off, or <strong>{SAMPLE_CODES.gift}</strong> for a $10 gift card.</p>}
       <div className="code-row">
         <input
           aria-label="Discount code or gift card" value={code} maxLength={40} autoComplete="off" autoCapitalize="characters" spellCheck={false}

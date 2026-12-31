@@ -6,11 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { Checkout } from "@/components/Checkout";
 import { CodeBox } from "@/components/CodeBox";
 import { Invoice } from "@/components/Invoice";
-import { SamplePayment } from "@/components/SamplePayment";
+import { SampleCheckout } from "@/components/SampleCheckout";
 import { MAX_QUANTITY, setQuantity, useBag } from "@/lib/bag";
 import { useOffer } from "@/lib/offer";
 import { formatPrice, getProduct } from "@/lib/products";
 import { type Order, wasPaid } from "@/lib/order";
+import { SAMPLE_CODES } from "@/lib/sample";
 import { useShop } from "@/lib/shop";
 
 export function BagView() {
@@ -23,7 +24,11 @@ export function BagView() {
   });
 
   const items = lines.map(({ slug, option, quantity }) => ({ slug, option, quantity }));
-  const codes = useOffer(items);
+  const priced = lines.every((line) => line.product.priceCents !== null);
+  const total = lines.reduce((sum, line) => sum + (line.product.priceCents ?? 0) * line.quantity, 0);
+  // Until orders open, every step can be tried with made-up details.
+  const isSample = Boolean(shop && !shop.orders && priced);
+  const codes = useOffer(items, isSample ? total : null);
   const { offer } = codes;
 
   if (placed) return <Placed order={placed} />;
@@ -31,14 +36,15 @@ export function BagView() {
     return <p>Your cart is empty. <Link href="/shop/">Shop the collection</Link></p>;
   }
 
-  const priced = lines.every((line) => line.product.priceCents !== null);
-  const total = lines.reduce((sum, line) => sum + (line.product.priceCents ?? 0) * line.quantity, 0);
   // Examples and products without a price can never be ordered.
   const canOrder = shop?.orders && priced && (shop.examples || !lines.some((line) => line.product.isExample));
   const due = total - offer.discountCents + (shop?.deliveryCents ?? 0) - offer.giftCents;
   const mixed = new Set(lines.map((line) => line.product.stock)).size > 1;
 
-  if (sample) return <SamplePayment total={priced ? formatPrice(total) : "[total]"} done="This is where we would confirm your order." back="Back to your cart" onBack={() => setSample(false)} />;
+  if (sample) {
+    const bought = lines.map(({ slug, option, quantity, product }) => ({ slug, name: product.name, option, quantity, priceCents: product.priceCents!, preOrder: product.stock === "pre-order" }));
+    return <SampleCheckout order={{ lines: bought, totalCents: total, discountCode: offer.discountCents ? SAMPLE_CODES.discount : null, discountCents: offer.discountCents, giftCents: offer.giftCents }} due={formatPrice(due)} onBack={() => setSample(false)} />;
+  }
 
   return (
     <>
@@ -71,8 +77,8 @@ export function BagView() {
         })}
       </ul>
       {mixed && <p className="small">Your cart has ready stock and pre-order items. [Say whether they ship together.]</p>}
-      {canOrder && <CodeBox state={codes} />}
-      {canOrder && offer.discountCents > 0 && <p className="bag-delivery"><span>Discount</span><span className="price">−{formatPrice(offer.discountCents)}</span></p>}
+      {(canOrder || isSample) && <CodeBox state={codes} sample={isSample} />}
+      {offer.discountCents > 0 && <p className="bag-delivery"><span>Discount</span><span className="price">−{formatPrice(offer.discountCents)}</span></p>}
       {shop?.deliveryCents != null && (
         <p className="bag-delivery"><span>Delivery</span><span className="price">{formatPrice(shop.deliveryCents)}</span></p>
       )}
@@ -80,7 +86,7 @@ export function BagView() {
         <span>{shop?.deliveryCents != null ? "Total" : "Total before delivery"}</span>
         <span className="price">{priced ? formatPrice(due + offer.giftCents) : "[total]"}</span>
       </p>
-      {canOrder && offer.giftCents > 0 && (
+      {offer.giftCents > 0 && (
         <>
           <p className="bag-delivery"><span>Gift card</span><span className="price">−{formatPrice(offer.giftCents)}</span></p>
           <p className="bag-total"><span>Left to pay</span><span className="price">{formatPrice(due)}</span></p>
@@ -90,8 +96,8 @@ export function BagView() {
         <Checkout items={items} codes={offer.codes} payOnline={shop.payment && due > 0} shop={shop} onPlaced={setPlaced} />
       ) : (
         <>
-          {shop && !shop.orders
-            ? <button type="button" className="button" onClick={() => setSample(true)}>See a sample payment</button>
+          {isSample
+            ? <button type="button" className="button" onClick={() => setSample(true)}>See a sample checkout</button>
             : <button type="button" className="button" disabled>Place order</button>}
           <p className="small">{shop?.orders ? "Your cart has an example product, which cannot be ordered. Remove it to continue." : "Orders are not open yet."}</p>
         </>

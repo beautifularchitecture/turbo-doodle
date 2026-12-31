@@ -254,11 +254,11 @@ Stylist chat (on every page)
 
 **Festival band:** while a festival is showing, the homepage has one photo and one gold button on the velvet, between the top and the collections. No countdowns.
 
-**Reviews:** white cards under the product story, with thin brass stars. Show the average and the number of reviews in words. Nothing shows without a review.
+**Reviews:** white cards under the product story, with thin brass stars. Show the average and the number of reviews in words. Without a review, one plain line says so. Never show a made-up review.
 
 **Gift card:** the page shows a red velvet card with the feather, the name and the chosen amount in gold.
 
-**Codes:** the cart keeps "Discount code or gift card" folded away, so people without one do not feel they are missing out.
+**Codes:** the cart keeps "Discount code or gift card" folded away, so people without one do not feel they are missing out. It is open while the codes are only samples.
 
 **Not built yet:** a care page for each product type.
 
