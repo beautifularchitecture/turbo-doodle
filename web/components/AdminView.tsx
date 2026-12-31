@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { AdminFestivals } from "@/components/AdminFestivals";
 import { AdminMessages } from "@/components/AdminMessages";
+import { AdminMoney } from "@/components/AdminMoney";
 import { AdminOffers } from "@/components/AdminOffers";
 import { AdminOrders } from "@/components/AdminOrders";
 import { AdminProducts } from "@/components/AdminProducts";
 import { AdminReviews } from "@/components/AdminReviews";
 import { useShop } from "@/lib/shop";
 
-const TABS = ["products", "orders", "messages", "festivals", "reviews", "offers"] as const;
+const TABS = ["products", "orders", "messages", "festivals", "reviews", "offers", "money"] as const;
 
 export function AdminView() {
   const shop = useShop();
@@ -37,6 +38,7 @@ export function AdminView() {
       {tab === "festivals" && <AdminFestivals />}
       {tab === "reviews" && <AdminReviews />}
       {tab === "offers" && <AdminOffers />}
+      {tab === "money" && <AdminMoney />}
     </>
   );
 }

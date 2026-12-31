@@ -1,4 +1,5 @@
 /** The shop's tables. After a change here, make a migration: see ../../.github/skills/change-shop/SKILL.md */
+import type { CostKind, SaleLine } from "../lib/money.ts";
 import { sql } from "drizzle-orm";
 import { REVIEW_STATUSES } from "../lib/review.ts";
 import { MESSAGE_KINDS } from "../lib/message.ts";
@@ -230,3 +231,52 @@ export const giftCards = sqliteTable("gift_cards", {
   paymentId: text("payment_id"),
   createdAt: time("created_at").notNull(),
 }, (t) => [index("gift_cards_payment").on(t.paymentId), check("gift_cards_not_negative", sql`${t.leftCents} >= 0`)]);
+
+/** The "Money" tab. Nothing here is deleted: a mistake is marked as undone, because business records must be kept. */
+const record = {
+  /** Made by the page, so that sending twice saves once. */
+  id: text("id").primaryKey(),
+  /** The day it happened, such as 2027-04-08. */
+  day: text("day").notNull(),
+  undone: integer("undone", { mode: "boolean" }).notNull().default(false),
+  addedBy: text("added_by").notNull(),
+  addedAt: time("added_at").notNull(),
+};
+
+/** Pieces that came in, and counts that did not match. Orders and stall sales have their own tables. */
+export const stockMoves = sqliteTable("stock_moves", {
+  ...record,
+  slug: text("slug").notNull(),
+  option: text("option").notNull().default(""),
+  kind: text("kind", { enum: ["bought", "counted"] }).notNull(),
+  change: integer("change").notNull(),
+  /** What each one cost us, with its share of freight. Only for "bought". */
+  costCents: integer("cost_cents"),
+  note: text("note").notNull().default(""),
+}, (t) => [index("stock_moves_day").on(t.day)]);
+
+/** Sales away from the website, such as at a stall. */
+export const stallSales = sqliteTable("stall_sales", {
+  ...record,
+  place: text("place").notNull(),
+  payment: text("payment").notNull(),
+  lines: text("lines", { mode: "json" }).$type<SaleLine[]>().notNull(),
+  totalCents: integer("total_cents").notNull(),
+}, (t) => [index("stall_sales_day").on(t.day)]);
+
+export const expenses = sqliteTable("expenses", {
+  ...record,
+  kind: text("kind").$type<CostKind>().notNull(),
+  what: text("what").notNull(),
+  cents: integer("cents").notNull(),
+  /** Someone who paid with their own money. Empty when the shop paid. */
+  paidBy: text("paid_by").notNull().default(""),
+  repaid: integer("repaid", { mode: "boolean" }).notNull().default(false),
+}, (t) => [index("expenses_day").on(t.day)]);
+
+/** Kept apart from expenses, so that a list does not load every photo. */
+export const receipts = sqliteTable("receipts", {
+  expenseId: text("expense_id").primaryKey().references(() => expenses.id, { onDelete: "cascade" }),
+  type: text("type").notNull(),
+  data: text("data").notNull(),
+});

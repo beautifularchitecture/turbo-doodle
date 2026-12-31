@@ -47,7 +47,7 @@ const OPTIONAL = [QUANTITY, "Feeling", "Box photo", "Box photo description", HEA
 const DETAIL = "detail: ";
 const STOCK: Record<string, string> = { ready: "ready", "pre-order": "pre-order", "sold out": "sold-out" };
 const same = (a: string, b: string) => a.toLowerCase().replaceAll("’", "'") === b.toLowerCase().replaceAll("’", "'");
-const list = (text: string) => text.split(/[;,]/).map((s) => s.trim()).filter(Boolean);
+export const list = (text: string) => text.split(/[;,]/).map((s) => s.trim()).filter(Boolean);
 
 /** Every column, in the order of the sheet. "Detail: …" columns come after these. */
 export const SHEET = { columns: [...COLUMNS.slice(0, 13), "Feeling", ...COLUMNS.slice(13, 16), HEADLINE, ...STORY, TRADITION, ...COLUMNS.slice(16, 22), "Box photo", "Box photo description", ...COLUMNS.slice(22)], headline: HEADLINE, story: STORY, tradition: TRADITION, detail: "Detail: ",
@@ -57,7 +57,7 @@ export const SHEET = { columns: [...COLUMNS.slice(0, 13), "Feeling", ...COLUMNS.
 /** One product as column names and what is in them. Empty cells are left out. */
 export type Cells = Record<string, string>;
 
-const quote = (cell: string) => (/[",\n\r]/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell);
+export const quote = (cell: string) => (/[",\n\r]/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell);
 /** Turns products back into a sheet, the opposite of readCells. */
 export function toCsv(products: Cells[]) {
   const used = new Set(products.flatMap((p) => Object.keys(p)));

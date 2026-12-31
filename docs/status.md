@@ -11,6 +11,7 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 - Akriti, the AI stylist, phases 1 and 2: she suggests pieces, and each can go in the cart from the chat
 - Accounts, with Google sign-in. Until "Publish app" is chosen in Google, only the listed test users can get in
 - The admin page, for the people on the private list
+- "Money" on the admin page: stock, stall sales, costs and profit. See [money.md](money.md)
 - Contact and group order forms. Messages wait under "Messages" on the admin page; no email announces them yet
 - The first festival page, Vishu, set by the owner to show until 15 April 2027
 - "Save for later" and the Saved pieces page
@@ -41,6 +42,7 @@ Real Google sign-in from start to finish, real emails, a real Stripe payment, th
 | Decision | Why |
 |---|---|
 | `npm test` fails if a page, setting, admin tab or payment event is missing from the documents | So the documents stay true, whoever makes the change |
+| "Money" keeps simple records, not full accounts, and lodges no tax | It is enough for a small shop, and an accountant takes the files from there |
 | Festival pages are read from the database, not built in | They must open and close by themselves |
 | A gift card code is shown or emailed once, and kept scrambled | A code is as good as cash |
 | Numbers in stock are in their own table, not with the product | Every order changes them, and they must not wait for "Publish" |

@@ -66,6 +66,6 @@ type Sums = Pick<Order, "totalCents" | "discountCents" | "deliveryCents" | "gift
 export const fullCents = (o: Sums) => o.totalCents - o.discountCents + (o.deliveryCents ?? 0);
 /** What is left to pay after a gift card. */
 export const dueCents = (o: Sums) => fullCents(o) - o.giftCents;
-/** Today in Sydney, such as 2027-04-08. */
-export const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney" }).format(new Date());
+/** The day in Sydney, such as 2027-04-08. */
+export const today = (now = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney" }).format(now);
 export const countItems = (lines: OrderLine[]) => lines.reduce((sum, line) => sum + line.quantity, 0);

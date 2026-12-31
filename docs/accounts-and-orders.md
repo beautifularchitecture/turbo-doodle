@@ -178,6 +178,7 @@ A private page at `/admin/` where we see every item, change it, and follow order
 | Reviews | Read each one, then show it. Reply in public if you like. Hide one only for the reasons listed |
 | Offers | Discount codes, and gift cards. Make a gift card for a stall sale or a thank you; its code shows only once. Replace a lost code, or refund an unused card bought online |
 | Orders | The newest 90, with address, status and a full refund for online payments. "Sent" takes a tracking number and emails the customer once. Cancelled and refunded are final, and put unsent pieces back on sale |
+| Money | Stock that came in, stocktakes, stall sales, costs with receipts, and profit. Three files for the accountant. See [the guide](money.md) |
 | Messages | From the contact and group order forms. Reply by email, mark as answered, or delete |
 
 **How it works**

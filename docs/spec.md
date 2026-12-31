@@ -58,7 +58,7 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 ## Admin page
 
 - Only people on a private list can open it, after signing in with Google. The server checks every request.
-- Its tabs are Products, Orders, Messages, Festivals, Reviews and Offers.
+- Its tabs are Products, Orders, Messages, Festivals, Reviews, Offers and Money.
 - A mistake can be saved in a draft but never published.
 - See [the admin page](accounts-and-orders.md#9-the-admin-page).
 
@@ -79,6 +79,15 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 - Marking an order as sent emails the customer once, with the tracking number if there is one.
 - "Save for later" keeps pieces in the visitor's own browser, on the Saved pieces page.
 - Contact and group order forms go to the admin page. Sold-out pieces link to the contact form.
+
+## Money
+
+- A tab on the admin page for stock, sales, costs and profit. Only people on the admin list can see it. See [how to use it](money.md).
+- Website orders come in by themselves. Stall sales, costs and new stock are typed in.
+- Orders, stalls and stocktakes change one set of stock numbers, so a piece cannot be sold twice.
+- Profit is sales, less what the sold pieces cost, less missing pieces, less other costs. It is before tax.
+- A mistake is undone, never erased. Files for the accountant hold no customer names.
+- Costs, suppliers and receipts stay in the private database, never in this repository.
 
 ## Festival pages
 
