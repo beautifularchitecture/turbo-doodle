@@ -2,13 +2,13 @@
 
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { money, niceDate, niceDay, today } from "@/lib/order";
+import { centsFrom as cents } from "@/lib/money";
 import { call, ShopError } from "@/lib/shop";
 
 type Discount = { code: string; kind: "percent" | "amount"; value: number; minCents: number; startsOn: string | null; endsOn: string | null; maxUses: number | null; used: number; once: boolean; on: boolean };
 type Card = { id: string; ending: string; status: "active" | "cancelled"; startCents: number; leftCents: number; name: string; email: string; online: boolean; createdAt: string };
 type Offers = { discounts: Discount[]; giftCards: Card[] };
 
-const cents = (text: string) => (/^\d{1,5}(\.\d{1,2})?$/.test(text) ? Math.round(Number(text) * 100) : NaN);
 const stateOf = (d: Discount) =>
   !d.on ? "Off" : d.endsOn && d.endsOn < today() ? "Ended" : d.startsOn && d.startsOn > today() ? `Starts ${niceDay(d.startsOn)}` : d.maxUses !== null && d.used >= d.maxUses ? "Used up" : "On";
 

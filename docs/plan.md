@@ -18,6 +18,7 @@
 | Sample payment page, until Stripe is connected | 30 December 2026 |
 | Admin page: products, photos, publishing and orders, built but closed | 30 December 2026 |
 | Rules, skills and one shared status page for Copilot and Claude | 30 December 2026 |
+| "Money" on the admin page: stock, stocktake, stall sales, costs, receipts, profit and files for the accountant | 31 December 2026 |
 | Festival pages, reviews, discount codes and gift cards built, closed until the admin page and orders open | 31 December 2026 |
 | AI stylist phase 1: chat, 52 feeling tags on every product, and a privacy page | 30 December 2026 |
 
@@ -41,7 +42,8 @@
 | Set up email sending, once we have our own web address | Owner | [ ] |
 | Decide the delivery price, and open a Stripe account once we have the ABN | Owner | [ ] |
 | Read the privacy page and confirm it says what we do | Owner | [ ] |
-| Ask an accountant to check the invoice, and how to record gift cards | Owner | [ ] |
+| Ask an accountant to check the invoice, how to record gift cards, and whether the files from "Money" are enough | Owner | [ ] |
+| Add the stock we have and the costs so far to [Money](money.md#first-time) | Owner | [ ] |
 | Try the stylist with real questions, and check its daily use and the plan in the Cloudflare dashboard | Owner | [ ] |
 | Send a test order as a guest and signed in, then open orders | Claude, owner | [ ] |
 | Replace example products and photos in the sheet | Owner, sellers | [ ] |

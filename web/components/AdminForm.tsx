@@ -110,7 +110,7 @@ export function AdminForm({ saved, codes, counts, photos, onClose }: { saved: Sa
       {cells.Stock !== "Pre-order" && (
         <fieldset className="admin-counts">
           <legend>How many you have</legend>
-          <p className="small">Goes down by itself with each order, and shows “Sold out” at 0. Leave it empty if you do not want to count. This changes in the shop at once, without publishing.</p>
+          <p className="small">Goes down by itself with each order, and shows “Sold out” at 0. Leave it empty if you do not want to count. This changes in the shop at once, without publishing. When new pieces arrive, add them under “Money”, “Stock” instead, so their cost is kept too.</p>
           <div className="admin-three">
             {options.map((o) => (
               <div className="field" key={o}>

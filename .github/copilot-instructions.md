@@ -13,7 +13,7 @@ A small Next.js shop for jewellery, clothing, festival wear, T-shirts and bags i
 
 - `web/`: the website. Next.js static export, React and TypeScript, hosted on Cloudflare. See `web/README.md`.
 - `web/stylist/worker.ts`: the only server entry point. It answers `/api/*` and serves the built pages.
-- `web/shop/`: accounts, orders, stock, offers, reviews, festivals, payment and the admin page. `handle.ts` answers each request, and `env.ts` decides what is open. See `docs/accounts-and-orders.md`.
+- `web/shop/`: accounts, orders, stock, offers, reviews, festivals, payment, money and the admin page. `handle.ts` answers each request, and `env.ts` decides what is open. See `docs/accounts-and-orders.md`.
 - `web/stylist/`: the AI stylist. `chat.ts` holds her firm rules and `instructions.txt` her wording. See `docs/stylist.md`.
 - `web/generated/`: made by `web/scripts/products.ts` before every build. Never edit it.
 - `docs/`: the plan, design and business notes. Start at `docs/README.md`.
@@ -27,7 +27,7 @@ The build uses the first of these that is set up:
 2. A private Google Sheet.
 3. `web/data/products.csv`.
 
-Check `docs/status.md` before changing a product. Once the database is in use, editing the spreadsheet file changes nothing in the shop: follow the `use-admin` skill. Festivals, reviews, discount codes, gift cards and stock numbers are always in the database.
+Check `docs/status.md` before changing a product. Once the database is in use, editing the spreadsheet file changes nothing in the shop: follow the `use-admin` skill. Festivals, reviews, discount codes, gift cards, stock numbers, costs and stall sales are always in the database.
 
 ## After changing `web/`
 

@@ -90,6 +90,14 @@ Decision: go ahead / not now / no
 - **How we will know:** a seller adds a real product with photos from a phone, and it goes live without touching a file.
 - **Decision:** go ahead. Built and open. A spreadsheet can still be uploaded to add many pieces at once. See [the admin page](accounts-and-orders.md#9-the-admin-page).
 
+### Stock, sales and costs
+
+- **What we want:** one private place to see what we have, what we sold, what we spent and what is left over.
+- **Why:** the owner does not know accounting and wants it inside the admin page, not in another program.
+- **Limits:** plain words, no tax and no bank link. Costs and names stay in the private database.
+- **How we will know:** someone new can add a delivery, a stall sale and a cost from the help alone, and the profit matches a sum done by hand.
+- **Decision:** go ahead. Built, as "Money" on the admin page. See [how to use it](money.md).
+
 ### Festival pages, reviews, discount codes and gift cards
 
 - **What we want:** a page for each festival that opens and closes by itself, reviews from real customers, discount codes and gift cards.

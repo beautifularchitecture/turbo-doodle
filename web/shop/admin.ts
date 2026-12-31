@@ -1,6 +1,7 @@
 /** Answers the admin page, and the website build that reads what it published. */
 import { and, desc, eq, max } from "drizzle-orm";
 import { sheet as startingSheet } from "../generated/sheet.ts";
+import { isDay } from "../lib/money.ts";
 import { ORDER_STATUSES, type OrderStatus } from "../lib/order.ts";
 import { type Cells, readCells, readQuantity, readSheet, SHEET, toCsv } from "../scripts/sheet.ts";
 import { type Database, openDatabase, type ShopEnv, whatIsOpen } from "./env.ts";
@@ -9,6 +10,7 @@ import { payments } from "./payment.ts";
 import { sentEmail } from "./email.ts";
 import { allFestivals, removeFestival, saveFestival } from "./festivals.ts";
 import { allOffers, cancelGiftCard, giftCardById, giveGiftCard, holdUnusedCard, releaseCard, removeDiscount, replaceCode, saveDiscount } from "./offers.ts";
+import { addBought, addCount, addExpense, addSale, moneySheet, readMoney, receiptOf, saveReceipt, setRepaid, undo } from "./money.ts";
 import { allReviews, decideReview } from "./reviews.ts";
 import { messages, photos, products, publishes, stock } from "./schema.ts";
 
@@ -168,12 +170,38 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
     await db.delete(messages).where(eq(messages.id, Number(name)));
     return reply({ deleted: true });
   }
+  if (area === "receipts" && name && method === "PUT") {
+    const file = Buffer.from(await request.arrayBuffer());
+    if (!file.length || file.length > MAX_PHOTO || file[0] !== 0xff || file[1] !== 0xd8) return refuse(400, "That photo could not be used.");
+    const problem = await saveReceipt(db, name, file.toString("base64"));
+    return problem ? refuse(400, problem) : reply({ saved: true });
+  }
+  if (area === "receipts" && name && method === "GET") {
+    const receipt = await receiptOf(db, name);
+    return receipt ? sendPhoto(receipt) : refuse(404, "Not found.");
+  }
+  if (area === "money" && method === "GET") {
+    const { searchParams } = new URL(request.url);
+    const [from, to] = [searchParams.get("from"), searchParams.get("to")];
+    if (!isDay(from) || !isDay(to) || from > to) return refuse(400, "Choose a first and last day.");
+    if (!name) return reply(await readMoney(db, from, to));
+    const sheet = await moneySheet(db, name, from, to);
+    return sheet === null ? refuse(404, "Not found.") : new Response(sheet, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${name}-${from}-to-${to}.csv"`, "Cache-Control": "no-store" } });
+  }
   // The rest take small JSON.
   const given = async () => {
     const read: unknown = await request.json().catch(() => null);
     return (typeof read === "object" && read !== null && !Array.isArray(read) ? read : {}) as Record<string, unknown>;
   };
   const answer = (problem: string | null) => (problem ? refuse(400, problem) : reply({ saved: true }));
+  if (area === "money" && method === "POST") {
+    if (name === "bought") return answer(await addBought(db, await given(), person.email));
+    if (name === "count") return answer(await addCount(db, await given(), person.email));
+    if (name === "sale") return answer(await addSale(db, await given(), person.email));
+    if (name === "expense") return answer(await addExpense(db, await given(), person.email));
+    if (name === "repaid") return answer(await setRepaid(db, await given()));
+    if (name === "undo") return answer(await undo(db, await given()));
+  }
   if (area === "festivals" && !name && method === "GET") return reply(await allFestivals(db));
   if (area === "festivals" && name && method === "PUT") return answer(await saveFestival(db, name, await given()));
   if (area === "festivals" && name && method === "DELETE") return removeFestival(db, name).then(() => reply({ deleted: true }));

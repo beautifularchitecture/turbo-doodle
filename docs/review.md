@@ -54,6 +54,7 @@ npm run build
 - [ ] A festival page has real pieces and photos, and its last day to order is one we can keep
 - [ ] No honest review was hidden, and nobody was paid or asked to write only a good one
 - [ ] A discount code's full terms are given wherever it is shared, and the old price was a real one
+- [ ] The example in [money.md](money.md#an-example) still gives $70, and a stall sale lowers the number in the shop
 - [ ] An order with a code and a gift card adds up on the cart, the invoice, the emails and Stripe
 
 ## AI stylist

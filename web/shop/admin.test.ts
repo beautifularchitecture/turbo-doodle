@@ -14,7 +14,8 @@ const admin = async (settings = {}) => {
 };
 const ALL: [string, string][] = [["GET", "products"], ["PUT", "products/x"], ["DELETE", "products/x"], ["POST", "import"], ["GET", "export"], ["POST", "publish"], ["PUT", "photos/x.jpg"], ["GET", "photos/x.jpg"], ["GET", "orders"], ["PUT", "orders/X"], ["POST", "orders/X/refund"], ["GET", "messages"], ["PUT", "messages/1"], ["DELETE", "messages/1"],
   ["GET", "festivals"], ["PUT", "festivals/x"], ["DELETE", "festivals/x"], ["GET", "reviews"], ["PUT", "reviews/1"], ["GET", "offers"], ["PUT", "discounts/X"], ["DELETE", "discounts/X"],
-  ["POST", "gift-cards"], ["POST", "gift-cards/X/new-code"], ["POST", "gift-cards/X/cancel"], ["POST", "gift-cards/X/refund"]];
+  ["POST", "gift-cards"], ["POST", "gift-cards/X/new-code"], ["POST", "gift-cards/X/cancel"], ["POST", "gift-cards/X/refund"],
+  ["GET", "money"], ["GET", "money/sales"], ["POST", "money/bought"], ["POST", "money/count"], ["POST", "money/sale"], ["POST", "money/expense"], ["POST", "money/repaid"], ["POST", "money/undo"], ["PUT", "receipts/X"], ["GET", "receipts/X"]];
 
 test("only the people on the list can use the admin page", async () => {
   const { shop, boss } = await admin();

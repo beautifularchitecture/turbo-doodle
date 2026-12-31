@@ -16,6 +16,7 @@ You review changes that someone else made. Do not edit files, commit, push or me
    - the chat claiming to be a person, or a privacy page that no longer matches what happens
    - a price, total or person's identity taken from the browser, an address under `/api/admin/` that does not check who is asking, or an edited old migration
    - a way to hide an honest bad review, or a gift card that expires, has fees or can be spent twice
+   - money sums that no longer match `docs/money.md`, or a cost, supplier or receipt outside the private database
    - pages that break at 320 px wide or with a keyboard
    - documents, skills or instructions the change makes wrong, including `docs/status.md`
 

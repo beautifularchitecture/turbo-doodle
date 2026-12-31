@@ -736,6 +736,50 @@ body:has(.admin, .sample-payment) .stylist-button { display: none; }
 .admin-messages [data-done] { opacity: 0.7; }
 .admin-message-text { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .admin-messages .admin-save { position: static; margin: 0; padding: 8px 0 0; background: none; }
+.money { max-width: 980px; }
+.money h2 { margin-top: 36px; }
+.money select.pill { width: 100%; min-height: 50px; }
+.money-help { margin-bottom: 24px; border-bottom: 1px solid var(--hairline); }
+.money-help :is(p, dl, ol) { max-width: 68ch; }
+.money-help ol { padding-left: 20px; }
+.money-help li { margin-top: 8px; }
+.money-help h3 { margin: 20px 0 6px; font-size: 1.25rem; }
+.money-help dt { margin-top: 12px; }
+.money-help dt, .money-help strong, .money strong { font-weight: 500; }
+.money-help dd { margin: 2px 0 0; }
+.money-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; max-width: 640px; margin-top: 14px; }
+.money .admin-form { margin-top: 14px; }
+.money .admin-form > .small { margin-bottom: 16px; }
+/* Stays in view, wherever the button was. */
+.money-says { position: sticky; z-index: 3; bottom: 20px; width: fit-content; max-width: 100%; }
+.money:has(.money-shelf ~ .admin-save) .money-says { bottom: 90px; }
+.money .admin-tools { margin-top: 14px; }
+@media (max-width: 359px) { .money-dates { grid-template-columns: 1fr !important; } }
+.money-says > :not(:empty) { margin-bottom: 8px; box-shadow: 0 8px 24px rgb(35 33 28 / 0.16); padding: 12px 18px; border: 1px solid currentColor; border-radius: 14px; background: var(--white); }
+.money-warn { margin: 12px 0 16px; padding: 12px 18px; border-left: 2px solid var(--brass); background: var(--white); }
+.money-sum { width: 100%; max-width: 620px; margin: 16px 0 10px; border-collapse: collapse; }
+.money-sum :is(th, td) { padding: 12px 0; border-bottom: 1px solid var(--hairline); font-weight: 400; text-align: left; }
+.money-sum td, .money-now dd { font-variant-numeric: lining-nums tabular-nums; text-align: right; white-space: nowrap; }
+.money-sum tfoot :is(th, td) { border-bottom: 2px solid var(--brass); font-size: 1.25rem; font-weight: 500; }
+.money-now { max-width: 620px; margin: 12px 0; }
+.money-now > div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.money-now dd { margin: 0; font-weight: 500; }
+.money-files { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 10px; }
+.money-files a, .money-row .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.money-line { display: grid; grid-template-columns: minmax(0, 3fr) minmax(70px, 1fr) minmax(100px, 1fr) auto; align-items: center; gap: 0 16px; margin: 0; padding: 0; border: 0; }
+.money-line > .text-link { justify-self: start; }
+.money-total { margin: 14px 0 16px; font-size: 1.125rem; }
+.money-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+.money-row > div:first-child { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.money-row > div:last-child:not(:first-child) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.money :is(.money-row, .money-shelf) .small { display: block; }
+.money-add { position: relative; cursor: pointer; }
+.money-add input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.money-add:has(:focus-visible) { outline: 2px solid var(--ink); }
+.money-shelf li { display: grid; grid-template-columns: 1fr 110px; align-items: center; gap: 8px 20px; padding: 10px 0; }
+.money-shelf input { width: 100%; }
+.money-off { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; grid-column: 1 / -1; color: var(--problem); }
+.money .money-off select { width: auto; }
 .admin-new { margin-top: 14px; }
 .admin-list .admin-plain { grid-template-columns: 1fr auto; min-height: 60px; }
 .admin-banner { display: block; width: min(420px, 100%); margin: 12px 0; border-radius: 14px; }
@@ -776,6 +820,13 @@ body:has(.admin, .sample-payment) .stylist-button { display: none; }
 .admin-orders details p { margin-bottom: 14px; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .admin-orders summary { grid-template-columns: 1fr auto; }
+  .admin-tabs { gap: 8px; }
+  .admin-tabs .pill { padding-inline: 14px; }
+  .money-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+  .money-dates .field:first-child { grid-column: 1 / -1; }
+  .money-dates input { padding-inline: 12px !important; }
+  .money-line { grid-template-columns: 1fr 1fr; padding-bottom: 8px; }
+  .money-line .field:first-of-type { grid-column: 1 / -1; }
 }
 
 /* Printing an invoice */

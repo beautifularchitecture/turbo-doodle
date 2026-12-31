@@ -16,6 +16,7 @@ Read `docs/accounts-and-orders.md` and `.github/instructions/shop.instructions.m
 | Reviews | `web/shop/reviews.ts`, and the rules in `web/lib/review.ts`. Never add a way to hide a review for being unhappy |
 | Festival pages | `web/shop/festivals.ts` |
 | Stock counts | `web/shop/stock.ts` |
+| Money: costs, stall sales, stocktake, profit | `web/shop/money.ts` and `web/lib/money.ts`, the page in `web/components/AdminMoney.tsx`, and its help in `web/components/MoneyHelp.tsx`. Never erase a record, and keep one set of stock numbers. If a sum changes, change the help and `docs/money.md` too |
 | Emails | `web/shop/email.ts` |
 | Invoice | `web/components/Invoice.tsx`. It must not say "Tax invoice" while we are not registered for GST |
 | Sign-in | `web/shop/auth.ts`, and the page in `web/components/SignIn.tsx`. The name in the menu is in `web/components/Header.tsx` |
