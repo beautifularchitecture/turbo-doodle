@@ -29,6 +29,7 @@ Both read the rules in this repository by themselves. Say what you want in plain
 | "Pick up where the last one stopped" | `.github/skills/pick-up-work` |
 | "How do I add a piece on the admin page?" | `.github/skills/use-admin` |
 | "Change checkout", "save one more detail", "change the payment company" | `.github/skills/change-shop` |
+| "Change the delivery price", "rename the shop" | `.github/skills/change-settings` |
 | "Update the README screenshots" | `.github/skills/update-screenshots` |
 | "Update the website packages" | `.github/skills/update-packages` |
 | A second opinion: choose the **website-reviewer** agent | `.github/agents/website-reviewer.agent.md` |

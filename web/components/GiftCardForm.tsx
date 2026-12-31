@@ -42,7 +42,7 @@ export function GiftCardForm() {
     }
   }
   const card = (
-    <div className="gift-card" role="img" aria-label={`A red and gold Akriti gift card for ${amount(cents)}`}>
+    <div className="gift-card" role="img" aria-label={`A red and gold ${site.name} gift card for ${amount(cents)}`}>
       <p className="logo"><Image src={feather} alt="" className="logo-feather" loading="eager" /><span>{site.name}</span></p>
       <p className="gift-card-amount">{amount(cents)}</p>
       <p>Gift card</p>

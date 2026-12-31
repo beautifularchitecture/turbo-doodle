@@ -3,7 +3,7 @@ import { catalogue } from "../generated/catalogue.ts";
 import { openDatabase, type ShopEnv } from "../shop/env.ts";
 import { handleShop } from "../shop/handle.ts";
 import { withLiveStock } from "../shop/stock.ts";
-import { handleChat } from "./chat.ts";
+import { handleChat, withNames } from "./chat.ts";
 import instructions from "./instructions.txt";
 import { workersAi, type WorkersAi } from "./model.ts";
 
@@ -28,7 +28,7 @@ const worker = {
     }
     return handleChat(request, {
       model: workersAi(env.AI, env.STYLIST_MODEL),
-      instructions,
+      instructions: withNames(instructions),
       // The chat still works if the database does not.
       catalogue: env.DB ? await withLiveStock(openDatabase(env), catalogue).catch(() => catalogue) : catalogue,
       allowed: async (key) => (await env.CHAT_LIMIT.limit({ key })).success,

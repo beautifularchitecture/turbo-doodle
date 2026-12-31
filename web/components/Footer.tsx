@@ -13,7 +13,7 @@ export function Footer() {
           <Image src={logo} alt="" className="footer-logo" />
           <div>
             <div className="footer-name"><span>{site.name}</span></div>
-            <p>Sydney, Australia</p>
+            <p>{site.city}</p>
           </div>
         </div>
         <div className="footer-links">

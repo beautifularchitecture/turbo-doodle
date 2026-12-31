@@ -6,17 +6,18 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { site } from "../lib/site.ts";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const sharp = require("sharp");
 
-const LIVE = "https://akriti.thebeautifularchitecture.workers.dev";
+const LIVE = site.address;
 const SITE = "http://localhost:8799";
 const folder = fileURLToPath(new URL("../../docs/images/website/", import.meta.url));
 const web = fileURLToPath(new URL("..", import.meta.url));
 const [tool, ...first] = (process.env.WRANGLER ?? "npx --yes wrangler@4").split(" ");
-const store = mkdtempSync(join(tmpdir(), "akriti-pictures-"));
+const store = mkdtempSync(join(tmpdir(), "shop-pictures-"));
 const settings = ["-c", "wrangler.local.jsonc", "--persist-to", store];
 const environment = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" };
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));

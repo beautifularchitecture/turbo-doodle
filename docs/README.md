@@ -27,4 +27,4 @@ Problems and ideas found in step 6 go back to step 1.
 | [business/](business/) | [Business intent](business/business-intent.md), [costs and maths](business/business-model-maths.md), [setup](business/setup-abn-domain.md), [shipments](business/shipment-schedule.md) |
 | [images/](images/README.md) | Example photos and the logo |
 
-Design details: [website design guide](website-design-guide.md), [shop structure plan](shop-structure-plan.md), [accounts and orders](accounts-and-orders.md), [money](money.md) and [AI stylist](stylist.md).
+Design details: [website design guide](website-design-guide.md), [shop structure plan](shop-structure-plan.md), [accounts and orders](accounts-and-orders.md), [money](money.md), [settings](settings.md) and [AI stylist](stylist.md).

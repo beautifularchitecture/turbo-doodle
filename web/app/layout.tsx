@@ -15,7 +15,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
-  description: "Jewellery, clothing, festival wear and bags, chosen piece by piece for the days you want to remember.",
+  description: site.description,
   // Keep the unfinished site out of search results. Remove at launch.
   robots: { index: false, follow: false },
 };

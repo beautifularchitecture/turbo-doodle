@@ -1,15 +1,16 @@
 """Draws the shop name in each language for the homepage panel, and writes lib/shopNames.ts.
 
-Run it only to add, remove or respell a name. The website needs no extra fonts: each name is saved as a shape.
+Run it after changing `names` in lib/site.ts. The website needs no extra fonts: each name is saved as a shape.
 Every font is free to use commercially (SIL Open Font License).
 
     pip install fonttools brotli uharfbuzz skia-pathops
-    npm install --prefix FONTS @fontsource/cormorant-garamond @fontsource/noto-naskh-arabic \\
+    npm install --prefix FONTS @fontsource/cormorant-garamond @fontsource/amita @fontsource/noto-naskh-arabic \\
       @fontsource/noto-serif-{gurmukhi,tamil,bengali,gujarati,telugu,malayalam,sinhala}
     python scripts/shop-names.py FONTS
 """
 import io
 import json
+import subprocess
 import sys
 from itertools import groupby
 from pathlib import Path
@@ -21,19 +22,23 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-# Code, language, name, font package, parts of the font. Shown in this order, which the owner chose.
-NAMES = [
-    ("en", "English", "Ākṛti", "cormorant-garamond", "latin latin-ext"),
-    ("hi", "Hindi and Nepali", "आकृति", None, None),  # Drawn in Amita, in HangingEarring.tsx.
-    ("pa", "Punjabi", "ਆਕ੍ਰਿਤੀ", "noto-serif-gurmukhi", "gurmukhi"),
-    ("ta", "Tamil", "ஆகிருதி", "noto-serif-tamil", "tamil"),
-    ("ml", "Malayalam", "ആകൃതി", "noto-serif-malayalam", "malayalam"),
-    ("gu", "Gujarati", "આકૃતિ", "noto-serif-gujarati", "gujarati"),
-    ("te", "Telugu", "ఆకృతి", "noto-serif-telugu", "telugu"),
-    ("bn", "Bengali", "আকৃতি", "noto-serif-bengali", "bengali"),
-    ("si", "Sinhala", "ආකෘති", "noto-serif-sinhala", "sinhala"),
-    ("ar", "Arabic", "أكريتي", "noto-naskh-arabic", "arabic"),
-]
+# The names and their order are in lib/site.ts. Here: the font package for each language, and the parts of it to use.
+FONTS = {
+    "en": ("cormorant-garamond", "latin latin-ext"),
+    "hi": ("amita", "devanagari"),
+    "pa": ("noto-serif-gurmukhi", "gurmukhi"),
+    "ta": ("noto-serif-tamil", "tamil"),
+    "ml": ("noto-serif-malayalam", "malayalam"),
+    "gu": ("noto-serif-gujarati", "gujarati"),
+    "te": ("noto-serif-telugu", "telugu"),
+    "bn": ("noto-serif-bengali", "bengali"),
+    "si": ("noto-serif-sinhala", "sinhala"),
+    "ar": ("noto-naskh-arabic", "arabic"),
+}
+PLACED_BY_HAND = "आकृति"  # This one is in HangingEarring.tsx, so it is not drawn here.
+WEB = Path(__file__).parent.parent
+READ = "import('./lib/site.ts').then(({ site }) => console.log(JSON.stringify(site.names)))"
+NAMES = json.loads(subprocess.run(["node", "--no-warnings", "--experimental-strip-types", "-e", READ], cwd=WEB, check=True, capture_output=True, encoding="utf-8").stdout)
 PANEL = 1.78  # Width over height, as .mirror in globals.css.
 MAX_WIDTH, MAX_HEIGHT = 0.88, 0.62  # The most of the panel a name can fill.
 
@@ -71,13 +76,13 @@ def draw(text: str, files: list[Path]) -> str:
 
 fonts = Path(sys.argv[1]) / "node_modules/@fontsource"
 lines = [
-    "// Made by scripts/shop-names.py. Change the names there, not here.",
+    "// Made by scripts/shop-names.py. Change the names in site.ts, not here.",
     "/** The shop name in each language, as a shape in a box from 0 to 1. Hindi has no shape here: it uses the one in HangingEarring.tsx. */",
     "export const shopNames: { lang: string; language: string; name: string; path?: string }[] = [",
 ]
-for lang, language, name, package, parts in NAMES:
-    entry = {"lang": lang, "language": language, "name": name}
-    if package:
-        entry["path"] = draw(name, [fonts / package / "files" / f"{package}-{part}-700-normal.woff2" for part in parts.split()])
+for entry in NAMES:
+    if entry["name"] != PLACED_BY_HAND:
+        package, parts = FONTS[entry["lang"]]
+        entry["path"] = draw(entry["name"], [fonts / package / "files" / f"{package}-{part}-700-normal.woff2" for part in parts.split()])
     lines.append("  { " + ", ".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in entry.items()) + " },")
-(Path(__file__).parent.parent / "lib/shopNames.ts").write_text("\n".join([*lines, "];", ""]), encoding="utf-8")
+(WEB / "lib/shopNames.ts").write_text("\n".join([*lines, "];", ""]), encoding="utf-8")

@@ -4,11 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import figure from "@/images/akriti-full.webp";
-import portrait from "@/images/akriti-portrait.webp";
+import figure from "@/images/stylist-full.webp";
+import portrait from "@/images/stylist-portrait.webp";
 import { addToBag } from "@/lib/bag";
 import { formatPrice, getProduct, type Product } from "@/lib/products";
 import { useStock } from "@/lib/stock";
+import { site } from "@/lib/site";
 
 type Line = { from: "visitor" | "stylist"; text: string; pieces?: string[] };
 
@@ -173,7 +174,7 @@ export function Stylist() {
         <Image src={figure} alt="" className="stylist-figure" />
         <Image src={portrait} alt="" className="stylist-face" />
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z" /></svg>
-        <span>Talk to Akriti</span>
+        <span>Talk to {site.stylistName}</span>
       </button>
       <dialog
         ref={dialog}
@@ -187,7 +188,7 @@ export function Stylist() {
       >
         <div className="stylist-top">
           <Image src={portrait} alt="" />
-          <h2 id="stylist-title">Akriti</h2>
+          <h2 id="stylist-title">{site.stylistName}</h2>
           <button type="button" onClick={() => dialog.current?.close()}>Close</button>
         </div>
         <div className="stylist-log" ref={log} role="log" aria-label="Chat" tabIndex={0}>
@@ -200,7 +201,7 @@ export function Stylist() {
           {lines.map((line, i) => (
             <div key={i} className="stylist-turn" data-from={line.from}>
               <p className="stylist-line" data-from={line.from}>
-                <span className="visually-hidden">{line.from === "visitor" ? "You: " : "Akriti: "}</span>{line.text}
+                <span className="visually-hidden">{line.from === "visitor" ? "You: " : `${site.stylistName}: `}</span>{line.text}
               </p>
               {line.pieces && <Pieces slugs={line.pieces} onOpen={() => isPhone() && dialog.current?.close()} />}
             </div>
@@ -216,13 +217,13 @@ export function Stylist() {
         <form className="stylist-form" onSubmit={submit}>
           <label className="visually-hidden" htmlFor="stylist-text">Your message</label>
           <textarea
-            id="stylist-text" ref={input} rows={2} maxLength={MAX_LENGTH} value={text} placeholder="Write to Akriti"
+            id="stylist-text" ref={input} rows={2} maxLength={MAX_LENGTH} value={text} placeholder={`Write to ${site.stylistName}`}
             onChange={(e) => setText(e.target.value)} onKeyDown={keys}
           />
           <button type="submit" className="button" aria-disabled={busy || !text.trim()}>Send</button>
         </form>
         <p className="stylist-note">
-          Akriti is an AI and can make mistakes. We do not store your chat.{" "}
+          {site.stylistName} is an AI and can make mistakes. We do not store your chat.{" "}
           <Link href="/privacy/#stylist" onClick={() => isPhone() && dialog.current?.close()}>Privacy</Link>
           {lines.length > 0 && <button type="button" onClick={clear}>Clear chat</button>}
         </p>
