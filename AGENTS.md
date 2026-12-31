@@ -19,7 +19,7 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - `docs/shop-structure-plan.md`: collections, types, tags and search for the website shop. The working list is `web/lib/taxonomy.ts`.
 - `docs/stylist.md`: the AI stylist chat: phases, technology, safeguards and the feeling tags. The working tag list is `web/lib/feelings.ts`; keep the two in step. The copy rules below also apply to `web/stylist/instructions.txt` and the chat's replies.
 - `docs/accounts-and-orders.md`: accounts, orders, invoices, payment and the admin page, and how to turn each on. The code is in `web/shop/`.
-- `web/data/products.csv`: the shop's product sheet, used until the admin page is turned on; see `web/data/README.md`. It is public, so never add costs, suppliers or customer details.
+- `web/data/products.csv`: the shop's product sheet, used until the website is built from the admin page; see `web/data/README.md`. It is public, so never add costs, suppliers or customer details.
 - `web/`: run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build` after changes. Customer-facing copy rules below apply here too.
 - `docs/images/<product>/<type>/`: Pexels example photos, listed in `docs/images/sources.csv`. Not our stock. Read `docs/images/README.md` before using one.
 - `docs/images/brand/`: the Akriti logo supplied by the owner. The website versions are `web/images/logo*.webp`, `web/app/icon.png` and `web/app/apple-icon.png`.

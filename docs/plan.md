@@ -34,7 +34,7 @@
 | Fill in the [product sheet](../web/data/README.md): names, prices, sizes and materials | Sellers | [ ] |
 | Rewrite the product stories to match the real items; see [writing the story](../web/data/README.md) | Owner, Claude | [ ] |
 | Get quotes for boxes made to the 3D designs in `web/images/box-*.webp`, add the cost to each item, and photograph the real ones. Replace or remove the designs before selling | Owner, sellers | [ ] |
-| Turn on the [admin page](accounts-and-orders.md#turning-it-on) | Owner | [ ] |
+| Finish the [admin page](accounts-and-orders.md#turning-it-on): Cloudflare Access, then steps 4 to 8 so "Publish" updates the shop | Owner | [ ] |
 | Connect the database | Owner | [x] |
 | Choose "Publish app" in Google, so everyone can sign in; see [the steps](accounts-and-orders.md#google-sign-in) | Owner | [ ] |
 | Delete the unused `AUTH_SECRET` from the **build** variables in Cloudflare. Keep the one under "Runtime variables and secrets" | Owner | [ ] |
@@ -45,7 +45,7 @@
 | Try the stylist with real questions, and check its daily use and the plan in the Cloudflare dashboard | Owner | [ ] |
 | Send a test order as a guest and signed in, then open orders | Claude, owner | [ ] |
 | Replace example products and photos in the sheet | Owner, sellers | [ ] |
-| Set up the first festival page, for Vishu, with real pieces by early March 2027 | Owner | [ ] |
+| Put real pieces on the Vishu page by early March 2027. The page itself is live | Owner | [ ] |
 | Raise the smallest type page to 4 products | Claude | [ ] |
 | Ask a fluent reader to check the shop name in each language on the homepage panel | Owner | [ ] |
 | Test in Safari and on real phones | Owner, sellers | [ ] |

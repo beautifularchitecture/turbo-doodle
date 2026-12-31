@@ -88,7 +88,7 @@ Decision: go ahead / not now / no
 - **Why:** the owner asked for it. A form is easier and safer than a spreadsheet, and stock and orders can then work together.
 - **Limits:** only named people can open it. The same checks as today: a mistake must not reach the live site. No costs or supplier details, unless we decide that separately. The shop stays fast.
 - **How we will know:** a seller adds a real product with photos from a phone, and it goes live without touching a file.
-- **Decision:** go ahead. Built, and closed until the database is connected. A spreadsheet can still be uploaded to add many pieces at once. See [the admin page](accounts-and-orders.md#9-the-admin-page).
+- **Decision:** go ahead. Built and open. A spreadsheet can still be uploaded to add many pieces at once. See [the admin page](accounts-and-orders.md#9-the-admin-page).
 
 ### Festival pages, reviews, discount codes and gift cards
 
@@ -161,4 +161,4 @@ Decision: go ahead / not now / no
 - **Why:** the owner and sellers look after the range. An admin page for products is more than a small range needs.
 - **Limits:** no monthly cost. No costs, suppliers or customer details in the sheet. Mistakes must not reach the live site.
 - **How we will know:** a seller fills in a real product, and it goes live with no code changes.
-- **Decision:** live since 27 December 2026, until the admin page above is turned on. Google Sheets and Drive can be connected later. See the [product sheet guide](../web/data/README.md).
+- **Decision:** live since 27 December 2026, until the website is built from the admin page above. Google Sheets and Drive can be connected later. See the [product sheet guide](../web/data/README.md).

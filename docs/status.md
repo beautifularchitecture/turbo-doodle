@@ -10,6 +10,9 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 - A sample payment page, opened from the cart. It takes no card and no order, and goes away by itself when orders open
 - Akriti, the AI stylist, phases 1 and 2: she suggests pieces, and each can go in the cart from the chat
 - Accounts, with Google sign-in. Until "Publish app" is chosen in Google, only the listed test users can get in
+- The admin page, for the people on the private list
+- Contact and group order forms. Messages wait under "Messages" on the admin page; no email announces them yet
+- The first festival page, Vishu, set by the owner to show until 15 April 2027
 - "Save for later" and the Saved pieces page
 
 ## Built, but closed
@@ -17,15 +20,13 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 | Part | Opens when | Steps |
 |---|---|---|
 | Sign-in by emailed link | Email sending is set up | [Turning it on](accounts-and-orders.md#email-links-and-invoices) |
-| Admin page | The list of people is saved | [Admin steps](accounts-and-orders.md#turning-it-on) |
-| Contact and group order forms | The admin page is on | Nothing more to do |
-| Festival pages | The admin page is on | "Festivals" on the admin page |
+| Building the shop from the admin page | Steps 4 to 7 are done. Ask the owner: we cannot see this from here | [Admin steps](accounts-and-orders.md#turning-it-on) |
 | Orders, invoices, stock numbers, "on its way" emails, discount codes, reviews and using gift cards | ABN, email sending, real products and policies are ready | [Turning it on](accounts-and-orders.md#orders) |
 | Online payment, and buying gift cards | Orders are open, with a Stripe account and a delivery price | [Turning it on](accounts-and-orders.md#online-payment) |
 
 ## In progress
 
-The database is connected and its tables are made. Google sign-in is connected; the owner still needs to [publish it](accounts-and-orders.md#google-sign-in), if that is not done. Connecting Stripe is left for later. No code is half done. When you stop part way, write here: the branch, what works, what does not, and the next step.
+The database is connected and its tables are made. Google sign-in is connected; the owner still needs to [publish it](accounts-and-orders.md#google-sign-in), if that is not done. Connecting Stripe is left for later. Until the owner says steps 4 to 7 of the admin page are done, assume products still come from `web/data/products.csv`, and ask before changing one. No code is half done. When you stop part way, write here: the branch, what works, what does not, and the next step.
 
 ## Next
 

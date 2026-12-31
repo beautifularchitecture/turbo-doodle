@@ -1,90 +1,67 @@
 # Akriti website
 
-A small Next.js shop for jewellery, clothing, festival wear, T-shirts and bags in Sydney. `AGENTS.md` is the main rules file. If another instructions file differs, follow `AGENTS.md`.
+A small Next.js shop for jewellery, clothing, festival wear, T-shirts and bags in Sydney. `AGENTS.md` is the main list of rules. If this file differs from it, follow `AGENTS.md`.
 
-## Start here
+## Start and finish
 
-- Read `AGENTS.md`, `docs/status.md` and `docs/README.md` before a large or handoff-sensitive change.
-- Read the matching file under `.github/instructions/` before editing a file in `web/`, `docs/`, or product data.
-- Read the matching ready-made task under `.github/skills/` before a named job such as adding a product, changing the shop or stylist, updating screenshots, or checking a pull request.
-- `CLAUDE.md` points at the shared rules in `AGENTS.md`; Copilot and Claude use the same handoff state in `docs/status.md`.
-- Use Node.js 22 or later.
+- Read `docs/status.md` and `AGENTS.md` before you start. Update `docs/status.md` before you stop, so Claude or a person can take over.
+- Read the file in `.github/instructions/` that matches the files you change.
+- Before a job that `.github/skills/` covers, such as adding a product or checking a pull request, read its `SKILL.md`.
+- `CLAUDE.md` only points to `AGENTS.md`. Copilot and Claude share the same rules and status page.
 
-## Big picture
+## Where things are
 
-- `web/` is a Next.js 16, React 19 and TypeScript site. `next.config.ts` enables a static export in `out/`; most pages are plain generated files.
-- `web/stylist/worker.ts` is the only Cloudflare Worker entry point. It serves `/api/*` and otherwise passes assets to the static export.
-- The shop, accounts, stock, orders, offers, reviews, festivals and admin API are in `web/shop/`. `web/shop/handle.ts` routes and gates `/api/` requests; `web/shop/env.ts` decides which features are open from Cloudflare settings.
-- `web/stylist/` handles the AI stylist. `worker.ts` combines it with the shop API, `chat.ts` enforces chat rules, and `instructions.txt` controls its wording.
-- Product display data comes from `web/generated/`, produced from `web/data/products.csv` or a private Google Sheet by `web/scripts/products.ts`. Do not edit generated files by hand.
-- `web/lib/taxonomy.ts`, `web/lib/feelings.ts`, `web/lib/products.ts` and `docs/` are linked sources of truth for shop structure, chat feelings, product types and lifecycle documentation.
-- The visitor's bag uses the key `bag` in browser storage and is called "bag" in code even though the customer-facing UI says "cart".
-- Stripe is isolated in `web/shop/payment.ts`. Server-side price, stock and buyer checks remain authoritative; never trust browser totals.
-- Database changes belong in `web/shop/schema.ts` plus a newly generated file in `web/migrations/`. Never edit an old migration or touch the real database without approval.
+- `web/`: the website. Next.js static export, React and TypeScript, hosted on Cloudflare. See `web/README.md`.
+- `web/stylist/worker.ts`: the only server entry point. It answers `/api/*` and serves the built pages.
+- `web/shop/`: accounts, orders, stock, offers, reviews, festivals, payment and the admin page. `handle.ts` answers each request, and `env.ts` decides what is open. See `docs/accounts-and-orders.md`.
+- `web/stylist/`: the AI stylist. `chat.ts` holds her firm rules and `instructions.txt` her wording. See `docs/stylist.md`.
+- `web/generated/`: made by `web/scripts/products.ts` before every build. Never edit it.
+- `docs/`: the plan, design and business notes. Start at `docs/README.md`.
+- In the code the cart is called "bag". Customers always see "cart".
 
-## Build and checks
+## Where products come from
 
-Run web commands from `web/`. Use Node.js 22 or later.
+The build uses the first of these that is set up:
+
+1. The admin page's database, when `SHOP_ADDRESS` and `BUILD_KEY` are set in Cloudflare.
+2. A private Google Sheet.
+3. `web/data/products.csv`.
+
+Check `docs/status.md` before changing a product. Once the database is in use, editing the spreadsheet file changes nothing in the shop: follow the `use-admin` skill. Festivals, reviews, discount codes, gift cards and stock numbers are always in the database.
+
+## After changing `web/`
+
+Use Node.js 22 or later. Run these in `web/`, in this order. All must pass.
 
 ```bash
 npm ci
-npm run dev
-npm run products
 npm test
 npm run lint
 npm run build
 npm run typecheck
-npm run preview
-npm run shop
-npm run migration
 ```
 
-- `npm ci` restores the locked dependencies.
-- `npm run dev` starts the Next.js preview. Predev checks the product sheet.
-- `npm run products` validates and generates product data.
-- `npm test` runs all tests in `scripts/*.test.ts`, `stylist/*.test.ts` and `shop/*.test.ts`.
-- Run one test file with `node --no-warnings --experimental-strip-types --test scripts/products.test.ts`, changing the path for another file.
-- Run one named test with `node --no-warnings --experimental-strip-types --test --test-name-pattern="the test name" scripts/products.test.ts`.
-- `npm run lint` runs ESLint across the project.
-- `npm run build` runs the product check before creating the static export in `out/`.
-- `npm run typecheck` generates Next.js route types, then runs `tsc --noEmit`.
-- `npm run preview` serves the static export locally.
-- `npm run shop` applies local migrations and serves the whole shop with its local database and pretend emails.
-- `npm run migration` creates a new SQLite migration after a `shop/schema.ts` change.
+| Also useful | What it does |
+|---|---|
+| `npm run dev` | Shows the pages while you work |
+| `npm run preview` | Shows the built pages, without the server |
+| `npm run shop` | Runs the whole shop with a local database and pretend emails. Build first |
+| `npm run migration -- --name what-changed` | Makes a new database step after changing `web/shop/schema.ts` |
+| `node --no-warnings --experimental-strip-types --test shop/stock.test.ts` | Runs one test file |
 
-After changing `web/`, run in this order: `npm ci`, `npm test`, `npm run lint`, `npm run build`, `npm run typecheck`. Product generation is also a precheck for build and typecheck. For a visible change, inspect it at 320, 390 and 1280 px wide; use `npm run shop` for accounts, orders or admin work.
-
-## Repository conventions
-
-- Keep customer-facing copy in Australian English, with A$, metric units and short plain sentences.
-- Do not use "India" or "Indian" on the website. Origin labels for goods must remain truthful where applicable.
-- Do not invent unresolved bracketed fields, prices, stock numbers, materials, suppliers or customer details.
-- Do not make unproven claims such as hypoallergenic, waterproof, tarnish-proof, handmade or real gold/silver. Use cautious wording such as "can" or "helps to" only where supported.
-- Keep accessibility and the existing visual system: visible keyboard focus, at least 44 by 44 px controls, reduced-motion support, no sideways scrolling at 320 px, and variables from `web/app/globals.css`.
-- Keep the shop calm: one main gold button per view, no pop-ups and no fake urgency.
-- Keep taxonomies and generated files in sync with their documentation. `web/lib/feelings.ts` must match `docs/stylist.md`.
-- Keep AI chat safeguards in `web/stylist/chat.ts`, not only in prompts. Suggestions must come from real catalogue search results.
-- Keep feature settings behind `whatIsOpen` in `web/shop/env.ts`. Closed features must stay closed when their required settings are absent.
-- `npm test` also checks links and the documentation of pages, settings, admin tabs and payment events. Update the relevant docs with code changes.
-
-## Working and handoff
-
-- Work on a branch. Read `docs/status.md` before starting and update it before stopping. Add the branch, what works, what remains, and the next step under "In progress" when work is unfinished.
-- Merging to `main` changes the live site. Do not merge without the owner's approval.
-- Update `docs/spec.md`, `docs/accounts-and-orders.md`, the matching `.github/skills/` entry and the privacy page when a feature makes those documents wrong or saves new customer data.
-- Never commit keys, supplier details, costs, customer details or personal details. Cloudflare secrets belong in the deployment environment.
-- Use `docs/review.md` before a merge and `.github/skills/check-website/SKILL.md` for the release checklist.
-- A small change needs only the documents it makes incorrect. A large change follows the lifecycle in `docs/README.md` from intent to maintain.
+For a visible change, also look at it at 320, 390 and 1280 px wide.
 
 ## Always
 
-- Merging to `main` changes the live site. Use a branch and a pull request, and never merge without the owner's approval.
+- Merging to `main` changes the live site. Use a branch and a pull request, wait for its "check" to pass, and never merge or push to `main` without the owner's approval.
 - The repository is public: no keys, suppliers, costs, customer details or personal details of the people behind the business.
 - Never edit an old file in `web/migrations/`, or touch the real database without the owner's approval.
+- Never trust the browser for a price, a total, stock or who someone is. Stripe is mentioned only in `web/shop/payment.ts`.
 - Use Australian English, A$ and metric units, in short plain sentences.
 - Text in [square brackets] is not decided yet. Do not invent it.
 - Do not use the words "India" or "Indian" on the website.
 - Make no unproven claims, such as hypoallergenic, waterproof, tarnish-proof, handmade or real gold. Say a piece "can" or "helps to" do something, never that it will.
 - Nothing may limit Australian Consumer Law rights.
 - Keep the design calm: one main gold button in each view, no pop-ups, no fake urgency.
+- Every control needs a name, visible keyboard focus and a touch area of at least 44 by 44 px. Nothing scrolls sideways at 320 px.
 - Update the documents in the same pull request as the feature: `docs/spec.md`, `docs/accounts-and-orders.md`, the matching skill, agent or instructions in `.github/`, and the privacy page if anything new is saved. `npm test` fails if a page, setting, admin tab or payment event is not written up, or if these files name a file or command that no longer exists.
