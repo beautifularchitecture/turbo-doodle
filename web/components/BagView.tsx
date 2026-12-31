@@ -38,7 +38,7 @@ export function BagView() {
   const due = total - offer.discountCents + (shop?.deliveryCents ?? 0) - offer.giftCents;
   const mixed = new Set(lines.map((line) => line.product.stock)).size > 1;
 
-  if (sample) return <SamplePayment total={priced ? formatPrice(total) : "[total]"} onBack={() => setSample(false)} />;
+  if (sample) return <SamplePayment total={priced ? formatPrice(total) : "[total]"} done="This is where we would confirm your order." back="Back to your cart" onBack={() => setSample(false)} />;
 
   return (
     <>

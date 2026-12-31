@@ -233,7 +233,7 @@ Shop
 Product (one page for each item)
 Group orders
 Festival (one page for each, only between its dates)
-Gift cards (once online payment is open)
+Gift cards
 Care guide (one page for everything)
 About
 Help
@@ -250,11 +250,13 @@ Stylist chat (on every page)
 
 **Menu bar:** Shop, Group orders, Care guide, About, Search, Cart. Shop opens a panel of collections and types; Search opens a panel with suggestions. On phones the four page links sit on a second line, so no menu button is needed, and Search shows as an icon.
 
-**Footer:** full logo, collections, any festival showing now, gift cards when they are on sale, delivery, returns, saved pieces, care guide, contact, privacy and ABN.
+**Footer:** full logo, collections, any festival showing now, gift cards, delivery, returns, saved pieces, care guide, contact, privacy and ABN.
 
 **Festival band:** while a festival is showing, the homepage has one photo and one gold button on the velvet, between the top and the collections. No countdowns.
 
 **Reviews:** white cards under the product story, with thin brass stars. Show the average and the number of reviews in words. Nothing shows without a review.
+
+**Gift card:** the page shows a red velvet card with the feather, the name and the chosen amount in gold.
 
 **Codes:** the cart keeps "Discount code or gift card" folded away, so people without one do not feel they are missing out.
 

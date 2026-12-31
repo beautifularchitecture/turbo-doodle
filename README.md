@@ -33,6 +33,7 @@ Orders are not open on the live website yet. These pictures come from a test cop
 | ![A cart with two pairs of earrings and a total](docs/images/website/cart.webp)<br>**Cart**, with a box for a discount code or gift card | ![An account page with two orders and saved delivery details](docs/images/website/account.webp)<br>**Account**, with orders and delivery details |
 | ![An invoice for two kinds of earrings](docs/images/website/invoice.webp)<br>**Invoice**, to print or save | ![A five-star example review on a product page](docs/images/website/reviews.webp)<br>**Reviews**, only from people who bought the piece |
 | ![The Vishu page with its chosen pieces](docs/images/website/festival.webp)<br>**A festival page** and its pieces | ![The contact form on the Help page](docs/images/website/help.webp)<br>**Help and contact** |
+| [![A red and gold gift card with a choice of three amounts](docs/images/website/gift-cards.webp)](https://akriti.thebeautifularchitecture.workers.dev/gift-cards/)<br>**[Gift cards](https://akriti.thebeautifularchitecture.workers.dev/gift-cards/)**, with a sample payment until they go on sale |  |
 
 ### Running the shop
 
@@ -63,7 +64,8 @@ Stock, sales, costs and profit in plain words. [How to use it](docs/money.md).
 - Akriti, an AI stylist: tell her how you want to look or feel, and she suggests pieces you can add to your cart. She is not a real person, and we do not store the chat
 - Accounts with Google sign-in, contact and group order forms, and a private admin page with stock, sales, costs and profit
 - Sign-in by emailed link, guest checkout, invoices, stock numbers, and card payment are built. They stay closed until the business is ready
-- Festival pages, customer reviews, discount codes and gift cards are built too, and appear when there is something to show
+- A festival page for Vishu, and a gift card page with a sample payment
+- Buying and using gift cards, discount codes and customer reviews are built too, and open with orders and payment
 - A care guide and a page for group orders
 
 ## What is in this repository
