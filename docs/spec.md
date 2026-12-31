@@ -16,10 +16,10 @@
 | Festival, `/festival/` | One page for each festival, shown only between its dates. None is set up yet |
 | Gift cards, `/gift-cards/` | Buy a gift card online. Built but closed |
 | Account, `/account/` | Sign in with Google or an emailed link, see past orders and invoices, review pieces they were sent, and save delivery details. Open with Google; the emailed link is built but closed |
-| Group orders, `/group-orders/` | Explains the steps and what to send us. Its form is built but closed, and the contact details are still in [brackets] |
-| Admin, `/admin/` | Private. Where we run the shop. Built but closed |
+| Group orders, `/group-orders/` | Explains the steps and what to send us. Its form is open, and the contact details are still in [brackets] |
+| Admin, `/admin/` | Private. Where we run the shop. Open to the people on the list |
 | AI stylist | A chat on every page that suggests our pieces by feeling, occasion, colour and price. See [stylist.md](stylist.md) |
-| Care guide `/care/`, Help `/help/`, About `/about/`, Privacy `/privacy/` | Care, delivery, returns, contact (with a form that is built but closed), who we are, how we check each piece, and what happens to information people type |
+| Care guide `/care/`, Help `/help/`, About `/about/`, Privacy `/privacy/` | Care, delivery, returns, contact (with a form), who we are, how we check each piece, and what happens to information people type |
 
 Products are examples with made-up prices and details. The shop and product pages say so, until "Example" is set to No in the product sheet. **Orders are closed**, so nothing can be bought yet.
 
@@ -29,7 +29,7 @@ Products are examples with made-up prices and details. The shop and product page
 |---|---|
 | Next.js, saved as plain web pages | Fast, free to host and little to break |
 | Cloudflare hosting | Free for a site like this |
-| Products kept in one spreadsheet, `web/data/products.csv`, until the admin page is turned on. Then they are in the database | Anyone can edit either one. The same checks cover both |
+| Products kept in one spreadsheet, `web/data/products.csv`, until the website is built from the admin page. Then they are in the database | Anyone can edit either one. The same checks cover both |
 | The build checks the sheet | A mistake stops the build, and the live site stays as it is |
 | Can read a private Google Sheet and Drive folder | Ready to connect; see the [product sheet guide](../web/data/README.md) |
 | One small piece of server code, for the stylist chat, sign-in and orders | It keeps the AI model, prices and customer details away from the visitor's browser |
@@ -109,11 +109,9 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 | Stylist phase 3: favourites and tastes | Open accounts, and a wider privacy notice |
 | Stylist phase 4: stronger paid model | Enough use to justify it, and a monthly limit |
 | Open online payment | Open orders; a Stripe account; the delivery price |
-| Open the contact and group order forms | The admin page turned on, so someone can read them |
 | Open discount codes, gift cards and reviews | Open orders. Buying a gift card online also needs online payment |
-| First festival page | The admin page turned on; real pieces and photos |
 | Footwear collection | Samples passed, and real photos, sizes in cm and prices |
-| Turn on the admin page | The list of admins saved; see [the steps](accounts-and-orders.md#turning-it-on) |
+| Build the shop from the admin page | `BUILD_KEY`, `SHOP_ADDRESS` and the deploy hook set; see [the steps](accounts-and-orders.md#turning-it-on) |
 
 ## Concerns
 

@@ -5,7 +5,7 @@ description: Add, change, hide or remove a product in the Akriti shop. Use when 
 
 # Add or change a product
 
-If `docs/status.md` says the admin page is open, products are in the database and editing the file does nothing. Follow the `use-admin` skill instead.
+If `docs/status.md` says the shop is built from the admin page, products are in the database and editing the file does nothing. Follow the `use-admin` skill instead.
 
 1. Read `web/data/README.md`. It explains every column, the writing style and the photo rules.
 2. Ask the owner for anything missing: price, size in cm or mm, materials confirmed by the supplier, stock, care and photos. Do not invent it.

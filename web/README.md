@@ -2,7 +2,7 @@
 
 Live sample: https://akriti.thebeautifularchitecture.workers.dev/
 
-Static shop front built with Next.js, with one small piece of server code for the stylist chat, sign-in, orders and payment. All but the chat and Google sign-in stay closed until they are [set up](../docs/accounts-and-orders.md#6-turning-it-on).
+Static shop front built with Next.js, with one small piece of server code for the stylist chat, sign-in, orders and payment. Orders, payment and emails stay closed until they are [set up](../docs/accounts-and-orders.md#6-turning-it-on).
 
 ```bash
 npm install
@@ -22,7 +22,7 @@ Then open http://localhost:3000.
 
 ## Where things are
 
-- `data/products.csv`: every product, price and photo name. **Edit this to change the shop** until the admin page is turned on; see [data/README.md](data/README.md)
+- `data/products.csv`: every product, price and photo name. **Edit this to change the shop** until the website is built from the admin page; see [data/README.md](data/README.md)
 - `scripts/`: checks the product sheet, prepares photos into `generated/`, and can read them from Google
 - `lib/products.ts`: the product type and shop sections
 - `lib/taxonomy.ts`: collections, types, subtypes and the tags products can use, from `../docs/shop-structure-plan.md`

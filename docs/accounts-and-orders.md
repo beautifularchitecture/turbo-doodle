@@ -164,7 +164,7 @@ It shows the word "Invoice", our name and ABN, contact details, a unique number,
 
 ## 9. The admin page
 
-A private page at `/admin/` where we see every item, change it, and follow orders. Built, and closed until the steps below are done.
+A private page at `/admin/` where we see every item, change it, and follow orders. Open since 31 December 2026 to the people on the list. The shop is built from it only after steps 4 to 7 below.
 
 | Part | What it does |
 |---|---|

@@ -56,7 +56,7 @@ Upright, at least 1,200 pixels wide, saved as JPG, PNG or WebP. They are trimmed
 
 ## Way 2: the admin page
 
-Once it is [turned on](../../docs/accounts-and-orders.md#turning-it-on), use the form at `/admin/`, or upload this sheet there. The website is then built from the database, and changes to this file do nothing.
+Once the website is [built from it](../../docs/accounts-and-orders.md#turning-it-on), use the form at `/admin/`, or upload this sheet there. The website is then built from the database, and changes to this file do nothing.
 
 ## Way 3: straight from Google
 
