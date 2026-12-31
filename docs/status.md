@@ -7,7 +7,8 @@ Copilot, Claude and people all use this page. **Read it before you start. Update
 ## Live now
 
 - The shop with 35 example products, search, filters, cart and care guide
-- A sample payment page, opened from the cart. It takes no card and no order, and goes away by itself when orders open
+- A sample payment page, opened from the cart and the gift card page. It takes no card and no order. It leaves the cart by itself when orders open, and gift cards when online payment opens
+- The gift card page, with the card and its amounts. No card can be bought yet
 - Akriti, the AI stylist, phases 1 and 2: she suggests pieces, and each can go in the cart from the chat
 - Accounts, with Google sign-in. Until "Publish app" is chosen in Google, only the listed test users can get in
 - The admin page, for the people on the private list

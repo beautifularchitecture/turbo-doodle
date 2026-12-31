@@ -120,6 +120,7 @@ try {
     const { page } = await person(computer);
     await picture(page, "care", { path: "/care/" });
     await picture(page, "group-orders", { path: "/group-orders/", scrollTo: "main h2", gap: 130 });
+    await picture(page, "gift-cards", { path: "/gift-cards/" });
     await picture(page, "help", { path: "/help/", act: () => page.locator("main form").waitFor(), scrollTo: "main form", gap: 160 });
     for (const slug of ["pearl-drop-earrings", "gold-tone-jhumkas"]) {
       await page.goto(`/product/${slug}/`);

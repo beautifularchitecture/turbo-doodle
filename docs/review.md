@@ -73,7 +73,7 @@ Skip if the change does not touch the chat, its instructions or the tags.
 
 Skip if the change does not touch sign-in, checkout or the database.
 
-- [ ] While orders are closed, the sample payment says it is a sample, accepts no typing and sends nothing
+- [ ] While orders are closed, the sample payment, from the cart or a gift card, says it is a sample, accepts no typing and sends nothing
 - [ ] Guest checkout works without signing in
 - [ ] Signing in with the same email shows earlier guest orders, and never someone else's
 - [ ] A changed price in the browser does not change the order

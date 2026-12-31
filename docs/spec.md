@@ -14,7 +14,7 @@
 | Payment done, `/order-paid/` | Where Stripe sends the customer after paying. Built but closed |
 | Saved pieces, `/favourites/` | Pieces the visitor saved for later, in their own browser |
 | Festival, `/festival/` | One page for each festival, shown only between its dates. None is set up yet |
-| Gift cards, `/gift-cards/` | Buy a gift card online. Built but closed |
+| Gift cards, `/gift-cards/` | Shows the card and a choice of amount. Until online payment opens it leads to a sample payment and asks for no details. Buying one is built but closed |
 | Account, `/account/` | Sign in with Google or an emailed link, see past orders and invoices, review pieces they were sent, and save delivery details. Open with Google; the emailed link is built but closed |
 | Group orders, `/group-orders/` | Explains the steps and what to send us. Its form is open, and the contact details are still in [brackets] |
 | Admin, `/admin/` | Private. Where we run the shop. Open to the people on the list |

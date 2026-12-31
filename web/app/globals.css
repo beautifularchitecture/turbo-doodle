@@ -698,6 +698,17 @@ main > .example-note { margin-bottom: 16px; }
 .star-choice label:has(:focus-visible) { outline: 2px solid var(--ink); }
 .gift-amounts label { position: relative; display: inline-block; margin: 0 10px 8px 0; }
 .gift-amounts :checked + .pill { border-color: var(--velvet); box-shadow: inset 0 0 0 1px var(--velvet); background: var(--mist); }
+.gift { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-items: center; gap: 28px 48px; margin: 24px 0 40px; }
+.gift .button { margin-top: 16px; }
+.gift-card {
+  display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1.6; padding: clamp(20px, 3vw, 28px); border: 1px solid var(--brass); border-radius: var(--radius); color: var(--gold-light);
+  background: radial-gradient(80% 130% at 12% -10%, #8f1f38, transparent 60%), radial-gradient(70% 120% at 95% 115%, #7d182e, transparent 62%), var(--velvet-dark); box-shadow: 0 24px 50px -28px rgb(67 10 23 / 0.7);
+}
+.reading .gift-card p { margin: 0; }
+.gift-card .logo { display: flex; align-items: center; gap: 8px; }
+.gift-card .logo-feather { width: auto; height: 44px; }
+.gift-card .logo span { color: var(--gold-light); background: none; font: 600 1.75rem/1 var(--font-heading); -webkit-text-fill-color: currentColor; }
+.gift-card-amount { font: 500 clamp(3.25rem, 9vw, 4.5rem)/1 var(--font-heading); font-variant-numeric: lining-nums; }
 .gift-amounts :focus-visible + .pill { outline: 2px solid var(--ink); outline-offset: 3px; }
 .order-reviews { margin-top: 24px; }
 .review-form .button { margin-top: 14px; }

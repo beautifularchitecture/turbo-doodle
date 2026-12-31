@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
  *  The boxes cannot be changed, so nobody can type a real card into them. */
 const CARD = [["Name on card", "Sample Customer"], ["Card number", "4242 4242 4242 4242"], ["Expiry", "12 / 34"], ["Security code", "123"]];
 
-export function SamplePayment({ total, onBack }: { total: string; onBack: () => void }) {
+export function SamplePayment({ total, label = "Total before delivery", done: after, back, onBack }: { total: string; label?: string; done: string; back: string; onBack: () => void }) {
   const [done, setDone] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -23,17 +23,17 @@ export function SamplePayment({ total, onBack }: { total: string; onBack: () => 
     <div className="sheet sample-payment">
       <h2 ref={heading} tabIndex={-1}>{done ? "Thank you" : "Payment"}</h2>
       {done ? (
-        <p>This is where we would confirm your order. It was only a sample: <strong>no order was placed and nothing was charged.</strong> Your cart is still here.</p>
+        <p>{after} It was only a sample: <strong>nothing was ordered and nothing was charged.</strong></p>
       ) : (
         <>
           <p><strong>Sample only.</strong> This shows how paying will look. The card is made up, and nothing will be charged.</p>
           {CARD.slice(0, 2).map(box)}
           <div className="field-pair">{CARD.slice(2).map(box)}</div>
-          <p className="bag-total"><span>Total before delivery</span><span className="price">{total}</span></p>
+          <p className="bag-total"><span>{label}</span><span className="price">{total}</span></p>
           <button type="button" className="button" onClick={() => setDone(true)}>Try the sample payment</button>
         </>
       )}
-      <p className="sheet-end"><button type="button" className="text-link" onClick={onBack}>Back to your cart</button></p>
+      <p className="sheet-end"><button type="button" className="text-link" onClick={onBack}>{back}</button></p>
     </div>
   );
 }
