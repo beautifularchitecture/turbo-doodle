@@ -4,7 +4,7 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 
 - `docs/status.md`: what is live, closed, in progress and next. **Read it before you start and update it before you stop**, so Copilot, Claude and people can take over from each other.
 - `.github/`: short rules, skills and a reviewer for Copilot and Claude, and the checks that run on every pull request. This file is the main list of rules; keep `.github/copilot-instructions.md` in step with it. `CLAUDE.md` only points here. How to use them: `docs/maintain.md`.
-- `README.md`: the public front page, with the live link and screenshots in `docs/images/website/`. Retake them after a visible design change with `web/scripts/screenshots.mjs`.
+- `README.md`: the public front page, with the live link and screenshots in `docs/images/website/`. Retake them after a visible design change with `web/scripts/screenshots.mjs`, which uses made-up data. Never picture the real admin page.
 - `docs/README.md`: start here. The lifecycle documents are `intent.md` (plan), `spec.md` (design), `plan.md` (build), `review.md` (test), `deploy.md` and `maintain.md`. For large changes, update them in that order; run `review.md` before every merge.
 - `docs/business/`: internal planning documents, not website copy. The next four entries are in it.
 - `business-intent.md`: scope, roles (a Sydney coordinator and an India coordinator), costs, plan, open decisions.
