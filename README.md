@@ -13,11 +13,47 @@ This is a start-up business idea for a group of elders in Sydney: a small shop f
 | | |
 |---|---|
 | [![Five collections on red velvet](docs/images/website/collections.webp)](https://akriti.thebeautifularchitecture.workers.dev/)<br>**[Collections](https://akriti.thebeautifularchitecture.workers.dev/)** on the homepage | [![The shop page with filters and products](docs/images/website/shop.webp)](https://akriti.thebeautifularchitecture.workers.dev/shop/)<br>**[Shop](https://akriti.thebeautifularchitecture.workers.dev/shop/)**, with filters and search |
-| [![A product page for pearl-drop earrings](docs/images/website/product.webp)](https://akriti.thebeautifularchitecture.workers.dev/product/pearl-drop-earrings/)<br>**[A product](https://akriti.thebeautifularchitecture.workers.dev/product/pearl-drop-earrings/)** and the story behind it | [![The About us page](docs/images/website/about.webp)](https://akriti.thebeautifularchitecture.workers.dev/about/)<br>**[About us](https://akriti.thebeautifularchitecture.workers.dev/about/)** and how pieces are checked |
+| [![A product page for pearl-drop earrings](docs/images/website/product.webp)](https://akriti.thebeautifularchitecture.workers.dev/product/pearl-drop-earrings/)<br>**[A product](https://akriti.thebeautifularchitecture.workers.dev/product/pearl-drop-earrings/)** and the story behind it | [![A couple in cream and gold festival clothes beside a short introduction to Vishu](docs/images/website/festival-home.webp)](https://akriti.thebeautifularchitecture.workers.dev/festival/?name=vishu)<br>**[Festivals](https://akriti.thebeautifularchitecture.workers.dev/festival/?name=vishu)** open and close by themselves |
+| [![A chat panel where Akriti answers a question about looking taller](docs/images/website/stylist.webp)](https://akriti.thebeautifularchitecture.workers.dev/shop/)<br>**Akriti, the AI stylist**, answers a question and suggests pieces | [![The group orders page and its form](docs/images/website/group-orders.webp)](https://akriti.thebeautifularchitecture.workers.dev/group-orders/)<br>**[Group orders](https://akriti.thebeautifularchitecture.workers.dev/group-orders/)** for families and clubs |
+| [![The About us page](docs/images/website/about.webp)](https://akriti.thebeautifularchitecture.workers.dev/about/)<br>**[About us](https://akriti.thebeautifularchitecture.workers.dev/about/)** and how pieces are checked | [![The care guide](docs/images/website/care.webp)](https://akriti.thebeautifularchitecture.workers.dev/care/)<br>**[Care guide](https://akriti.thebeautifularchitecture.workers.dev/care/)** for each kind of piece |
 
-On a phone:
+### On a phone
 
-<img src="docs/images/website/phone.webp" alt="The homepage on a phone" width="260">
+<img src="docs/images/website/phone.webp" alt="The homepage on a phone" width="24%">
+<img src="docs/images/website/phone-shop.webp" alt="The shop on a phone" width="24%">
+<img src="docs/images/website/phone-product.webp" alt="A product on a phone" width="24%">
+<img src="docs/images/website/phone-money.webp" alt="The profit summary on a phone" width="24%">
+
+### Buying a piece
+
+Orders are not open on the live website yet. These pictures come from a test copy, and the customer, order and review are made up.
+
+| | |
+|---|---|
+| ![A cart with two pairs of earrings and a total](docs/images/website/cart.webp)<br>**Cart**, with a box for a discount code or gift card | ![An account page with two orders and saved delivery details](docs/images/website/account.webp)<br>**Account**, with orders and delivery details |
+| ![An invoice for two kinds of earrings](docs/images/website/invoice.webp)<br>**Invoice**, to print or save | ![A five-star example review on a product page](docs/images/website/reviews.webp)<br>**Reviews**, only from people who bought the piece |
+| ![The Vishu page with its chosen pieces](docs/images/website/festival.webp)<br>**A festival page** and its pieces | ![The contact form on the Help page](docs/images/website/help.webp)<br>**Help and contact** |
+
+### Running the shop
+
+Only people on a private list can open these pages. **Every name, order and amount here is made up.**
+
+| | |
+|---|---|
+| ![A list of products with photos, prices and stock](docs/images/website/admin-products.webp)<br>**Products:** change a piece, then publish | ![A form with the name, price, stock and collection of a piece](docs/images/website/admin-product.webp)<br>**One product:** price, photos, sizes and how many are left |
+| ![Two orders, one open with its pieces and address](docs/images/website/admin-orders.webp)<br>**Orders:** see and send them | ![A group order message with buttons to reply](docs/images/website/admin-messages.webp)<br>**Messages** from the contact and group order forms |
+| ![The Vishu festival, showing until 15 April 2027](docs/images/website/admin-festivals.webp)<br>**Festivals:** pick the days, photo and pieces | ![A review waiting for a reply and a decision](docs/images/website/admin-reviews.webp)<br>**Reviews:** reply, then show it |
+| ![A discount code and a form to make a gift card](docs/images/website/admin-offers.webp)<br>**Offers:** discount codes and gift cards |  |
+
+### Money
+
+Stock, sales, costs and profit in plain words. [How to use it](docs/money.md).
+
+| | |
+|---|---|
+| ![Sales less costs, ending in the profit](docs/images/website/admin-money.webp)<br>**Summary:** profit, stock value and who to pay back | ![A form for a stall sale above the list of sales](docs/images/website/admin-money-sales.webp)<br>**Sales:** website orders add themselves; add stall sales here |
+| ![A form for a cost above the list of costs](docs/images/website/admin-money-costs.webp)<br>**Costs:** with a photo of the receipt | ![A form for new pieces above a stocktake list](docs/images/website/admin-money-stock.webp)<br>**Stock:** what came in, and a stocktake |
+| ![The steps for using the Money tab](docs/images/website/admin-money-help.webp)<br>**How to use this:** help inside the page |  |
 
 ## What works now
 
