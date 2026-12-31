@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTop } from "@/components/PageTop";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -26,7 +27,7 @@ export default function Page() {
         </div>
       </PageTop>
       <div className="reading gutter">
-        <p className="name-note">Akriti (<span lang="sa-Latn">Ākṛti</span>, say AA-kri-ti) means “form”.</p>
+        <p className="name-note">{site.name} (<span lang="sa-Latn">{site.spelling}</span>, say {site.say}) means “{site.meaning}”.</p>
         <p>
           We are a group of deeply passionate people. We love the curve of an earring, the fall of a saree and the story behind a
           pattern, and we can talk about them for hours. That love makes us hard to please.

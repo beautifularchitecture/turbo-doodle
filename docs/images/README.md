@@ -23,4 +23,4 @@ Every photo in a type folder is from Pexels. Its page is listed in [sources.csv]
 
 ## AI-made images
 
-The stylist's pictures, `web/images/akriti-portrait.webp` and `akriti-full.webp`, were made with Google Gemini. They are not photos from Pexels or of a real person. Do not use them as a customer, a seller or a review.
+The stylist's pictures, `web/images/stylist-portrait.webp` and `stylist-full.webp`, were made with Google Gemini. They are not photos from Pexels or of a real person. Do not use them as a customer, a seller or a review.

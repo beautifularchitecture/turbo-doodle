@@ -15,10 +15,10 @@ export default function Page() {
       </PageTop>
       <div className="reading gutter">
         <p className="lead">We collect as little as we can. You can browse the whole shop without telling us who you are.</p>
-        <h2 id="stylist">Akriti, the AI stylist</h2>
+        <h2 id="stylist">{site.stylistName}, the AI stylist</h2>
         <ul>
           <li>We do not store your chat, and we do not use it for anything except replying to you.</li>
-          <li>Akriti is an AI, not a person, and her portrait was made with AI. She can make mistakes, so check the details on the product page.</li>
+          <li>{site.stylistName} is an AI, not a person, and her portrait was made with AI. She can make mistakes, so check the details on the product page.</li>
           <li>When you send a message, it and the last few messages in the chat go to Cloudflare, the company that hosts this website and runs the AI model. Cloudflare may process them outside Australia.</li>
           <li><a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Cloudflare says</a> it does not keep them after replying, or use them to train AI models.</li>
           <li>Your internet address is used for a short time to limit how many messages can be sent each minute.</li>

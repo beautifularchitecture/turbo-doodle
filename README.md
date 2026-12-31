@@ -76,6 +76,7 @@ Stock, sales, costs and profit in plain words. [How to use it](docs/money.md).
 | [docs/](docs/README.md) | The plan, design and business notes |
 | [docs/status.md](docs/status.md) | What is live, what is closed and what is next |
 | [docs/accounts-and-orders.md](docs/accounts-and-orders.md) | Accounts, orders, payment and the admin page |
+| [docs/settings.md](docs/settings.md) | The one file for the name, business details and prices |
 | [docs/stylist.md](docs/stylist.md) | The AI stylist: phases, technology and feeling tags |
 | [docs/website-design-guide.md](docs/website-design-guide.md) | Colours, lettering and layout |
 | [docs/images/](docs/images/README.md) | Example photos and where they came from |

@@ -1,3 +1,4 @@
+import { site } from "../lib/site.ts";
 import { feelings } from "../lib/feelings.ts";
 import { type Message, type Model, runAgent, type Tool } from "./agent.ts";
 import { describe, type Piece, searchPieces } from "./search.ts";
@@ -34,6 +35,9 @@ const ORIGIN_ANSWER = "I do not have that detail here. The label on each item st
 /** Replies are in English only, until fluent readers have checked the others. Finds writing such as Hindi, Chinese or Arabic. */
 const OTHER_SCRIPT = /(?!\p{Script=Latin})\p{L}{2}/u;
 const SAYS_NO = /\b(not|no|cannot|never|unable|without)\b|n[’']t\b/i;
+
+/** Puts the names from lib/site.ts into the instructions. */
+export const withNames = (text: string) => text.replaceAll("{STYLIST}", site.stylistName).replaceAll("{SHOP}", site.name);
 
 /** Takes out sentences that break the shop's wording rules, in case the model forgets its instructions. */
 export const checkWords = (text: string) =>

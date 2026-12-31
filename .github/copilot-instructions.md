@@ -15,6 +15,7 @@ A small Next.js shop for jewellery, clothing, festival wear, T-shirts and bags i
 - `web/stylist/worker.ts`: the only server entry point. It answers `/api/*` and serves the built pages.
 - `web/shop/`: accounts, orders, stock, offers, reviews, festivals, payment, money and the admin page. `handle.ts` answers each request, and `env.ts` decides what is open. See `docs/accounts-and-orders.md`.
 - `web/stylist/`: the AI stylist. `chat.ts` holds her firm rules and `instructions.txt` her wording. See `docs/stylist.md`.
+- `web/lib/site.ts`: the settings, such as the name, ABN and delivery price. Never type the shop's or stylist's name elsewhere in the website code. See `docs/settings.md`.
 - `web/generated/`: made by `web/scripts/products.ts` before every build. Never edit it.
 - `docs/`: the plan, design and business notes. Start at `docs/README.md`.
 - In the code the cart is called "bag". Customers always see "cart".
