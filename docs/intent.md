@@ -102,7 +102,7 @@ Decision: go ahead / not now / no
 
 - **What we want:** a page for each festival that opens and closes by itself, reviews from real customers, discount codes and gift cards.
 - **Why:** the owner asked for it. People shop for an occasion, trust other buyers, and like to give a choice.
-- **Limits:** no fake urgency. Reviews only from people who bought the piece, and honest bad ones stay. Gift cards never expire. Nothing shows until there is something real to show.
+- **Limits:** no fake urgency. Reviews only from people who bought the piece, and honest bad ones stay. Gift cards never expire. Until orders open, each step shows only as a clearly marked sample, and never a made-up review.
 - **How we will know:** a festival page opens on its day without help, and a test order with a code and a gift card adds up, then gives both back when cancelled.
 - **Decision:** go ahead. Built. Each part opens with the admin page, orders or online payment. See [the specification](spec.md#festival-pages).
 
