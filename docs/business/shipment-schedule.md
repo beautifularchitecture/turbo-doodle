@@ -2,6 +2,8 @@
 
 How to plan every shipment: the first one, repeat orders and customer orders. Each shipment has its own plan, starting with [Shipment 1: Vishu](shipment-1-vishu.md). Dates are plans, not supplier or courier promises.
 
+Plan each one on the [admin page](../money.md) under "Shipments". It counts back these dates and works out the cost, the likely result and what to reorder.
+
 ## 1. Shipments for 2027
 
 | Shipment | For | Type | Order by | Ship by | In Sydney by | Status |

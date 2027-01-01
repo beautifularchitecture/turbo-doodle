@@ -90,9 +90,25 @@ try {
   }
   const discount = { kind: "percent", value: 10, minCents: 5000, startsOn: null, endsOn: null, maxUses: null, once: true, on: true };
   await owner.send("PUT", "/api/admin/discounts/WELCOME10", discount);
-  for (const [slug, quantity, costCents] of [["pearl-drop-earrings", 12, 900], ["gold-tone-jhumkas", 20, 850], ["bead-bracelet", 15, 600]]) await owner.send("POST", "/api/admin/money/bought", { id: newId(), day: today, slug, option: slug === "pearl-drop-earrings" ? "Dark red" : "", quantity, costCents, note: "Example" });
-  await owner.send("POST", "/api/admin/money/sale", { id: newId(), day: today, place: "Example stall", payment: "Card", lines: [{ slug: "gold-tone-jhumkas", option: "", quantity: 4, priceCents: 2200 }, { slug: "bead-bracelet", option: "", quantity: 2, priceCents: 1600 }] });
-  for (const [kind, what, cents, paidBy] of [["stall", "Example stall fee", 3000, "Sample Person"], ["packing", "Example gift boxes", 1850, ""]]) await owner.send("POST", "/api/admin/money/expense", { id: newId(), day: today, kind, what, cents, paidBy });
+  const ago = (days) => new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
+  const post = (path, body) => owner.send("POST", `/api/admin/${path}`, { id: newId(), day: today, ...body });
+  const sold = (days, place, payment, ...lines) => post("money/sale", { day: ago(days), place, payment, lines: lines.map(([slug, quantity, priceCents, option = ""]) => ({ slug, option, quantity, priceCents })) });
+  const spent = (days, kind, what, cents, paidBy = "") => post("money/expense", { day: ago(days), kind, what, cents, paidBy });
+  for (const [slug, quantity, costCents, days] of [["pearl-drop-earrings", 30, 900, 150], ["gold-tone-jhumkas", 40, 850, 150], ["bead-bracelet", 25, 600, 120]]) await post("money/bought", { day: ago(days), slug, option: slug === "pearl-drop-earrings" ? "Dark red" : "", quantity, costCents, note: "Example" });
+  await spent(150, "pieces", "Example supplier bill", 61_000);
+  await spent(120, "pieces", "Example bracelets", 15_000);
+  await sold(118, "Example spring fair", "Card", ["gold-tone-jhumkas", 9, 2200], ["pearl-drop-earrings", 6, 2800, "Dark red"]);
+  await spent(118, "stall", "Example fair table", 6000);
+  await sold(80, "Example night market", "Cash", ["gold-tone-jhumkas", 12, 2200], ["bead-bracelet", 7, 1600], ["pearl-drop-earrings", 5, 2800, "Dark red"]);
+  await spent(80, "stall", "Example market stall", 8000, "Sample Person");
+  await sold(40, "Example stall", "Card", ["gold-tone-jhumkas", 11, 2200], ["bead-bracelet", 4, 1600]);
+  await spent(38, "packing", "Example gift boxes", 4850);
+  await sold(10, "Example stall", "Card", ["gold-tone-jhumkas", 4, 2200], ["pearl-drop-earrings", 8, 2800, "Dark red"]);
+  await post("money/aside", { slug: "bead-bracelet", option: "", quantity: 2, note: "Kept for a customer" });
+  const shipment = newId(), needBy = ago(-70);
+  await post("plan/save", { id: shipment, name: "Example festival order", type: "made", needBy, sharedCents: 16_000, lines: [["gold-tone-jhumkas", "Gold-tone jhumkas", 40, 650, 2200], ["clutch", "", 12, 1400, 4500]].map(([slug, name, quantity, costCents, priceCents]) => (slug === "clutch" ? { slug: "", option: "", name: "Example clutch", quantity, costCents, priceCents } : { slug, option: "", name, quantity, costCents, priceCents })) });
+  await post("plan/ordered", { id: shipment, ordered: true });
+  await post("plan/pay", { shipment, cents: 20_000, what: "deposit", paidBy: "" });
   const buyer = { name: "Sample Customer", email: "sample@example.com", phone: "", street: "1 Sample St", suburb: "Parramatta", state: "NSW", postcode: "2150", note: "" };
   const buy = async (...lines) => (await customer.send("POST", "/api/orders", { requestId: newId(), lines: lines.map(([slug, quantity]) => ({ slug, option: slug === "pearl-drop-earrings" ? "Dark red" : null, quantity })), buyer })).order.reference;
   const sent = await buy(["pearl-drop-earrings", 1], ["gold-tone-jhumkas", 2]);
@@ -157,12 +173,12 @@ try {
     const admin = owner.page;
     const open = async (tab) => {
       await admin.goto("/admin/", { waitUntil: "networkidle" });
-      await admin.locator(".admin-tabs").first().getByRole("button", { name: tab, exact: true }).click();
+      await admin.locator(".admin-nav").getByRole("button", { name: tab, exact: true }).click();
       await admin.waitForLoadState("networkidle");
   };
 
   await admin.setViewportSize({ width: 1280, height: 900 });
-  const top = { scrollTo: ".admin-tabs" };
+  const top = { scrollTo: ".admin-nav" };
   const reply = () => admin.getByLabel("Our public reply").fill("Thank you. Enjoy wearing them.");
   await picture(admin, "admin-products", { ...top, act: () => open("Products") });
   await picture(admin, "admin-product", { scrollTo: ".admin-form", gap: 210, act: () => admin.getByRole("button", { name: /Pearl-drop earrings/ }).first().click() });
@@ -171,13 +187,15 @@ try {
   await picture(admin, "admin-festivals", { ...top, act: () => open("Festivals") });
   await picture(admin, "admin-reviews", { ...top, act: () => open("Reviews").then(reply) });
   await picture(admin, "admin-offers", { ...top, act: () => open("Offers") });
-  await admin.setViewportSize({ width: 1280, height: 1200 }); // The lists are under the forms.
-  const money = (part) => admin.locator(".money .admin-tabs").getByRole("button", { name: part }).click();
-  await picture(admin, "admin-money", { ...top, act: () => open("Money") });
-  await picture(admin, "admin-money-sales", { ...top, act: () => money("Sales") });
-  await picture(admin, "admin-money-costs", { ...top, act: () => money("Costs") });
-  await picture(admin, "admin-money-stock", { ...top, act: () => money("Stock") });
-  await picture(admin, "admin-money-help", { ...top, act: async () => { await money("Summary"); await admin.locator(".money-help summary").click(); } });
+  await admin.setViewportSize({ width: 1280, height: 1300 }); // Charts and lists need more room.
+  for (const tab of ["Overview", "Inventory", "Stocktake", "Shipments", "Sales", "Accounts", "Help"]) {
+    await picture(admin, `admin-${tab.toLowerCase()}`, { ...top, act: () => open(tab).then(() => admin.locator(".money h2").first().waitFor()), ...(tab === "Sales" && { scrollTo: ".charts", gap: 260 }) });
+  }
+  await picture(admin, "admin-prices", { ...top, act: async () => {
+    await open("Prices");
+    await admin.getByLabel("Supplier’s price each, A$").fill("8");
+    await admin.getByLabel("Freight and duty each, A$").fill("2");
+  } });
 
   // The review shows on the product once it is approved.
   await open("Reviews");
@@ -192,10 +210,7 @@ try {
     await picture(mobile.page, "phone-shop", { path: "/shop/" });
     await picture(mobile.page, "phone-product", { path: "/product/pearl-drop-earrings/" });
     await mobile.context.addCookies(await owner.context.cookies());
-    await picture(mobile.page, "phone-money", { path: "/admin/", scrollTo: ".money-sum", gap: 290, act: async () => {
-      await mobile.page.getByRole("button", { name: "Money", exact: true }).click();
-      await mobile.page.locator(".money-sum").waitFor();
-    } });
+    await picture(mobile.page, "phone-admin", { path: "/admin/", scrollTo: ".money h2", gap: 130, act: () => mobile.page.locator(".flow").waitFor() });
   };
 
   await Promise.all([everyone().then(more), account().then(stylist), running(), onPhone()]);

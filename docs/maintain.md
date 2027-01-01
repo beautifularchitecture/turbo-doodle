@@ -10,8 +10,8 @@
 | Every month | Try a search, a filter and an order on a phone; read the main pages for mistakes | Sellers |
 | Every month | Update website packages, then run [review.md](review.md) | AI helper, approved by the owner |
 | Every month | Ask the stylist five real questions; check its daily AI use, and that its model is still offered, in the Cloudflare dashboard | Sellers, AI helper |
-| Every month | Do a stocktake, add card fees, and look at the profit; see [money.md](money.md) | Owner |
-| After each shipment | Add the pieces and their cost under [Money](money.md). Update the [product sheet](../web/data/README.md): add new products, mark sold-out ones; fill in the [shipment record](business/shipment-schedule.md) | Owner |
+| Every month | Do a stocktake, add card fees, look at the profit and what to reorder; see [money.md](money.md) | Owner |
+| After each shipment | Choose "It arrived" under [Shipments](money.md). Update the [product sheet](../web/data/README.md): add new products, mark sold-out ones; fill in the [shipment record](business/shipment-schedule.md) | Owner |
 | Every three months | Check [recurring costs](business/business-model-maths.md#13-recurring-costs), profit, returns and faults | Owner |
 | Before each import | Recheck label, duty and biosecurity rules | Owner |
 

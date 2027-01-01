@@ -1,6 +1,6 @@
 ---
 name: use-admin
-description: Explain or change the shop's private admin page. Use when asked how to add a piece, set up a festival page, do a stocktake, record a sale, cost or delivery of stock, see the profit, handle a review, make a discount code or gift card, publish, upload a spreadsheet, handle an order or refund, let someone in, or when changing the admin page itself.
+description: Explain or change the shop's private admin page. Use when asked how to add a piece, set up a festival page, do a stocktake, plan or receive a shipment, work out a price, decide what to reorder, record a sale or cost, see the profit, archive a piece, handle a review, make a discount code or gift card, publish, upload a spreadsheet, handle an order or refund, let someone in, or when changing the admin page itself.
 ---
 
 # The admin page
@@ -19,7 +19,15 @@ Read section 9 of `docs/accounts-and-orders.md` first. An AI helper cannot open 
 | Handle a review | "Reviews". Show honest ones, good or bad, and reply if it helps. Never help hide one for being unhappy: it is against the law |
 | Make a discount code | "Offers", "Add a code" |
 | Sell or give a gift card | "Offers", "Make a gift card". Copy the code at once, because it shows only once |
-| Record new stock, a stall sale or a cost, or do a stocktake | "Money". Read `docs/money.md` first. It is not tax advice: send tax questions to the accountant |
+| See where things stand | "Overview": where the money is, what to do next, and charts |
+| Plan, pay for or receive stock | "Shipments". "Plan a shipment", "Mark as ordered", "Add a payment", then "It arrived" |
+| Decide a price | "Prices". Explain the reasons it shows, and that it does not prove customers will pay. Never invent a supplier's price |
+| See what we have, set some aside, or decide what to reorder | "Inventory" |
+| Count the shelf | "Stocktake" |
+| Add a stall sale, or see what sells | "Sales" |
+| Add a cost or receipt, or see the profit | "Accounts" |
+| Explain any of these step by step | "Help" on the page, and `docs/money.md`, which also explains the sums. It is not tax advice: send tax questions to the accountant |
+| Take a product out for good | Open it, "Archive", then publish. Nothing is deleted. To return it, choose "Archived" in the list, open it, "Bring back" |
 | Answer a message | "Messages", reply by email, then "Mark as answered" |
 | Refund an online payment | "Orders", open it, "Refund in full" |
 | Let someone in, or remove them | The owner changes `ADMIN_EMAILS` in Cloudflare, and the Access list |

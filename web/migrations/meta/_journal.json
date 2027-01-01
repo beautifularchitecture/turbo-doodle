@@ -36,6 +36,13 @@
       "when": 1798681794186,
       "tag": "0004_money",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798845541562,
+      "tag": "0005_shipments",
+      "breakpoints": true
     }
   ]
 }

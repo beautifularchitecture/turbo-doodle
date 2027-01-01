@@ -22,7 +22,7 @@ This is a start-up business idea for a group of elders in Sydney: a small shop f
 <img src="docs/images/website/phone.webp" alt="The homepage on a phone" width="24%">
 <img src="docs/images/website/phone-shop.webp" alt="The shop on a phone" width="24%">
 <img src="docs/images/website/phone-product.webp" alt="A product on a phone" width="24%">
-<img src="docs/images/website/phone-money.webp" alt="The profit summary on a phone" width="24%">
+<img src="docs/images/website/phone-admin.webp" alt="The admin overview on a phone" width="24%">
 
 ### Buying a piece
 
@@ -46,15 +46,16 @@ Only people on a private list can open these pages. **Every name, order and amou
 | ![The Vishu festival, showing until 15 April 2027](docs/images/website/admin-festivals.webp)<br>**Festivals:** pick the days, photo and pieces | ![A review waiting for a reply and a decision](docs/images/website/admin-reviews.webp)<br>**Reviews:** reply, then show it |
 | ![A discount code and a form to make a gift card](docs/images/website/admin-offers.webp)<br>**Offers:** discount codes and gift cards |  |
 
-### Money
+### Running the business
 
-Stock, sales, costs and profit in plain words. [How to use it](docs/money.md).
+Plan a shipment, pay for it, receive it, sell it and see the profit, with everything connected. [How to use it](docs/money.md).
 
 | | |
 |---|---|
-| ![Sales less costs, ending in the profit](docs/images/website/admin-money.webp)<br>**Summary:** profit, stock value and who to pay back | ![A form for a stall sale above the list of sales](docs/images/website/admin-money-sales.webp)<br>**Sales:** website orders add themselves; add stall sales here |
-| ![A form for a cost above the list of costs](docs/images/website/admin-money-costs.webp)<br>**Costs:** with a photo of the receipt | ![A form for new pieces above a stocktake list](docs/images/website/admin-money-stock.webp)<br>**Stock:** what came in, and a stocktake |
-| ![The steps for using the Money tab](docs/images/website/admin-money-help.webp)<br>**How to use this:** help inside the page |  |
+| ![Five steps from planned to profit, a list of things to do, and two charts](docs/images/website/admin-overview.webp)<br>**Overview:** where the money is and what to do next | ![A bar and table of pieces on the way, for sale, set aside, ordered, missing and sold](docs/images/website/admin-inventory.webp)<br>**Inventory:** where every piece is, and what to reorder |
+| ![A list of pieces with a box to type each count](docs/images/website/admin-stocktake.webp)<br>**Stocktake:** count the shelf and see what is missing | ![A shipment with its dates and how much is paid](docs/images/website/admin-shipments.webp)<br>**Shipments:** plan, order, pay and receive |
+| ![Charts of what sells most and where](docs/images/website/admin-sales.webp)<br>**Sales:** by piece, place and offer | ![Sales less costs, ending in the profit](docs/images/website/admin-accounts.webp)<br>**Accounts:** profit, costs, and what we have and owe |
+| ![A suggested price, with a bar showing where the money goes](docs/images/website/admin-prices.webp)<br>**Prices:** what to pay, what to charge, and why | ![Steps and a diagram explaining the page](docs/images/website/admin-help.webp)<br>**Help:** step by step |
 
 ## What works now
 

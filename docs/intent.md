@@ -96,7 +96,7 @@ Decision: go ahead / not now / no
 - **Why:** the owner does not know accounting and wants it inside the admin page, not in another program.
 - **Limits:** plain words, no tax and no bank link. Costs and names stay in the private database.
 - **How we will know:** someone new can add a delivery, a stall sale and a cost from the help alone, and the profit matches a sum done by hand.
-- **Decision:** go ahead. Built, as "Money" on the admin page. See [how to use it](money.md).
+- **Decision:** go ahead. Built on the admin page, first as "Money" and now as separate buttons, with shipments and prices added. See [how to use it](money.md).
 
 ### Festival pages, reviews, discount codes and gift cards
 

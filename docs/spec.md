@@ -58,7 +58,8 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 ## Admin page
 
 - Only people on a private list can open it, after signing in with Google. The server checks every request.
-- Its tabs are Products, Orders, Messages, Festivals, Reviews, Offers and Money.
+- It opens on Overview. The shop buttons are Products, Orders, Messages, Festivals, Reviews and Offers. The business buttons are Inventory, Stocktake, Shipments, Sales, Accounts, Prices and Help.
+- Products are archived, never deleted, and can be brought back.
 - A mistake can be saved in a draft but never published.
 - See [the admin page](accounts-and-orders.md#9-the-admin-page).
 
@@ -80,13 +81,17 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 - "Save for later" keeps pieces in the visitor's own browser, on the Saved pieces page.
 - Contact and group order forms go to the admin page. Sold-out pieces link to the contact form.
 
-## Money
+## Running the business
 
-- A tab on the admin page for stock, sales, costs and profit. Only people on the admin list can see it. See [how to use it](money.md).
-- Website orders come in by themselves. Stall sales, costs and new stock are typed in.
-- Orders, stalls and stocktakes change one set of stock numbers, so a piece cannot be sold twice.
-- Profit is sales, less what the sold pieces cost, less missing pieces, less other costs. It is before tax.
-- A mistake is undone, never erased. Files for the accountant hold no customer names.
+- Buttons on the admin page for inventory, stocktakes, shipments, sales, accounts and prices. Only people on the admin list can see them. See [how to use them](money.md).
+- One set of numbers: a website order, a stall sale, a stocktake, a shipment or a piece set aside changes the same stock.
+- Each piece shows how many are on the way, for sale, set aside, ordered but not sent, sold and missing.
+- A shipment goes from planned to ordered to arrived, or is cancelled. Its payments are also costs, and its pieces join the stock at their share of the whole cost.
+- Money paid for stock counts in the profit when each piece sells, or as a loss if its shipment is cancelled.
+- Suggested prices always show their reasons and say they are not proof of what customers will pay.
+- Charts show money in and out, profit, what sells, where, and what offers cost. The same numbers are also in words or a table.
+- Profit is sales, less what the sold pieces cost, missing pieces, money lost on cancelled shipments and other costs. It is before tax.
+- Nothing is erased: a mistake is undone and kept. Files for the accountant hold no customer names.
 - Costs, suppliers and receipts stay in the private database, never in this repository.
 
 ## Festival pages
