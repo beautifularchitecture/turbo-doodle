@@ -10,7 +10,8 @@ import { payments } from "./payment.ts";
 import { sentEmail } from "./email.ts";
 import { allFestivals, removeFestival, saveFestival } from "./festivals.ts";
 import { allOffers, cancelGiftCard, giftCardById, giveGiftCard, holdUnusedCard, releaseCard, removeDiscount, replaceCode, saveDiscount } from "./offers.ts";
-import { addBought, addCount, addExpense, addSale, moneySheet, readMoney, receiptOf, saveReceipt, setRepaid, undo } from "./money.ts";
+import { setCount, addBought, addCount, addExpense, addSale, setAside, moneySheet, readMoney, receiptOf, saveReceipt, setRepaid, undo } from "./money.ts";
+import { arrive, cancel, pay, readPlan, savePlan, saveRules, setOrdered, undoArrival } from "./plan.ts";
 import { allReviews, decideReview } from "./reviews.ts";
 import { messages, photos, products, publishes, stock } from "./schema.ts";
 
@@ -29,6 +30,8 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 const refuse = (status: number, message: string, more: object = {}) => json({ message, ...more }, status);
 
 const everything = (db: Database) => db.select().from(products).orderBy(products.position, products.code);
+/** What can be published. Archived pieces stay out. */
+const current = async (db: Database) => (await everything(db)).filter((p) => !p.archived);
 /** New pieces go to the end. */
 const nextPosition = async (db: Database) => (((await db.select({ last: max(products.position) }).from(products))[0]?.last ?? 0) as number) + 1;
 const newest = async (db: Database) => (await db.select().from(publishes).orderBy(desc(publishes.id)).limit(1))[0];
@@ -56,7 +59,7 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
 
   if (area === "products" && !name && method === "GET") {
     const [rows, last] = [await everything(db), await newest(db)];
-    const sheet = toCsv(rows.map((r) => r.cells));
+    const sheet = toCsv(rows.filter((r) => !r.archived).map((r) => r.cells));
     return reply({
       stock: await db.select().from(stock), products: rows, changed: rows.length > 0 && sheet !== last?.sheet, live: Boolean(env.DEPLOY_HOOK && env.BUILD_KEY),
       published: last ? { at: last.publishedAt, by: last.publishedBy } : null, photos: (await db.select({ name: photos.name }).from(photos)).map((p) => p.name),
@@ -71,27 +74,31 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
     const [now] = await db.select().from(products).where(eq(products.code, name));
     // Two people editing the same piece must not wipe out each other's work.
     if ((now?.updatedAt.toISOString() ?? null) !== (body?.seen ?? null)) {
-      return refuse(409, now ? `${now.updatedBy} changed this piece after you opened it. Reload the page, then make your change again.` : "This piece was deleted after you opened it.");
+      return refuse(409, now ? `${now.updatedBy} changed this piece after you opened it. Reload the page, then make your change again.` : "We could not find this piece. Reload the page.");
     }
     const counts = Array.isArray(body?.counts) ? (body.counts as { option?: unknown; was?: unknown; now?: unknown }[]) : [];
-    const current = counts.length ? await db.select().from(stock).where(eq(stock.slug, name)) : [];
+    const before = counts.length ? await db.select().from(stock).where(eq(stock.slug, name)) : [];
     const isCount = (n: unknown) => n === null || (Number.isInteger(n) && (n as number) >= 0 && (n as number) < 100_000);
     for (const { option, was, now: next } of counts) {
       if (typeof option !== "string" || option.length > 100 || !isCount(was) || !isCount(next)) return refuse(400, "The number you have must be a whole number, or empty.");
       // An order can arrive while the form is open.
-      if ((current.find((r) => r.option === option)?.left ?? null) !== was) return refuse(409, "Someone bought this piece while you were editing, so the number changed. Reload the page, then try again.");
+      if ((before.find((r) => r.option === option)?.left ?? null) !== was) return refuse(409, "Someone bought this piece while you were editing, so the number changed. Reload the page, then try again.");
     }
     for (const { option, now: next } of counts as { option: string; now: number | null }[]) {
       if (next === null) await db.delete(stock).where(and(eq(stock.slug, name), eq(stock.option, option)));
-      else await db.insert(stock).values({ slug: name, option, left: next }).onConflictDoUpdate({ target: [stock.slug, stock.option], set: { left: next } });
+      else await setCount(db, name, option, before.find((r) => r.option === option)?.left ?? null, next, "Changed under Products", person.email);
     }
     await db.insert(products).values({ code: name, cells, position: now?.position ?? (await nextPosition(db)), ...by }).onConflictDoUpdate({ target: products.code, set: { cells, ...by } });
     return reply({ code: name, cells, ...by });
   }
 
   if (area === "products" && name && method === "DELETE") {
-    await db.delete(products).where(eq(products.code, name));
-    return reply({ deleted: name });
+    await db.update(products).set({ archived: true, ...by }).where(eq(products.code, name));
+    return reply({ archived: name });
+  }
+  if (area === "products" && name && action === "restore" && method === "POST") {
+    await db.update(products).set({ archived: false, ...by }).where(eq(products.code, name));
+    return reply({ restored: name });
   }
 
   // Adds the pieces in a sheet, and replaces the ones with the same code. An empty body copies in the sheet the website was built from.
@@ -107,21 +114,24 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
     });
     for (const row of rows) delete row.Quantity;
     const first = await nextPosition(db);
-    const saves = rows.map((cells, i) => db.insert(products).values({ code: cells.Code, cells, position: first + i, ...by }).onConflictDoUpdate({ target: products.code, set: { cells, ...by } }));
+    const saves = rows.map((cells, i) => db.insert(products).values({ code: cells.Code, cells, position: first + i, ...by }).onConflictDoUpdate({ target: products.code, set: { cells, archived: false, ...by } }));
     if (saves.length) await db.batch(saves as [(typeof saves)[0], ...typeof saves]);
-    const numbers = counts.map((c) => db.insert(stock).values(c).onConflictDoUpdate({ target: [stock.slug, stock.option], set: { left: c.left } }));
-    if (numbers.length) await db.batch(numbers as [(typeof numbers)[0], ...typeof numbers]);
+    const had = counts.length ? await db.select().from(stock) : [];
+    for (const c of counts) {
+      const was = had.find((r) => r.slug === c.slug && r.option === c.option)?.left ?? null;
+      if (was !== c.left) await setCount(db, c.slug, c.option, was, c.left, "Changed by a spreadsheet", person.email);
+    }
     return reply({ added: rows.length });
   }
 
   if (area === "export" && method === "GET") {
-    return new Response(`\ufeff${toCsv((await everything(db)).map((r) => r.cells))}`, {
+    return new Response(`\ufeff${toCsv((await current(db)).map((r) => r.cells))}`, {
       headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="products.csv"', "Cache-Control": "no-store" },
     });
   }
 
   if (area === "publish" && method === "POST") {
-    const sheet = toCsv((await everything(db)).map((r) => r.cells));
+    const sheet = toCsv((await current(db)).map((r) => r.cells));
     const { problems } = readSheet(sheet);
     if (problems.length) return refuse(400, "Nothing was published, because something needs fixing.", { problems: problems.map((p) => p.replace(/^Row \d+ \((.+?)\)/, "$1")) });
     if (new TextEncoder().encode(sheet).length > MAX_ROW) return refuse(400, "The shop has outgrown this way of publishing. Ask for it to be changed.");
@@ -197,10 +207,21 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
   if (area === "money" && method === "POST") {
     if (name === "bought") return answer(await addBought(db, await given(), person.email));
     if (name === "count") return answer(await addCount(db, await given(), person.email));
+    if (name === "aside") return answer(await setAside(db, await given(), person.email));
     if (name === "sale") return answer(await addSale(db, await given(), person.email));
     if (name === "expense") return answer(await addExpense(db, await given(), person.email));
     if (name === "repaid") return answer(await setRepaid(db, await given()));
     if (name === "undo") return answer(await undo(db, await given()));
+  }
+  if (area === "plan" && !name && method === "GET") return reply(await readPlan(db));
+  if (area === "plan" && method === "POST") {
+    if (name === "save") return answer(await savePlan(db, await given(), person.email));
+    if (name === "ordered") return answer(await setOrdered(db, await given()));
+    if (name === "pay") return answer(await pay(db, await given(), person.email));
+    if (name === "arrive") return answer(await arrive(db, await given(), person.email));
+    if (name === "undo-arrival") return answer(await undoArrival(db, await given()));
+    if (name === "cancel") return answer(await cancel(db, await given()));
+    if (name === "rules") return answer(await saveRules(db, await given()));
   }
   if (area === "festivals" && !name && method === "GET") return reply(await allFestivals(db));
   if (area === "festivals" && name && method === "PUT") return answer(await saveFestival(db, name, await given()));

@@ -1,5 +1,6 @@
 /** The shop's tables. After a change here, make a migration: see ../../.github/skills/change-shop/SKILL.md */
 import type { CostKind, SaleLine } from "../lib/money.ts";
+import type { PlanLine, Rules, ShipmentStatus, ShipmentType } from "../lib/plan.ts";
 import { sql } from "drizzle-orm";
 import { REVIEW_STATUSES } from "../lib/review.ts";
 import { MESSAGE_KINDS } from "../lib/message.ts";
@@ -123,6 +124,8 @@ export const products = sqliteTable("products", {
   cells: text("cells", { mode: "json" }).$type<Record<string, string>>().notNull(),
   /** The order in the shop. Smaller comes first. */
   position: integer("position").notNull(),
+  /** Out of the shop, but kept with its history. Nothing here is ever deleted. */
+  archived: integer("archived", { mode: "boolean" }).notNull().default(false),
   updatedAt: time("updated_at").notNull(),
   updatedBy: text("updated_by").notNull(),
 });
@@ -232,7 +235,7 @@ export const giftCards = sqliteTable("gift_cards", {
   createdAt: time("created_at").notNull(),
 }, (t) => [index("gift_cards_payment").on(t.paymentId), check("gift_cards_not_negative", sql`${t.leftCents} >= 0`)]);
 
-/** The "Money" tab. Nothing here is deleted: a mistake is marked as undone, because business records must be kept. */
+/** Stock, sales and accounts. Nothing here is deleted: a mistake is marked as undone, because business records must be kept. */
 const record = {
   /** Made by the page, so that sending twice saves once. */
   id: text("id").primaryKey(),
@@ -248,12 +251,15 @@ export const stockMoves = sqliteTable("stock_moves", {
   ...record,
   slug: text("slug").notNull(),
   option: text("option").notNull().default(""),
-  kind: text("kind", { enum: ["bought", "counted"] }).notNull(),
+  /** "held" is set aside: still ours, but not for sale. */
+  kind: text("kind", { enum: ["bought", "counted", "held"] }).notNull(),
   change: integer("change").notNull(),
   /** What each one cost us, with its share of freight. Only for "bought". */
   costCents: integer("cost_cents"),
   note: text("note").notNull().default(""),
-}, (t) => [index("stock_moves_day").on(t.day)]);
+  /** The shipment it came in with. */
+  shipmentId: text("shipment_id"),
+}, (t) => [index("stock_moves_day").on(t.day), index("stock_moves_shipment").on(t.shipmentId)]);
 
 /** Sales away from the website, such as at a stall. */
 export const stallSales = sqliteTable("stall_sales", {
@@ -272,7 +278,26 @@ export const expenses = sqliteTable("expenses", {
   /** Someone who paid with their own money. Empty when the shop paid. */
   paidBy: text("paid_by").notNull().default(""),
   repaid: integer("repaid", { mode: "boolean" }).notNull().default(false),
-}, (t) => [index("expenses_day").on(t.day)]);
+  /** The shipment it paid for. */
+  shipmentId: text("shipment_id"),
+}, (t) => [index("expenses_day").on(t.day), index("expenses_shipment").on(t.shipmentId)]);
+
+/** Stock we plan to buy, or that is on its way. What was paid is in expenses, and what arrived is in stock_moves. */
+export const shipments = sqliteTable("shipments", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  type: text("type").$type<ShipmentType>().notNull(),
+  needBy: text("need_by"),
+  status: text("status").$type<ShipmentStatus>().notNull().default("planning"),
+  lines: text("lines", { mode: "json" }).$type<PlanLine[]>().notNull(),
+  sharedCents: integer("shared_cents").notNull(),
+  finalCents: integer("final_cents"),
+  arrivedDay: text("arrived_day"),
+  addedBy: text("added_by").notNull(),
+  addedAt: time("added_at").notNull(),
+});
+/** One row: how prices are worked out. */
+export const priceRules = sqliteTable("price_rules", { id: integer("id").primaryKey(), rules: text("rules", { mode: "json" }).$type<Rules>().notNull() });
 
 /** Kept apart from expenses, so that a list does not load every photo. */
 export const receipts = sqliteTable("receipts", {

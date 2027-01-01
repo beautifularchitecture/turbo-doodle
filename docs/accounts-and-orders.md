@@ -178,7 +178,10 @@ A private page at `/admin/` where we see every item, change it, and follow order
 | Reviews | Read each one, then show it. Reply in public if you like. Hide one only for the reasons listed |
 | Offers | Discount codes, and gift cards. Make a gift card for a stall sale or a thank you; its code shows only once. Replace a lost code, or refund an unused card bought online |
 | Orders | The newest 90, with address, status and a full refund for online payments. "Sent" takes a tracking number and emails the customer once. Cancelled and refunded are final, and put unsent pieces back on sale |
-| Money | Stock that came in, stocktakes, stall sales, costs with receipts, and profit. Three files for the accountant. See [the guide](money.md) |
+| Overview | The first page: where the money is, what needs doing, and charts |
+| Inventory, Stocktake, Shipments, Sales, Accounts and Prices | The business side, sharing one set of numbers with the shop. See [the guide](money.md) |
+| Help | How to use the business side, step by step |
+| Archive | Takes a piece out of the shop after the next "Publish", and keeps its details, sales and stock. Choose "Archived" in the list to bring it back. Nothing is deleted |
 | Messages | From the contact and group order forms. Reply by email, mark as answered, or delete |
 
 **How it works**
@@ -199,7 +202,7 @@ A private page at `/admin/` where we see every item, change it, and follow order
 
 Do "Database" and "Google sign-in" in section 6 first. Secrets are added in Cloudflare, in the `akriti` project's settings.
 
-1. Add the secret `ADMIN_EMAILS`: the Google address of each person who runs the shop, with commas between them. Everyone on it can change prices, publish and refund, so keep it short.
+1. Add the secret `ADMIN_EMAILS`: the Google address of each person who runs the shop, with commas between them. Everyone on it can change prices, publish and refund, so keep it short. To add someone later, type the whole list again, because Cloudflare hides the saved one, then deploy.
 2. In Cloudflare Zero Trust, create an Access application for our web address with the paths `admin*` and `api/admin*`. Allow only the same email addresses. See [Cloudflare's steps](https://developers.cloudflare.com/workers/configuration/cloudflare-access/#protect-a-specific-hostname-custom-domain-or-path).
 3. Open `/account/`, sign in with Google, and choose "Shop admin".
 4. Press "Copy them in", then "Publish". The page says the website will not update yet.

@@ -17,6 +17,9 @@ Read `docs/accounts-and-orders.md` and `.github/instructions/shop.instructions.m
 | Festival pages | `web/shop/festivals.ts` |
 | Stock counts | `web/shop/stock.ts` |
 | Money: costs, stall sales, stocktake, profit | `web/shop/money.ts` and `web/lib/money.ts`, the page in `web/components/AdminMoney.tsx`, and its help in `web/components/MoneyHelp.tsx`. Never erase a record, and keep one set of stock numbers. If a sum changes, change the help and `docs/money.md` too |
+| Shipments, prices, reorder advice, piece statuses | `web/shop/plan.ts` and the sums in `web/lib/plan.ts`, with tests in `web/shop/plan.test.ts`. The pages are `web/components/MoneyShipments.tsx` and `web/components/MoneyPrices.tsx` |
+| Admin charts | `web/components/MoneyCharts.tsx`. Keep each colour for the same thing, keep the numbers in words or a table beside it, and use no chart library |
+| Admin buttons | `TABS` in `web/components/AdminView.tsx`, with its name in `docs/accounts-and-orders.md` and the `use-admin` skill |
 | Emails | `web/shop/email.ts` |
 | Invoice | `web/components/Invoice.tsx`. It must not say "Tax invoice" while we are not registered for GST |
 | Sign-in | `web/shop/auth.ts`, and the page in `web/components/SignIn.tsx`. The name in the menu is in `web/components/Header.tsx` |

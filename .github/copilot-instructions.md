@@ -13,7 +13,7 @@ A small Next.js shop for jewellery, clothing, festival wear, T-shirts and bags i
 
 - `web/`: the website. Next.js static export, React and TypeScript, hosted on Cloudflare. See `web/README.md`.
 - `web/stylist/worker.ts`: the only server entry point. It answers `/api/*` and serves the built pages.
-- `web/shop/`: accounts, orders, stock, offers, reviews, festivals, payment, money and the admin page. `handle.ts` answers each request, and `env.ts` decides what is open. See `docs/accounts-and-orders.md`.
+- `web/shop/`: accounts, orders, stock, offers, reviews, festivals, payment, money, shipments and the admin page. Nothing there is deleted: products are archived and records undone. `handle.ts` answers each request, and `env.ts` decides what is open. See `docs/accounts-and-orders.md`.
 - `web/stylist/`: the AI stylist. `chat.ts` holds her firm rules and `instructions.txt` her wording. See `docs/stylist.md`.
 - `web/lib/site.ts`: the settings, such as the name, ABN and delivery price. Never type the shop's or stylist's name elsewhere in the website code. See `docs/settings.md`.
 - `web/generated/`: made by `web/scripts/products.ts` before every build. Never edit it.

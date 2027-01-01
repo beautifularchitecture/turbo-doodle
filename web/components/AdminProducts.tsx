@@ -6,7 +6,7 @@ import { getProduct } from "@/lib/products";
 import { call, ShopError } from "@/lib/shop";
 import { type Cells, readSheet, toCsv } from "@/scripts/sheet";
 
-export type Saved = { code: string; cells: Cells; updatedAt: string; updatedBy: string };
+export type Saved = { code: string; cells: Cells; updatedAt: string; updatedBy: string; archived: boolean };
 export type Count = { slug: string; option: string; left: number };
 type State = { products: Saved[]; stock: Count[]; photos: string[]; changed: boolean; live: boolean; published: { at: string; by: string } | null };
 
@@ -77,9 +77,9 @@ export function AdminProducts() {
     return rows.length ? rows.reduce((sum, r) => sum + r.left, 0) : null;
   };
   const find = words.trim().toLowerCase();
-  const list = checked.filter(({ code, cells, problems: count }) =>
+  const list = checked.filter(({ code, cells, archived, problems: count }) => archived === (show === "archived") &&
     (!find || `${code} ${cells.Name} ${cells.Collection} ${cells.Type} ${cells.Subtype}`.toLowerCase().includes(find)) &&
-    (show === "all" || (show === "draft" ? cells.Show !== "Yes" : show === "fix" ? count > 0 : show === "sold" ? (/sold/i.test(cells.Stock ?? "") || leftOf(code) === 0) : cells.Show === "Yes")));
+    (show === "all" || show === "archived" || (show === "draft" ? cells.Show !== "Yes" : show === "fix" ? count > 0 : show === "sold" ? (/sold/i.test(cells.Stock ?? "") || leftOf(code) === 0) : cells.Show === "Yes")));
 
   return (
     <>
@@ -104,11 +104,11 @@ export function AdminProducts() {
           <div className="admin-tools">
             <input type="search" aria-label="Find a piece" placeholder="Find a piece" value={words} onChange={(e) => setWords(e.target.value)} />
             <select className="pill" aria-label="Show" value={show} onChange={(e) => setShow(e.target.value)}>
-              <option value="all">All pieces</option><option value="shown">In the shop</option><option value="draft">Drafts</option><option value="sold">Sold out</option><option value="fix">Need fixing</option>
+              <option value="all">All pieces</option><option value="shown">In the shop</option><option value="draft">Drafts</option><option value="sold">Sold out</option><option value="fix">Need fixing</option><option value="archived">Archived</option>
             </select>
             <button type="button" className="button button--secondary" onClick={() => { setMessage(""); setOpen("new"); }}>Add a piece</button>
           </div>
-          <p className="small" aria-live="polite">{list.length} of {state.products.length} pieces</p>
+          <p className="small" aria-live="polite">{list.length} of {state.products.filter((p) => p.archived === (show === "archived")).length} pieces</p>
           <ul className="admin-list">
             {list.map((piece) => {
               const { code, cells } = piece;
@@ -125,7 +125,7 @@ export function AdminProducts() {
                     </span>
                     <span className="admin-facts">
                       <span className="price">{cells.Price && /^\d/.test(cells.Price) ? `$${cells.Price}` : cells.Price || "No price"}</span>
-                      <span className="small">{cells.Show === "Yes" ? cells.Stock : "Draft"}{leftOf(code) !== null && `, ${leftOf(code)} left`}{cells.Example === "Yes" && ", example"}</span>
+                      <span className="small">{piece.archived ? "Archived" : cells.Show === "Yes" ? cells.Stock : "Draft"}{leftOf(code) !== null && `, ${leftOf(code)} left`}{cells.Example === "Yes" && ", example"}</span>
                     </span>
                   </button>
                 </li>

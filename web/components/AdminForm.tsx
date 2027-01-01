@@ -194,9 +194,10 @@ export function AdminForm({ saved, codes, counts, photos, onClose }: { saved: Sa
       <div className="admin-save">
         <button type="submit" className="button" disabled={busy || !changed}>{busy ? "One moment…" : "Save"}</button>
         <p role="alert" className="problem">{message}</p>
-        {saved && !asking && <button type="button" className="text-link" onClick={() => setAsking(true)}>Delete</button>}
+        {saved?.archived && <button type="button" className="text-link" onClick={() => run(async () => { await call("POST", `/api/admin/products/${code}/restore`, {}); onClose(`${cells.Name} is back. Publish to show it.`); })}>Bring back</button>}
+        {saved && !saved.archived && !asking && <button type="button" className="text-link" onClick={() => setAsking(true)}>Archive</button>}
         {saved && asking && (
-          <span>Delete {cells.Name}? <button type="button" className="text-link" onClick={() => run(async () => { await call("DELETE", `/api/admin/products/${code}`); onClose(`${cells.Name} is deleted. Customers see it until you publish.`); })}>Yes, delete</button> <button type="button" className="text-link" onClick={() => setAsking(false)}>Keep it</button></span>
+          <span>Archive {cells.Name}? It leaves the shop, and its details, sales and stock are kept. <button type="button" className="text-link" onClick={() => run(async () => { await call("DELETE", `/api/admin/products/${code}`); onClose(`${cells.Name} is archived. Customers see it until you publish.`); })}>Yes, archive</button> <button type="button" className="text-link" onClick={() => setAsking(false)}>Keep it</button></span>
         )}
       </div>
     </form>

@@ -1,24 +1,25 @@
-/** The "Money" tab: stock that came in, stall sales, costs and profit. It is not tax advice, and lodges nothing. */
+/** Stock, sales and accounts: stock that came in, stall sales, costs and profit. It is not tax advice, and lodges nothing. */
 import { and, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import { sheet as startingSheet } from "../generated/sheet.ts";
 import { COST_KINDS, type CostKind, COUNT_REASONS, isDay, type Money, PAYMENTS, type Piece, type Report, type SaleLine } from "../lib/money.ts";
 import { today } from "../lib/order.ts";
 import { type Cells, list, quote, readCells } from "../scripts/sheet.ts";
 import type { Database } from "./env.ts";
-import { expenses, giftCards, orderLines, orders, products, receipts, stallSales, stock, stockMoves } from "./schema.ts";
+import { expenses, giftCards, orderLines, orders, products, receipts, shipments, stallSales, stock, stockMoves } from "./schema.ts";
 
 type Given = Record<string, unknown>;
 const MAX_CENTS = 100_000_000;
-const isId = (id: unknown): id is string => typeof id === "string" && /^[0-9a-f-]{36}$/.test(id);
-const isCents = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= MAX_CENTS;
-const isCount = (n: unknown): n is number => Number.isInteger(n) && (n as number) > 0 && (n as number) < 100_000;
-const text = (value: unknown, most = 200) => (typeof value === "string" ? value.trim().replace(/\s+/g, " ").slice(0, most) : "");
-const isPiece = (slug: string, option: string) => and(eq(stock.slug, slug), eq(stock.option, option));
+export const isId = (id: unknown): id is string => typeof id === "string" && /^[0-9a-f-]{36}$/.test(id);
+export const isCents = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= MAX_CENTS;
+export const isCount = (n: unknown): n is number => Number.isInteger(n) && (n as number) > 0 && (n as number) < 100_000;
+export const text = (value: unknown, most = 200) => (typeof value === "string" ? value.trim().replace(/\s+/g, " ").slice(0, most) : "");
+export const isPiece = (slug: string, option: string) => and(eq(stock.slug, slug), eq(stock.option, option));
 
 /** Every piece, drafts too, because stock arrives before it goes on sale. Before the first "Copy them in", the pieces the website was built from. */
-async function allPieces(db: Database): Promise<Piece[]> {
-  const saved: Cells[] = (await db.select({ cells: products.cells }).from(products).orderBy(products.position, products.code)).map((p) => p.cells);
-  return (saved.length ? saved : readCells(startingSheet)).map((c) => ({
+export async function allPieces(db: Database): Promise<Piece[]> {
+  const saved = await db.select({ cells: products.cells, archived: products.archived }).from(products).orderBy(products.position, products.code);
+  return (saved.length ? saved : readCells(startingSheet).map((cells: Cells) => ({ cells, archived: false }))).map(({ cells: c, archived }) => ({
+    archived,
     slug: c.Code, name: c.Name || c.Code, options: list(c.Choices ?? ""), priceCents: /^\d+(\.\d{1,2})?$/.test(c.Price ?? "") ? Math.round(Number(c.Price) * 100) : null,
   }));
 }
@@ -26,8 +27,8 @@ async function findPiece(db: Database, slug: unknown, option: unknown) {
   const piece = (await allPieces(db)).find((p) => p.slug === slug);
   return piece && typeof option === "string" && (piece.options.length ? piece.options.includes(option) : option === "") ? piece : null;
 }
-const stamp = (id: string, day: string, addedBy: string) => ({ id, day, addedBy, addedAt: new Date() });
-function badDay(given: Given) {
+export const stamp = (id: string, day: string, addedBy: string) => ({ id, day, addedBy, addedAt: new Date() });
+export function badDay(given: Given) {
   if (!isId(given.id)) return "We could not read that. Reload the page and try again.";
   return !isDay(given.day) || given.day > today() ? "Choose a day, up to today." : null;
 }
@@ -48,6 +49,15 @@ export async function addBought(db: Database, given: Given, by: string): Promise
   return null;
 }
 
+/** Sets a number from the product page or a spreadsheet, and keeps a record of the change like any other count. */
+export async function setCount(db: Database, slug: string, option: string, was: number | null, now: number, note: string, by: string) {
+  const change = was === null ? 0 : now - was;
+  await db.batch([
+    db.insert(stockMoves).values({ ...stamp(crypto.randomUUID(), today(), by), slug, option, kind: "counted", change, note: was === null ? `First count: ${now}` : note }),
+    db.insert(stock).values({ slug, option, left: now }).onConflictDoUpdate({ target: [stock.slug, stock.option], set: { left: now } }),
+  ]);
+}
+
 /** Sets the number on the shelf, and keeps what the difference was. */
 export async function addCount(db: Database, given: Given, by: string): Promise<string | null> {
   const { id, day, slug, option, was, now, reason } = given;
@@ -66,6 +76,25 @@ export async function addCount(db: Database, given: Given, by: string): Promise<
     db.insert(stockMoves).values(move),
     // Adding the difference, not setting the number, keeps a sale that arrives at this moment.
     db.insert(stock).values({ ...piece, left: now }).onConflictDoUpdate({ target: [stock.slug, stock.option], set: { left: sql`${stock.left} + ${move.change}` } }),
+  ]);
+  return null;
+}
+
+/** Takes pieces off sale without losing them, such as for a customer, a photo or a repair. "Undo" puts them back. */
+export async function setAside(db: Database, given: Given, by: string): Promise<string | null> {
+  const { id, slug, option, quantity } = given;
+  if (!isId(id)) return "We could not read that. Reload the page and try again.";
+  if (!(await findPiece(db, slug, option))) return "Choose the piece, and its size or colour.";
+  if (!isCount(quantity)) return "Enter how many to set aside, as a whole number.";
+  const note = text(given.note);
+  if (!note) return "Say why, such as “Kept for a customer”.";
+  if ((await db.select({ id: stockMoves.id }).from(stockMoves).where(eq(stockMoves.id, id))).length) return null;
+  const piece = { slug: slug as string, option: option as string };
+  const [row] = await db.select().from(stock).where(isPiece(piece.slug, piece.option));
+  if (!row || row.left < quantity) return `Only ${row?.left ?? 0} can be set aside.`;
+  await db.batch([
+    db.insert(stockMoves).values({ ...stamp(id, today(), by), ...piece, kind: "held", change: -quantity, note }),
+    db.update(stock).set({ left: sql`${stock.left} - ${quantity}` }).where(isPiece(piece.slug, piece.option)),
   ]);
   return null;
 }
@@ -102,7 +131,7 @@ export async function addSale(db: Database, given: Given, by: string): Promise<s
   return null;
 }
 
-export async function addExpense(db: Database, given: Given, by: string): Promise<string | null> {
+export async function addExpense(db: Database, given: Given, by: string, shipmentId: string | null = null): Promise<string | null> {
   const { id, day, kind, cents } = given;
   const problem = badDay(given);
   if (problem) return problem;
@@ -110,7 +139,7 @@ export async function addExpense(db: Database, given: Given, by: string): Promis
   const what = text(given.what, 120);
   if (!what) return "Say what it was for.";
   if (!isCents(cents) || !cents) return "Enter the amount, such as 12.50.";
-  await db.insert(expenses).values({ ...stamp(id as string, day as string, by), kind: kind as CostKind, what, cents, paidBy: text(given.paidBy, 60) }).onConflictDoNothing();
+  await db.insert(expenses).values({ ...stamp(id as string, day as string, by), kind: kind as CostKind, what, cents, paidBy: text(given.paidBy, 60), shipmentId }).onConflictDoNothing();
   return null;
 }
 export const setRepaid = async (db: Database, { id, repaid }: Given) => {
@@ -141,8 +170,9 @@ export async function undo(db: Database, { id, kind }: Given): Promise<string | 
     await db.batch([first, ...rest]);
     return null;
   }
-  const [move] = await db.select().from(stockMoves).where(and(eq(stockMoves.id, id), eq(stockMoves.kind, "bought")));
+  const [move] = await db.select().from(stockMoves).where(and(eq(stockMoves.id, id), inArray(stockMoves.kind, ["bought", "held"])));
   if (!move) return "We could not find that.";
+  if (move.shipmentId) return "These came in a shipment. Undo its arrival under \"Shipments\" instead.";
   const [row] = await db.select().from(stock).where(isPiece(move.slug, move.option));
   if (!move.undone && row && row.left < move.change) return "Some of these have been sold, so this cannot be undone. Count the piece instead.";
   await db.batch([
@@ -153,14 +183,20 @@ export async function undo(db: Database, { id, kind }: Given): Promise<string | 
 }
 
 /** The average of everything bought so far, for each piece in all its sizes. */
-async function averageCosts(db: Database) {
+export async function averageCosts(db: Database) {
   const rows = await db.select({ slug: stockMoves.slug, cents: sql<number>`sum(${stockMoves.change} * ${stockMoves.costCents})`, count: sql<number>`sum(${stockMoves.change})` })
     .from(stockMoves).where(and(eq(stockMoves.kind, "bought"), eq(stockMoves.undone, false))).groupBy(stockMoves.slug);
   return new Map(rows.map((r) => [r.slug, r.cents / r.count]));
 }
 
+/** Stock we own, at cost: for sale, and set aside. */
+export async function shelfValue(db: Database, costs: Map<string, number>) {
+  const [counts, held] = await Promise.all([db.select().from(stock), db.select().from(stockMoves).where(and(eq(stockMoves.kind, "held"), eq(stockMoves.undone, false)))]);
+  return Math.round(counts.reduce((sum, c) => sum + c.left * (costs.get(c.slug) ?? 0), 0) - held.reduce((sum, m) => sum + m.change * (costs.get(m.slug) ?? 0), 0));
+}
+
 /** Orders that were paid for or sent. A gift card counts as a sale here, when it is used, not when it is bought. */
-async function onlineSales(db: Database, from: string, to: string) {
+export async function onlineSales(db: Database, from: string, to: string) {
   const rows = await db.select({ order: orders, line: orderLines }).from(orders).innerJoin(orderLines, eq(orderLines.orderId, orders.id))
     // A day more on each side, because the database keeps world time.
     .where(and(inArray(orders.status, ["paid", "sent"]), gte(orders.createdAt, new Date(Date.parse(from) - 864e5)), lte(orders.createdAt, new Date(Date.parse(to) + 2 * 864e5))))
@@ -174,25 +210,13 @@ async function onlineSales(db: Database, from: string, to: string) {
   }
   return [...found.values()];
 }
-const between = <T extends typeof stockMoves | typeof stallSales | typeof expenses>(table: T, from: string, to: string) => and(eq(table.undone, false), gte(table.day, from), lte(table.day, to));
+export const between = <T extends typeof stockMoves | typeof stallSales | typeof expenses>(table: T, from: string, to: string) => and(eq(table.undone, false), gte(table.day, from), lte(table.day, to));
 
-export async function readMoney(db: Database, from: string, to: string): Promise<Money> {
-  const yearAgo = new Date(Date.parse(today()) - 364 * 864e5).toISOString().slice(0, 10);
-  const [online, stall, spent, moves, costs, pieces, counts, owed, [gifts], photographed, yearOnline, [yearStall]] = await Promise.all([
-    onlineSales(db, from, to),
-    db.select().from(stallSales).where(between(stallSales, from, to)).orderBy(desc(stallSales.day), desc(stallSales.addedAt)),
-    db.select().from(expenses).where(between(expenses, from, to)).orderBy(desc(expenses.day), desc(expenses.addedAt)),
-    db.select().from(stockMoves).where(between(stockMoves, from, to)).orderBy(desc(stockMoves.day), desc(stockMoves.addedAt)),
-    averageCosts(db), allPieces(db), db.select().from(stock),
-    db.select({ name: expenses.paidBy, cents: sql<number>`sum(${expenses.cents})` }).from(expenses).where(and(eq(expenses.undone, false), eq(expenses.repaid, false), sql`${expenses.paidBy} <> ''`)).groupBy(expenses.paidBy),
-    db.select({ cents: sql<number>`coalesce(sum(${giftCards.leftCents}), 0)` }).from(giftCards).where(eq(giftCards.status, "active")),
-    db.select({ id: receipts.expenseId }).from(receipts),
-    onlineSales(db, yearAgo, today()),
-    db.select({ cents: sql<number>`coalesce(sum(${stallSales.totalCents}), 0)` }).from(stallSales).where(between(stallSales, yearAgo, today())),
-  ]);
-  const nameOf = new Map(pieces.map((p) => [p.slug, p.name]));
-  const priced = ({ order }: (typeof online)[number]) => order.totalCents - order.discountCents;
-  const report: Report = { onlineCents: 0, stallCents: 0, deliveryCents: 0, pieceCostCents: 0, missingCents: 0, costs: {}, profitCents: 0, sold: 0, noCost: 0 };
+type Sold = { online: Awaited<ReturnType<typeof onlineSales>>; stall: (typeof stallSales.$inferSelect)[]; spent: (typeof expenses.$inferSelect)[]; moves: (typeof stockMoves.$inferSelect)[] };
+const priced = ({ order }: Sold["online"][number]) => order.totalCents - order.discountCents;
+/** The profit sums for whatever it is given. `cancelled` holds the shipments that will never arrive. */
+export function reportOf({ online, stall, spent, moves }: Sold, costs: Map<string, number>, cancelled: Set<string>): Report {
+  const report: Report = { onlineCents: 0, stallCents: 0, deliveryCents: 0, pieceCostCents: 0, missingCents: 0, lostCents: 0, costs: {}, profitCents: 0, sold: 0, noCost: 0 };
   for (const sale of online) {
     report.onlineCents += priced(sale);
     report.deliveryCents += sale.order.deliveryCents ?? 0;
@@ -205,25 +229,48 @@ export async function readMoney(db: Database, from: string, to: string): Promise
     else report.pieceCostCents += cost * line.quantity;
   }
   for (const move of moves) if (move.kind === "counted") report.missingCents -= move.change * (costs.get(move.slug) ?? 0);
-  for (const { kind, cents } of spent) report.costs[kind] = (report.costs[kind] ?? 0) + cents;
+  for (const { kind, cents, shipmentId } of spent) {
+    report.costs[kind] = (report.costs[kind] ?? 0) + cents;
+    if (shipmentId && cancelled.has(shipmentId)) report.lostCents += cents;
+  }
   report.pieceCostCents = Math.round(report.pieceCostCents);
   report.missingCents = Math.round(report.missingCents);
   const other = Object.entries(report.costs).reduce((sum, [kind, cents]) => sum + (kind === "pieces" ? 0 : cents), 0);
-  report.profitCents = report.onlineCents + report.stallCents + report.deliveryCents - report.pieceCostCents - report.missingCents - other;
+  report.profitCents = report.onlineCents + report.stallCents + report.deliveryCents - report.pieceCostCents - report.missingCents - report.lostCents - other;
+  return report;
+}
+export const cancelledShipments = async (db: Database) => new Set((await db.select({ id: shipments.id }).from(shipments).where(eq(shipments.status, "cancelled"))).map((s) => s.id));
 
+export async function readMoney(db: Database, from: string, to: string): Promise<Money> {
+  const yearAgo = new Date(Date.parse(today()) - 364 * 864e5).toISOString().slice(0, 10);
+  const [online, stall, spent, moves, costs, pieces, counts, owed, [gifts], photographed, yearOnline, [yearStall], cancelled] = await Promise.all([
+    onlineSales(db, from, to),
+    db.select().from(stallSales).where(between(stallSales, from, to)).orderBy(desc(stallSales.day), desc(stallSales.addedAt)),
+    db.select().from(expenses).where(between(expenses, from, to)).orderBy(desc(expenses.day), desc(expenses.addedAt)),
+    db.select().from(stockMoves).where(between(stockMoves, from, to)).orderBy(desc(stockMoves.day), desc(stockMoves.addedAt)),
+    averageCosts(db), allPieces(db), db.select().from(stock),
+    db.select({ name: expenses.paidBy, cents: sql<number>`sum(${expenses.cents})` }).from(expenses).where(and(eq(expenses.undone, false), eq(expenses.repaid, false), sql`${expenses.paidBy} <> ''`)).groupBy(expenses.paidBy),
+    db.select({ cents: sql<number>`coalesce(sum(${giftCards.leftCents}), 0)` }).from(giftCards).where(eq(giftCards.status, "active")),
+    db.select({ id: receipts.expenseId }).from(receipts),
+    onlineSales(db, yearAgo, today()),
+    db.select({ cents: sql<number>`coalesce(sum(${stallSales.totalCents}), 0)` }).from(stallSales).where(between(stallSales, yearAgo, today())),
+    cancelledShipments(db),
+  ]);
+  const nameOf = new Map(pieces.map((p) => [p.slug, p.name]));
+  const report = reportOf({ online, stall, spent, moves }, costs, cancelled);
   const rows = counts.map((c) => ({ ...c, name: nameOf.get(c.slug) ?? c.slug, costCents: costs.has(c.slug) ? Math.round(costs.get(c.slug)!) : null })).sort((a, b) => a.name.localeCompare(b.name) || a.option.localeCompare(b.option));
   const withPhoto = new Set(photographed.map((r) => r.id));
   return {
     report, pieces, stock: rows, owed, giftCents: gifts.cents,
-    stockCents: Math.round(counts.reduce((sum, c) => sum + c.left * (costs.get(c.slug) ?? 0), 0)),
+    stockCents: await shelfValue(db, costs),
     yearCents: yearOnline.reduce((sum, s) => sum + priced(s) + (s.order.deliveryCents ?? 0), 0) + yearStall.cents,
     boughtCents: moves.reduce((sum, m) => sum + (m.kind === "bought" ? m.change * m.costCents! : 0), 0),
     sales: [
-      ...online.map((s) => ({ id: s.order.reference, day: s.day, place: "Website", payment: s.order.paymentId ? "Card" : s.order.giftCents ? "Gift card" : "", lines: s.lines, totalCents: priced(s) + (s.order.deliveryCents ?? 0), online: true })),
-      ...stall.map(({ id, day, place, payment, lines, totalCents }) => ({ id, day, place, payment, lines, totalCents, online: false })),
+      ...online.map((s) => ({ id: s.order.reference, day: s.day, place: "Website", payment: s.order.paymentId ? "Card" : s.order.giftCents ? "Gift card" : "", lines: s.lines, totalCents: priced(s) + (s.order.deliveryCents ?? 0), online: true, code: s.order.discountCode ?? "", discountCents: s.order.discountCents })),
+      ...stall.map(({ id, day, place, payment, lines, totalCents }) => ({ id, day, place, payment, lines, totalCents, online: false, code: "", discountCents: 0 })),
     ].sort((a, b) => b.day.localeCompare(a.day)),
     expenses: spent.map(({ id, day, kind, what, cents, paidBy, repaid }) => ({ id, day, kind, what, cents, paidBy, repaid, receipt: withPhoto.has(id) })),
-    moves: moves.map(({ id, day, slug, option, change, kind, costCents, note }) => ({ id, day, name: nameOf.get(slug) ?? slug, option, change, kind, costCents, note })),
+    moves: moves.map(({ id, day, slug, option, change, kind, costCents, note, shipmentId }) => ({ id, day, name: nameOf.get(slug) ?? slug, option, change, kind, costCents, note, shipment: Boolean(shipmentId) })),
   };
 }
 
