@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { MessageForm } from "@/components/MessageForm";
 import { PageTop } from "@/components/PageTop";
+import { Paragraphs } from "@/components/Words";
 
 export const metadata: Metadata = { title: "Help" };
 
@@ -15,9 +16,9 @@ export default function Page() {
       </PageTop>
       <div className="reading gutter">
         <h2 id="sizes">Size guide</h2>
-        <p>Each product page shows its measurements. [Size chart for clothing and bangles]</p>
+        <Paragraphs k="help.sizes" />
         <h2 id="delivery">Delivery</h2>
-        <p>[Delivery cost, areas and timing]</p>
+        <Paragraphs k="help.delivery" />
         <h2 id="returns">Returns</h2>
         <p>
           <strong>Faulty, unsafe or not as described:</strong> contact us at {site.contact} with your order number and a

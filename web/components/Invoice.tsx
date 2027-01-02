@@ -1,5 +1,5 @@
 import Image from "next/image";
-import feather from "@/images/logo-feather.webp";
+import { small as feather } from "@/generated/logos";
 import { dueCents, fullCents, money, niceDate, type Order, wasPaid } from "@/lib/order";
 import { site } from "@/lib/site";
 

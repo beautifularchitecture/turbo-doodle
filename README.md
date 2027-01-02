@@ -57,6 +57,14 @@ Plan a shipment, pay for it, receive it, sell it and see the profit, with everyt
 | ![Charts of what sells most and where](docs/images/website/admin-sales.webp)<br>**Sales:** by piece, place and offer | ![Sales less costs, ending in the profit](docs/images/website/admin-accounts.webp)<br>**Accounts:** profit, costs, and what we have and owe |
 | ![A suggested price, with a bar showing where the money goes](docs/images/website/admin-prices.webp)<br>**Prices:** what to pay, what to charge, and why | ![Steps and a diagram explaining the page](docs/images/website/admin-help.webp)<br>**Help:** step by step |
 
+### The website itself
+
+Change the name, logos, details and wording in a form, see them on the real page, then publish. [How to use it](docs/settings.md)
+
+| | |
+|---|---|
+| ![A form for the shop's name beside a preview of the homepage](docs/images/website/admin-settings.webp)<br>**Settings:** name, logos, business details and prices | ![A form for the wording of the homepage beside a preview](docs/images/website/admin-text.webp)<br>**Text:** the wording of each page |
+
 ## What works now
 
 - 35 example products, each with its own story, sizes and materials
@@ -77,7 +85,7 @@ Plan a shipment, pay for it, receive it, sell it and see the profit, with everyt
 | [docs/](docs/README.md) | The plan, design and business notes |
 | [docs/status.md](docs/status.md) | What is live, what is closed and what is next |
 | [docs/accounts-and-orders.md](docs/accounts-and-orders.md) | Accounts, orders, payment and the admin page |
-| [docs/settings.md](docs/settings.md) | The one file for the name, business details and prices |
+| [docs/settings.md](docs/settings.md) | How to change the name, logo, business details, prices and wording |
 | [docs/stylist.md](docs/stylist.md) | The AI stylist: phases, technology and feeling tags |
 | [docs/website-design-guide.md](docs/website-design-guide.md) | Colours, lettering and layout |
 | [docs/images/](docs/images/README.md) | Example photos and where they came from |

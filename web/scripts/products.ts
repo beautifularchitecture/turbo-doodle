@@ -30,6 +30,28 @@ function stop(problems: string[]): never {
   process.exit(1);
 }
 
+/** The logos in use: the ones from the admin page, or the ones in images/. The small one also becomes the picture on the browser tab. */
+async function logos(website: Record<string, string>, photos: Map<string, () => Promise<Buffer>>) {
+  const own = (key: string) => {
+    if (!website[key]) return null;
+    const read = photos.get(website[key]);
+    if (!read) throw new Error(`The logo "${website[key]}" was not found. Choose it again on the admin page, under "Settings".`);
+    return read();
+  };
+  const image = (name: string) => readFile(path.join(root, "images", name));
+  const [small, round] = [await own("logo.small"), await own("logo.round")];
+  const clear = { r: 0, g: 0, b: 0, alpha: 0 };
+  const files: [name: string, data: Buffer][] = [
+    ["small.webp", small ? await sharp(small).trim().resize({ height: 180, width: 480, fit: "inside", withoutEnlargement: true }).webp({ quality: 90 }).toBuffer() : await image("logo-feather.webp")],
+    ["round.webp", round ? await sharp(round).resize({ width: 480, height: 480, fit: "inside", withoutEnlargement: true }).webp({ quality: 90 }).toBuffer() : await image("logo.webp")],
+    ["tab.png", small ? await sharp(small).trim().resize({ width: 192, height: 192, fit: "contain", background: clear }).png().toBuffer() : await image("tab-icon.png")],
+    ["apple.png", small ? await sharp(small).trim().flatten({ background: "#ffffff" }).resize({ width: 140, height: 140, fit: "contain", background: "#ffffff" }).extend({ top: 20, bottom: 20, left: 20, right: 20, background: "#ffffff" }).png().toBuffer() : await image("apple-icon.png")],
+  ];
+  await mkdir(path.join(out, "logos"), { recursive: true });
+  for (const [name, data] of files) await writeFile(path.join(out, "logos", name), data);
+  await writeFile(path.join(out, "logos.ts"), `// Made by scripts/products.ts. Do not edit.\n${files.map(([name]) => `export { default as ${name.split(".")[0]} } from "./logos/${name}";`).join("\n")}\n`);
+}
+
 async function main() {
   const settings = path.join(root, ".env.local");
   if (existsSync(settings)) process.loadEnvFile(settings);
@@ -45,6 +67,9 @@ async function main() {
   for (const [name, read] of database ? await database.photos() : []) photos.set(name, read);
   await rm(out, { recursive: true, force: true });
   await mkdir(path.join(out, "photos"), { recursive: true });
+  const website = database ? await database.website() : {};
+  await writeFile(path.join(out, "website.ts"), `// Made by scripts/products.ts from what was published on the admin page. Do not edit.\nexport const published: Record<string, string> = ${JSON.stringify(website, null, 2)};\n`);
+  await logos(website, photos);
 
   const imports: string[] = [];
   /** Saves one picture at the size the page needs, and returns the name it is imported as. */

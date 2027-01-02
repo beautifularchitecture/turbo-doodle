@@ -49,6 +49,11 @@ npm run build
 - [ ] Price, size in cm or mm, materials, care and stock are correct
 - [ ] Photos and designs are ours or licensed
 
+## Settings and wording
+
+- [ ] A change shows in the preview, is not on the website before "Publish", and can be undone with "Earlier versions"
+- [ ] A new name or logo shows in the menu, footer, page titles, invoice and gift card
+
 ## Festivals, reviews and offers
 
 - [ ] A festival page has real pieces and photos, and its last day to order is one we can keep

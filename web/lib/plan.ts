@@ -107,7 +107,7 @@ export type Plan = {
   flow: { plannedCents: number; onWayCents: number; toPayCents: number; shelfCents: number; shelfSellsCents: number };
 };
 /** The parts of the admin page, by the names on their buttons. */
-export type Part = "overview" | "products" | "orders" | "messages" | "festivals" | "reviews" | "offers" | "inventory" | "stocktake" | "shipments" | "sales" | "accounts" | "prices" | "help";
+export type Part = "overview" | "products" | "orders" | "messages" | "festivals" | "reviews" | "offers" | "inventory" | "stocktake" | "shipments" | "sales" | "accounts" | "prices" | "help" | "settings" | "text";
 /** What to do now, the most urgent first. */
 export function nextSteps(plan: Plan, noCost: number, now: string): { say: string; part: Part }[] {
   const steps: { say: string; part: Part }[] = [];

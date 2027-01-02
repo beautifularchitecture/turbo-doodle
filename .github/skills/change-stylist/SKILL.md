@@ -15,8 +15,8 @@ Read `docs/stylist.md` first.
 | The list of feeling tags | `web/lib/feelings.ts` and `docs/stylist.md` together |
 | The chat window | `web/components/Stylist.tsx` and the "Stylist chat" part of `web/app/globals.css` |
 | The AI model | `STYLIST_MODEL` in `web/wrangler.jsonc`. Check its price and free allowance on Cloudflare first, and ask the owner |
-| Her name | `stylistName` in `web/lib/site.ts` |
-| Turn the chat off | `stylistOpen: false` in `web/lib/site.ts` |
+| Her name | "Settings" on the admin page, or `stylistName` in `web/lib/site.ts` |
+| Turn the chat off | "Settings" on the admin page, or `stylistOpen: false` in `web/lib/site.ts` |
 
 Then:
 

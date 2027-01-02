@@ -197,6 +197,15 @@ try {
     await admin.getByLabel("Freight and duty each, A$").fill("2");
   } });
 
+  await admin.setViewportSize({ width: 1280, height: 1100 });
+  for (const tab of ["Settings", "Text"]) {
+    await picture(admin, `admin-${tab.toLowerCase()}`, { ...top, act: async () => {
+      await open(tab);
+      await admin.frameLocator(".site-preview iframe").locator("h1").waitFor();
+      await admin.waitForTimeout(2500); // The preview's fonts and photos.
+    } });
+  }
+
   // The review shows on the product once it is approved.
   await open("Reviews");
   await admin.getByRole("button", { name: "Show it" }).click();

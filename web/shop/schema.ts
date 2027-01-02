@@ -138,6 +138,21 @@ export const publishes = sqliteTable("publishes", {
   publishedBy: text("published_by").notNull(),
 });
 
+/** One row: the settings and wording being edited. Only what differs from lib/site.ts and lib/words.ts. */
+export const website = sqliteTable("website", {
+  id: integer("id").primaryKey(),
+  edits: text("edits", { mode: "json" }).$type<Record<string, string>>().notNull(),
+  updatedAt: time("updated_at").notNull(),
+  updatedBy: text("updated_by").notNull(),
+});
+/** Each time they were published. The website is built from the newest one, and any can be brought back. */
+export const websitePublishes = sqliteTable("website_publishes", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  edits: text("edits", { mode: "json" }).$type<Record<string, string>>().notNull(),
+  publishedAt: time("published_at").notNull(),
+  publishedBy: text("published_by").notNull(),
+});
+
 /** Photos added on the admin page, already made smaller by the browser. */
 export const photos = sqliteTable("photos", {
   name: text("name").primaryKey(),

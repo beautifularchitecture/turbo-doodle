@@ -58,7 +58,7 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 ## Admin page
 
 - Only people on a private list can open it, after signing in with Google. The server checks every request.
-- It opens on Overview. The shop buttons are Products, Orders, Messages, Festivals, Reviews and Offers. The business buttons are Inventory, Stocktake, Shipments, Sales, Accounts, Prices and Help.
+- It opens on Overview. The shop buttons are Products, Orders, Messages, Festivals, Reviews and Offers. The business buttons are Inventory, Stocktake, Shipments, Sales, Accounts, Prices and Help. The website buttons are Settings and Text.
 - Products are archived, never deleted, and can be brought back.
 - A mistake can be saved in a draft but never published.
 - See [the admin page](accounts-and-orders.md#9-the-admin-page).
@@ -93,6 +93,15 @@ The full design and setup steps are in [accounts-and-orders.md](accounts-and-ord
 - Profit is sales, less what the sold pieces cost, missing pieces, money lost on cancelled shipments and other costs. It is before tax.
 - Nothing is erased: a mistake is undone and kept. Files for the accountant hold no customer names.
 - Costs, suppliers and receipts stay in the private database, never in this repository.
+
+## Settings and wording
+
+- The owner changes the name, logos, business details, prices and page wording in a form, with a preview of the real page.
+- Nothing reaches customers before "Publish". Every published version is kept and can be brought back.
+- A mistake, such as an ABN with a wrong number, is refused with a plain reason. Only plain text is accepted.
+- Returns, privacy, safety and gift card terms, fonts and colours are not in the form.
+- With nothing published, the website uses `web/lib/site.ts` and `web/lib/words.ts`. A changed gold name on the homepage shows in simple letters until it is drawn.
+- The database tables are `website`, with the one being edited, and `website_publishes`, with each version. The build reads the newest and writes it to `web/generated/`.
 
 ## Festival pages
 

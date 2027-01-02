@@ -23,6 +23,7 @@
 | "Money" on the admin page: stock, stocktake, stall sales, costs, receipts, profit and files for the accountant | 31 December 2026 |
 | Festival pages, reviews, discount codes and gift cards built, closed until the admin page and orders open | 31 December 2026 |
 | One [settings file](settings.md) for the name, business details and prices | 31 December 2026 |
+| [Settings, logos and page wording](settings.md) changed on the admin page | 2 January 2027 |
 | Every step of buying shown as a sample, until orders open | 31 December 2026 |
 | Gift card page with a card design and a sample payment | 31 December 2026 |
 | AI stylist phase 1: chat, 52 feeling tags on every product, and a privacy page | 30 December 2026 |

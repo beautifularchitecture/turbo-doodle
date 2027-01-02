@@ -9,16 +9,19 @@ import { AdminOffers } from "@/components/AdminOffers";
 import { AdminOrders } from "@/components/AdminOrders";
 import { AdminProducts } from "@/components/AdminProducts";
 import { AdminReviews } from "@/components/AdminReviews";
+import { AdminWebsite } from "@/components/AdminWebsite";
 import type { Part } from "@/lib/plan";
 import { useShop } from "@/lib/shop";
 
-const TABS = ["overview", "products", "orders", "messages", "festivals", "reviews", "offers", "inventory", "stocktake", "shipments", "sales", "accounts", "prices", "help"] as const;
-const GROUPS = [["Shop", TABS.slice(1, 7)], ["Business", TABS.slice(7)]] as const;
-const isBusiness = (tab: Part) => tab === "overview" || (TABS.slice(7) as readonly Part[]).includes(tab);
+const TABS = ["overview", "products", "orders", "messages", "festivals", "reviews", "offers", "inventory", "stocktake", "shipments", "sales", "accounts", "prices", "help", "settings", "text"] as const;
+const GROUPS = [["Shop", TABS.slice(1, 7)], ["Business", TABS.slice(7, 14)], ["Website", TABS.slice(14)]] as const;
+const isBusiness = (tab: Part) => tab === "overview" || (TABS.slice(7, 14) as readonly Part[]).includes(tab);
 
 export function AdminView() {
   const shop = useShop();
   const [tab, setTab] = useState<Part>("overview");
+  // Kept once opened, so that looking at another part does not lose what was typed.
+  const [website, setWebsite] = useState<"settings" | "text" | null>(null);
   if (!shop) return <p role="status">One moment…</p>;
   if (!shop.admin) {
     return (
@@ -32,7 +35,7 @@ export function AdminView() {
     setTab(next);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
-  const button = (name: Part) => <button key={name} type="button" className="pill" aria-pressed={tab === name} onClick={() => setTab(name)}>{name[0].toUpperCase() + name.slice(1)}</button>;
+  const button = (name: Part) => <button key={name} type="button" className="pill" aria-pressed={tab === name} onClick={() => { setTab(name); if (name === "settings" || name === "text") setWebsite(name); }}>{name[0].toUpperCase() + name.slice(1)}</button>;
   return (
     <>
       <nav className="admin-nav" aria-label="Shop admin">
@@ -45,6 +48,7 @@ export function AdminView() {
       {tab === "festivals" && <AdminFestivals />}
       {tab === "reviews" && <AdminReviews />}
       {tab === "offers" && <AdminOffers />}
+      {website && <div hidden={tab !== website}><AdminWebsite part={website} /></div>}
       {isBusiness(tab) && <AdminMoney part={tab} onPart={show} />}
     </>
   );

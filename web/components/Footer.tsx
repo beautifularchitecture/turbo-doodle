@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import logo from "@/images/logo.webp";
+import { round as logo } from "@/generated/logos";
 import { FooterExtras } from "@/components/FooterExtras";
 import { sectionsIn } from "@/lib/products";
 import { site } from "@/lib/site";
@@ -13,7 +13,7 @@ export function Footer() {
           <Image src={logo} alt="" className="footer-logo" />
           <div>
             <div className="footer-name"><span>{site.name}</span></div>
-            <p>{site.city}</p>
+            <p data-setting="city">{site.city}</p>
           </div>
         </div>
         <div className="footer-links">

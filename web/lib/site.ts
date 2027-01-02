@@ -1,7 +1,11 @@
-/** The shop's settings. Change them here, and every page, email and invoice follows. How to: docs/settings.md
+import { published } from "../generated/website.ts";
+import { applySettings } from "./settings.ts";
+
+/** The shop's starting settings. The owner changes most of them on the admin page, under "Settings", and what is published there wins.
+ *  Change them here for everything else. Every page, email and invoice follows. How to: docs/settings.md
  *  Square brackets mark details that still need a decision.
  *  This file is public: never put a password, key or private address here. */
-export const site = {
+export const defaults = {
   // --- The name ---
   name: "Akriti", // Working name: not yet checked or registered.
   spelling: "Ākṛti", // How the About page writes it, with its marks.
@@ -39,4 +43,13 @@ export const site = {
   stylistName: "Akriti",
   // Set to false to hide the chat.
   stylistOpen: true,
+};
+
+/** The settings in use: the ones above, with what was published on the admin page. */
+export const site = applySettings(defaults, published);
+
+/** The line about the name on the About page, or nothing. */
+export const nameNote = ({ name, spelling, say, meaning }: Pick<typeof defaults, "name" | "spelling" | "say" | "meaning">) => {
+  const how = [spelling, say && `say ${say}`].filter(Boolean).join(", ");
+  return how || meaning ? `${name}${how && ` (${how})`}${meaning && ` means “${meaning}”`}.` : "";
 };

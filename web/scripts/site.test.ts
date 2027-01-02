@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { shopNames } from "../lib/shopNames.ts";
-import { site } from "../lib/site.ts";
+import { defaults, site } from "../lib/site.ts";
 import { withNames } from "../stylist/chat.ts";
 
 const web = new URL("..", import.meta.url);
@@ -10,7 +10,7 @@ const read = (file: string) => readFileSync(new URL(file, web), "utf8");
 
 test("the homepage draws the names in the settings", () => {
   const drawn = shopNames.map(({ lang, language, name }) => ({ lang, language, name }));
-  assert.deepEqual(drawn, site.names, "Run scripts/shop-names.py to draw the new names");
+  assert.deepEqual(drawn, defaults.names, "Run scripts/shop-names.py to draw the new names");
 });
 
 test("the name is typed only in the settings", () => {

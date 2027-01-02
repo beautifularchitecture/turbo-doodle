@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { type FormEvent, useRef, useState } from "react";
 import { SamplePayment } from "@/components/SamplePayment";
-import feather from "@/images/logo-feather.webp";
+import { small as feather } from "@/generated/logos";
 import { money } from "@/lib/order";
 import { call, ShopError, useShop } from "@/lib/shop";
 import { site } from "@/lib/site";
@@ -15,7 +15,7 @@ const amount = (cents: number) => money(cents).replace(".00", "");
 export function GiftCardForm() {
   const shop = useShop();
   const paid = useSearchParams().get("paid") === "yes";
-  const [cents, setCents] = useState(site.giftCardCents[1]);
+  const [cents, setCents] = useState(site.giftCardCents[1] ?? site.giftCardCents[0]);
   const [sample, setSample] = useState(false);
   const [failed, setFailed] = useState("");
   const [busy, setBusy] = useState(false);
