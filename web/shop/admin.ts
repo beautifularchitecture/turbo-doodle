@@ -11,6 +11,7 @@ import { sentEmail } from "./email.ts";
 import { allFestivals, removeFestival, saveFestival } from "./festivals.ts";
 import { allOffers, cancelGiftCard, giftCardById, giveGiftCard, holdUnusedCard, releaseCard, removeDiscount, replaceCode, saveDiscount } from "./offers.ts";
 import { setCount, addBought, addCount, addExpense, addSale, setAside, moneySheet, readMoney, receiptOf, saveReceipt, setRepaid, undo } from "./money.ts";
+import { publishedWebsite, publishWebsite, readWebsite, restoreWebsite, saveWebsite } from "./website.ts";
 import { arrive, cancel, pay, readPlan, savePlan, saveRules, setOrdered, undoArrival } from "./plan.ts";
 import { allReviews, decideReview } from "./reviews.ts";
 import { messages, photos, products, publishes, stock } from "./schema.ts";
@@ -57,12 +58,18 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
   const by = { updatedAt: new Date(), updatedBy: person.email };
   if (Number(request.headers.get("Content-Length") ?? 0) > 5_000_000) return refuse(413, "That file is too large.");
 
+  const rebuild = async () => {
+    if (!env.DEPLOY_HOOK || !env.BUILD_KEY) return reply({ published: true, building: false });
+    const started = await fetch(env.DEPLOY_HOOK, { method: "POST", signal: AbortSignal.timeout(15_000) }).then((r) => r.ok, () => false);
+    return started ? reply({ published: true, building: true }) : refuse(502, "Your changes are saved, but the website did not start updating. Press Publish again.");
+  };
+
   if (area === "products" && !name && method === "GET") {
     const [rows, last] = [await everything(db), await newest(db)];
     const sheet = toCsv(rows.filter((r) => !r.archived).map((r) => r.cells));
     return reply({
       stock: await db.select().from(stock), products: rows, changed: rows.length > 0 && sheet !== last?.sheet, live: Boolean(env.DEPLOY_HOOK && env.BUILD_KEY),
-      published: last ? { at: last.publishedAt, by: last.publishedBy } : null, photos: (await db.select({ name: photos.name }).from(photos)).map((p) => p.name),
+      published: last ? { at: last.publishedAt, by: last.publishedBy } : null, photos: (await db.select({ name: photos.name }).from(photos)).map((p) => p.name).filter((p) => !p.startsWith("logo-")),
     });
   }
 
@@ -136,9 +143,7 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
     if (problems.length) return refuse(400, "Nothing was published, because something needs fixing.", { problems: problems.map((p) => p.replace(/^Row \d+ \((.+?)\)/, "$1")) });
     if (new TextEncoder().encode(sheet).length > MAX_ROW) return refuse(400, "The shop has outgrown this way of publishing. Ask for it to be changed.");
     await db.insert(publishes).values({ sheet, publishedAt: new Date(), publishedBy: person.email });
-    if (!env.DEPLOY_HOOK) return reply({ published: true, building: false });
-    const started = await fetch(env.DEPLOY_HOOK, { method: "POST", signal: AbortSignal.timeout(15_000) }).then((r) => r.ok, () => false);
-    return started ? reply({ published: true, building: true }) : refuse(502, "Your changes are saved, but the website did not start updating. Press Publish again.");
+    return rebuild();
   }
 
   if (area === "photos" && name && method === "PUT") {
@@ -213,6 +218,18 @@ export async function handleAdmin(request: Request, env: ShopEnv, db: Database, 
     if (name === "repaid") return answer(await setRepaid(db, await given()));
     if (name === "undo") return answer(await undo(db, await given()));
   }
+  if (area === "website" && !name && method === "GET") return reply(await readWebsite(db, Boolean(env.DEPLOY_HOOK && env.BUILD_KEY)));
+  if (area === "website" && !name && method === "PUT") {
+    const problem = await saveWebsite(db, await given(), person.email);
+    return problem ? refuse(problem.status, problem.message, problem.problems && { problems: problem.problems }) : reply({ saved: true });
+  }
+  if (area === "website" && name === "publish" && method === "POST") {
+    // The build reads the products from the same place, and stops if there are none.
+    if (env.BUILD_KEY && !(await newest(db))) return refuse(400, "Publish your products once first, under “Products”. Then publish this.");
+    await publishWebsite(db, person.email);
+    return rebuild();
+  }
+  if (area === "website" && name === "restore" && method === "POST") return answer(await restoreWebsite(db, (await given()).id, person.email));
   if (area === "plan" && !name && method === "GET") return reply(await readPlan(db));
   if (area === "plan" && method === "POST") {
     if (name === "save") return answer(await savePlan(db, await given(), person.email));
@@ -279,6 +296,10 @@ export async function handleBuild(request: Request, env: ShopEnv, path: string):
   if (path === "sheet") {
     const last = await newest(db);
     return last ? new Response(last.sheet, { headers: { "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "no-store" } }) : refuse(404, "Nothing is published yet.");
+  }
+  if (path === "website") {
+    const edits = await publishedWebsite(db);
+    return edits ? json(edits) : refuse(404, "Nothing is published yet.");
   }
   if (path === "photos") return json((await db.select({ name: photos.name }).from(photos)).map((p) => p.name));
   if (path.startsWith("photos/")) return onePhoto(db, decodeURIComponent(path.slice(7)));

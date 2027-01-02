@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { GiftCardForm } from "@/components/GiftCardForm";
 import { PageTop } from "@/components/PageTop";
+import { Line } from "@/components/Words";
 
 export const metadata: Metadata = { title: "Gift cards" };
 
 export default function Page() {
   return (
     <>
-      <PageTop><div className="page-title gutter"><h1>Gift cards</h1><p>Let them choose the piece they will reach for again and again.</p></div></PageTop>
+      <PageTop><div className="page-title gutter"><Line k="gift.title" as="h1" /><Line k="gift.lead" /></div></PageTop>
       <div className="reading gutter">
         <Suspense><GiftCardForm /></Suspense>
         <h2>How it works</h2>

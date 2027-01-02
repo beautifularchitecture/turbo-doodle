@@ -36,7 +36,7 @@ Merging to `main` changes the live site, so merge only what is ready.
 | Build says the product sheet has problems | Fix the rows it lists, then build again |
 | Branch build failed, `main` is fine | Known issue: every branch build has failed since Cloudflare was connected. The live site is not affected. Read a log to find the cause, or turn off branch builds |
 | Stylist only gives plain matches | The AI is unavailable or its free daily allowance is used up. It resets at midnight UTC. Check Workers AI in the Cloudflare dashboard |
-| Stylist says something wrong | Change `web/stylist/instructions.txt` or the product's tags. To hide the chat at once, set `stylistOpen` to `false` in `web/lib/site.ts` |
+| Stylist says something wrong | Change `web/stylist/instructions.txt` or the product's tags. To hide the chat, untick it under "Settings" on the admin page and publish |
 | Pages look broken in the first minute after a deploy | Wait a minute and refresh. Cloudflare is still copying the new files |
 | "Publish" worked but the site did not change | Read the build log. "Wrong key" means the two `BUILD_KEY` values differ. The old site stays live |
 | Old version still shows | Refresh, or open a private window |

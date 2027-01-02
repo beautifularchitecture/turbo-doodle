@@ -37,7 +37,7 @@ Then open http://localhost:3000.
 - `lib/shopNames.ts`: the shop name in each language for the homepage panel, made by `scripts/shop-names.py`
 - `lib/story.ts`: the titles shown above each part of a product's story
 - `lib/bag.ts`, `lib/order.ts`: the shopping cart (called "bag" in the code) and the rules for customer details
-- `lib/site.ts`: **the settings.** Name, ABN, contact, delivery price, gift card amounts and the stylist. See [settings](../docs/settings.md)
+- `lib/site.ts`, `lib/words.ts`: **the starting settings and page wording.** What is published on the admin page wins. `lib/settings.ts` checks them, and `shop/website.ts` keeps every version. See [settings](../docs/settings.md)
 - `app/globals.css`: colours and layout, from `../docs/website-design-guide.md`
 - `images/`: example photos. The number in a file name is its Pexels photo number; see `../docs/images/README.md` for the licence
 - `components/SilkBackground.tsx`, `HangingEarring.tsx`, `Tilt.tsx`, `PhotoLens.tsx`: the moving velvet, swinging earring with the changing shop name, 3D tilt and magnifying lens. They stop for visitors who ask for reduced motion, except the lens

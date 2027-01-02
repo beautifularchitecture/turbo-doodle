@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SearchBox } from "@/components/SearchBox";
 import { ShopMenu } from "@/components/ShopMenu";
-import feather from "@/images/logo-feather.webp";
+import { small as feather } from "@/generated/logos";
 import { useBag } from "@/lib/bag";
 import { useShop } from "@/lib/shop";
 import { site } from "@/lib/site";

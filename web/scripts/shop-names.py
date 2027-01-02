@@ -37,7 +37,7 @@ FONTS = {
 }
 PLACED_BY_HAND = "आकृति"  # This one is in HangingEarring.tsx, so it is not drawn here.
 WEB = Path(__file__).parent.parent
-READ = "import('./lib/site.ts').then(({ site }) => console.log(JSON.stringify(site.names)))"
+READ = "import('./lib/site.ts').then(({ defaults }) => console.log(JSON.stringify(defaults.names)))"
 NAMES = json.loads(subprocess.run(["node", "--no-warnings", "--experimental-strip-types", "-e", READ], cwd=WEB, check=True, capture_output=True, encoding="utf-8").stdout)
 PANEL = 1.78  # Width over height, as .mirror in globals.css.
 MAX_WIDTH, MAX_HEIGHT = 0.88, 0.62  # The most of the panel a name can fill.

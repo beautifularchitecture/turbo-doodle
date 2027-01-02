@@ -1,6 +1,6 @@
 ---
 name: use-admin
-description: Explain or change the shop's private admin page. Use when asked how to add a piece, set up a festival page, do a stocktake, plan or receive a shipment, work out a price, decide what to reorder, record a sale or cost, see the profit, archive a piece, handle a review, make a discount code or gift card, publish, upload a spreadsheet, handle an order or refund, let someone in, or when changing the admin page itself.
+description: Explain or change the shop's private admin page. Use when asked how to add a piece, set up a festival page, do a stocktake, plan or receive a shipment, work out a price, decide what to reorder, record a sale or cost, see the profit, archive a piece, handle a review, change the shop's name, logo or page wording, make a discount code or gift card, publish, upload a spreadsheet, handle an order or refund, let someone in, or when changing the admin page itself.
 ---
 
 # The admin page
@@ -28,6 +28,9 @@ Read section 9 of `docs/accounts-and-orders.md` first. An AI helper cannot open 
 | Add a cost or receipt, or see the profit | "Accounts" |
 | Explain any of these step by step | "Help" on the page, and `docs/money.md`, which also explains the sums. It is not tax advice: send tax questions to the accountant |
 | Take a product out for good | Open it, "Archive", then publish. Nothing is deleted. To return it, choose "Archived" in the list, open it, "Bring back" |
+| Change the name, logo, ABN, contact details, delivery price or gift card amounts | "Settings", change it, check the preview, then "Publish". See `docs/settings.md` |
+| Change the wording of a page | "Text", choose the page, change it, then "Publish" |
+| Undo one of those | "Settings", "Earlier versions", "Bring back", then "Publish" |
 | Answer a message | "Messages", reply by email, then "Mark as answered" |
 | Refund an online payment | "Orders", open it, "Refund in full" |
 | Let someone in, or remove them | The owner changes `ADMIN_EMAILS` in Cloudflare, and the Access list |

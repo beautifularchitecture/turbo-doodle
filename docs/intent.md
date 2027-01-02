@@ -90,6 +90,14 @@ Decision: go ahead / not now / no
 - **How we will know:** a seller adds a real product with photos from a phone, and it goes live without touching a file.
 - **Decision:** go ahead. Built and open. A spreadsheet can still be uploaded to add many pieces at once. See [the admin page](accounts-and-orders.md#9-the-admin-page).
 
+### Change the website's name and words without code
+
+- **Problem:** the name may change, and every small change of wording needed a person or AI to edit code.
+- **For:** the owner.
+- **It must:** show the change before it is published, keep every version, and refuse mistakes.
+- **It must not:** change legal wording, or let one click spoil the look of every page.
+- **Decided on 2 January 2027:** settings, logos and wording are in the form. Fonts and colours stay with Copilot or Claude.
+
 ### Stock, sales and costs
 
 - **What we want:** one private place to see what we have, what we sold, what we spent and what is left over.

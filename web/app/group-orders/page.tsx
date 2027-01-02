@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { MessageForm } from "@/components/MessageForm";
 import { PageTop } from "@/components/PageTop";
+import { Line, List } from "@/components/Words";
 
 export const metadata: Metadata = { title: "Group orders" };
 
@@ -10,19 +11,13 @@ export default function Page() {
     <>
       <PageTop>
         <div className="page-title gutter">
-          <h1>Celebrate as one</h1>
-          <p className="lead">
-            Matching jewellery, festival wear, T-shirts and custom bags for families, clubs and associations, arranged with care from first idea to the day itself.
-          </p>
+          <Line k="group.title" as="h1" />
+          <Line k="group.lead" className="lead" />
         </div>
       </PageTop>
       <div className="reading gutter">
         <h2>How it works</h2>
-        <ol>
-          <li>Tell us the event, quantity and date.</li>
-          <li>Approve a sample and quote.</li>
-          <li>Pay the deposit, then we order.</li>
-        </ol>
+        <List k="group.steps" as="ol" />
         <h2>Request a group quote</h2>
         <p>Contact us at {site.contact} with:</p>
         <ul>

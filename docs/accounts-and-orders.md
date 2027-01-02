@@ -102,7 +102,7 @@ Accounts open to customers as soon as the two secrets are saved. Orders and paym
 ### Orders
 
 1. Finish the launch list in [deploy.md](deploy.md#before-the-first-public-launch), including the ABN, real products, and the delivery and returns policies.
-2. Set `ORDERS_OPEN` to `yes` in `web/wrangler.jsonc`. The server still refuses orders while the ABN in `web/lib/site.ts` is in brackets.
+2. Set `ORDERS_OPEN` to `yes` in `web/wrangler.jsonc`. The server still refuses orders while the ABN under "Settings" is in brackets.
 
 ### Online payment
 
@@ -111,7 +111,7 @@ Accounts open to customers as soon as the two secrets are saved. Orders and paym
 1. Do everything under "Orders" first. A Stripe account asks for business details such as the ABN.
 2. In Stripe, create a webhook to `https://akriti.thebeautifularchitecture.workers.dev/api/payment-news` for these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` and `charge.refunded`. The third one puts pieces back on sale when nobody pays within an hour.
 3. Save two secrets in Cloudflare: `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. Use Stripe's test keys first, and place a test order.
-4. Set the delivery price in `web/lib/site.ts` as `deliveryCents`. It is one price for every order. Payment stays closed without it.
+4. Set the delivery price under "Settings" on the admin page, and publish. It is one price for every order. Payment stays closed without it.
 
 **To decide:** the delivery price, and whether pre-order pieces are paid in full when ordered.
 
@@ -182,6 +182,8 @@ A private page at `/admin/` where we see every item, change it, and follow order
 | Inventory, Stocktake, Shipments, Sales, Accounts and Prices | The business side, sharing one set of numbers with the shop. See [the guide](money.md) |
 | Help | How to use the business side, step by step |
 | Archive | Takes a piece out of the shop after the next "Publish", and keeps its details, sales and stock. Choose "Archived" in the list to bring it back. Nothing is deleted |
+| Settings | The name, logos, ABN, contact details, delivery price, gift card amounts and the stylist, with a preview. See [settings](settings.md) |
+| Text | The wording of the homepage, About, Care guide, Group orders, Help and Gift cards. Every published version is kept and can be brought back |
 | Messages | From the contact and group order forms. Reply by email, mark as answered, or delete |
 
 **How it works**

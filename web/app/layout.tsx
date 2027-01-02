@@ -11,11 +11,13 @@ import { Header } from "@/components/Header";
 import { QuerySync } from "@/components/QuerySync";
 import { Stylist } from "@/components/Stylist";
 import { Tilt } from "@/components/Tilt";
+import { apple, tab } from "@/generated/logos";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
+  icons: { icon: { url: tab.src, type: "image/png", sizes: "192x192" }, apple: { url: apple.src, sizes: "180x180" } },
   // Keep the unfinished site out of search results. Remove at launch.
   robots: { index: false, follow: false },
 };

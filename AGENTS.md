@@ -19,12 +19,12 @@ Planning documents for a small Sydney business selling India-made clothing, bags
 - `docs/shop-structure-plan.md`: collections, types, tags and search for the website shop. The working list is `web/lib/taxonomy.ts`.
 - `docs/stylist.md`: the AI stylist chat: phases, technology, safeguards and the feeling tags. The working tag list is `web/lib/feelings.ts`; keep the two in step. The copy rules below also apply to `web/stylist/instructions.txt` and the chat's replies.
 - `docs/accounts-and-orders.md`: accounts, orders, invoices, payment and the admin page, and how to turn each on. The code is in `web/shop/`.
-- `docs/settings.md`: the settings file, `web/lib/site.ts`, and how to change the shop's name. Never type the shop's or stylist's name anywhere else in the website code.
+- `docs/settings.md`: the settings and wording. The owner changes them on the admin page, and what is published there wins over the starting values in `web/lib/site.ts` and `web/lib/words.ts`. Ask before changing a starting value. Also how to change the shop's name. Never type the shop's or stylist's name anywhere else in the website code.
 - `docs/money.md`: how to run stock, shipments, sales, accounts and prices on the admin page, and how the sums work. Keep `web/components/MoneyHelp.tsx` in step with it. Real costs, suppliers and receipts belong only in that private database. Never add a way to delete a product or record: archive or undo it.
 - `web/data/products.csv`: the shop's product sheet, used until the website is built from the admin page; see `web/data/README.md`. It is public, so never add costs, suppliers or customer details.
 - `web/`: run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build` after changes. Customer-facing copy rules below apply here too.
 - `docs/images/<product>/<type>/`: Pexels example photos, listed in `docs/images/sources.csv`. Not our stock. Read `docs/images/README.md` before using one.
-- `docs/images/brand/`: the Akriti logo supplied by the owner. The website versions are `web/images/logo*.webp`, `web/app/icon.png` and `web/app/apple-icon.png`.
+- `docs/images/brand/`: the Akriti logo supplied by the owner. The website versions are `web/images/logo*.webp`, `web/images/tab-icon.png` and `web/images/apple-icon.png`.
 - Photos directly inside `docs/images/` product folders, other than jewellery, have no recorded source or licence. Do not publish them until credited.
 
 ## Working safely
